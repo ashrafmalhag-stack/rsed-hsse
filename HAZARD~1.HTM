@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>التحكم بالمواد الخطرة — إدارة كهرباء ضواحي الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --amber:#d99100;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px;
+    --f-body:'Tajawal',system-ui,sans-serif;
+    --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  body[data-lang="en"]{--f-body:'Noto Sans',system-ui,sans-serif;--f-head:'Noto Sans',sans-serif}
+  body[data-lang="ur"]{--f-body:'Noto Nastaliq Urdu','Tajawal',serif;--f-head:'Noto Nastaliq Urdu','Cairo',serif;line-height:2}
+  body[data-lang="hi"]{--f-body:'Noto Sans Devanagari',sans-serif;--f-head:'Noto Sans Devanagari',sans-serif}
+  body[data-lang="bn"]{--f-body:'Noto Sans Bengali',sans-serif;--f-head:'Noto Sans Bengali',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo svg{display:block}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:16px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+  .lang-wrap{position:relative;flex:0 0 auto}
+  .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-family:var(--f-body);font-size:13px;font-weight:700}
+  .lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;display:none;z-index:50}
+  .lang-menu.open{display:block;animation:fade .2s ease}
+  .lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:start}
+  .lang-item:hover{background:#f1f6fd}
+  .lang-item .flag{font-size:17px}
+  .lang-item .chk{margin-inline-start:auto;color:var(--blue);opacity:0}
+  .lang-item.active .chk{opacity:1}
+  .lang-item.active{background:#eaf3ff;font-weight:700}
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:22px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn-green{background:linear-gradient(135deg,#178a52,#26a866);color:#fff;box-shadow:0 6px 18px rgba(30,142,90,.28)}
+  .btn-sm{padding:11px 14px;font-size:14px;width:auto}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track > i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.swa{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  .menu-card:disabled .chev{display:none}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .rule.read{border-color:#bfe5cf}
+  .rule-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .rule-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto;position:relative}
+  .rule.read .rule-num{background:var(--green)}
+  .rule-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+  .rule-ttl{flex:1;font-weight:800;font-size:15px;color:var(--ink);line-height:1.35;font-family:var(--f-head)}
+  .rule-tog{color:#9fb1c9;transition:.25s}
+  .rule.open .rule-tog{transform:rotate(180deg);color:var(--blue)}
+  .rule-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .rule-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:14px}
+  .lst-ttl{font-weight:800;font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .lst-ttl.req{color:var(--green)} .lst-ttl.vio{color:var(--red)}
+  ul.tick{list-style:none;margin:0 0 14px;padding:0}
+  ul.tick li{position:relative;padding-inline-start:22px;font-size:13.5px;margin-bottom:7px;color:#33425a}
+  ul.tick li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%}
+  ul.tick.req li::before{background:var(--green)}
+  ul.tick.vio li::before{background:var(--red)}
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .qcount{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px}
+  .timer{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)}
+  .timer.warn{border-color:var(--red);color:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{50%{background:#fdeceb}}
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+  .qtext{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.6}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13.5px;margin:2px 0 14px;line-height:1.6;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:14px;line-height:1.6}
+  .swa-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
+  .order-item:hover{border-color:#bcd4f6}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.picked{border-color:var(--blue);background:#f3f8ff}
+  .order-item.picked .oi-n{background:var(--blue);color:#fff}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:18px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+  .lock-box{text-align:center;padding:8px}
+  .lock-ico{width:64px;height:64px;border-radius:18px;background:#fdf0e3;color:var(--orange);display:grid;place-items:center;margin:6px auto 14px}
+  .admin-stats{display:flex;gap:10px;margin-bottom:14px}
+  .ad-stat{flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:13px 10px;text-align:center}
+  .ad-stat .n{font-family:var(--f-head);font-weight:800;font-size:22px}
+  .ad-stat .k{font-size:11px;opacity:.85}
+  .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:440px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-family:var(--f-head);position:sticky;top:0}
+  td.pass{color:var(--green);font-weight:700} td.fail{color:var(--red);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13.5px}
+  .csv-out{width:100%;height:110px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-family:monospace;font-size:11.5px;background:#f9fbfe;resize:vertical;direction:ltr;text-align:left}
+  .note{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+  .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9fb1c9;font-size:11.5px;background:none;border:none;cursor:pointer;font-family:inherit}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:0;z-index:60;pointer-events:none;border-radius:2px}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="ar">
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#fff" opacity=".10"/>
+          <path d="M11 25c-2-7 4-13 11-12 4 .6 6 3 6 3" stroke="#0B7EF1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 15c2 7-4 13-11 12-4-.6-6-3-6-3" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28.5" cy="13.5" r="2.4" fill="#F58220"/>
+        </svg>
+      </div>
+      <div class="bar-titles">
+        <div class="t1" data-i="appTitle">التحكم بالمواد الخطرة</div>
+        <div class="t2" data-i="appSub">إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-label="Language">
+          🌍 <span id="lang-cur">عربي</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-item" data-lang="ar"><span class="flag">🇸🇦</span> العربية <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="en"><span class="flag">🇬🇧</span> English <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="ur"><span class="flag">🇵🇰</span> اردو <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="hi"><span class="flag">🇮🇳</span> हिंदी <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="bn"><span class="flag">🇧🇩</span> বাংলা <span class="chk">✓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+  <main id="main">
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7-4.3-7-10a7 7 0 0114 0c0 5.7-7 10-7 10z" stroke="#fff" stroke-width="1.7"/>
+            <path d="M9 12l2 2 4-4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 data-i="regTitle">سجّل بياناتك للبدء</h2>
+        <p class="sub" data-i="regSub">برنامج التوعية بالتحكم بالمواد الخطرة</p>
+        <div class="field">
+          <label for="f-name" data-i="fName">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name" data-i="eName">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <div class="field">
+          <label for="f-id" data-i="fId">الرقم الوظيفي</label>
+          <input type="text" id="f-id" inputmode="numeric" autocomplete="off">
+          <div class="err" id="e-id" data-i="eId">الرجاء إدخال الرقم الوظيفي</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span data-i="start">ابدأ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div>
+            <div class="nm" id="w-name">—</div>
+            <div class="id" id="w-id">—</div>
+          </div>
+        </div>
+        <div class="prog-label"><span data-i="progLbl">تقدّم التدريب</span><span id="prog-pct">٠٪</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 014 17.5v-12z" stroke="#fff" stroke-width="1.7"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5A1.5 1.5 0 0020 17.5v-12z" stroke="#fff" stroke-width="1.7"/></svg></div>
+          <div><div class="mc-t" data-i="learnT">تعلّم المتطلبات</div><div class="mc-s" data-i="learnS">عشرة مواضيع + تسلسل التعامل الآمن</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="scenT">مواقف تطبيقية</div><div class="mc-s" data-i="scenS">اتخذ القرار الآمن في مواقف واقعية</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-swa">
+          <div class="menu-ico swa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="swaT">ترتيب تسلسل التعامل</div><div class="mc-s" data-i="swaS">رتّب خطوات التعامل الآمن مع المواد الخطرة</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div><div class="mc-t" data-i="quizT">الاختبار النهائي</div><div class="mc-s" data-i="quizS">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="lock-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden" data-i="quizHint">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="rulesTitle">مواضيع المواد الخطرة</h2>
+        <span class="mini-prog" id="learn-mini">٠/١١</span>
+      </div>
+      <div id="rules-list"></div>
+    </section>
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="scenTitle">مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">١/٥</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:20%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico"></div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">—</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q">—</div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-swa" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="swaTitle">ترتيب تسلسل التعامل</h2>
+      </div>
+      <div class="swa-intro" id="swa-intro">—</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="swa-check"><span data-i="swaCheck">تحقّق من الترتيب</span></button>
+      <div class="explain" id="swa-exp" style="margin-top:12px"></div>
+    </section>
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">—</span>
+        <span class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="qtext" id="qtext">—</h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl" data-i="resLbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k" data-i="stCorrect">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k" data-i="stWrong">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k" data-i="stTotal">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k" data-i="certK">شهادة إتمام</div>
+        <div class="ct-t" data-i="certT">التحكم بالمواد الخطرة</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign" id="ct-sign">—</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnDl">تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRetake">أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span data-i="btnHome">الرئيسية</span></button>
+      </div>
+    </section>
+    <section id="scr-admin-gate" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminTitle">لوحة المشرف</h2>
+      </div>
+      <div class="card pad lock-box">
+        <div class="lock-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3 style="margin:0 0 4px;color:var(--navy)" data-i="adminH">سحب بيانات المتدربين</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 18px" data-i="adminP">أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس</p>
+        <div class="field" style="text-align:start">
+          <label for="f-code" data-i="fCode">رمز المشرف</label>
+          <input type="text" id="f-code" placeholder="••••••••" autocomplete="off">
+          <div class="err" id="e-code" data-i="eCode">الرمز غير صحيح</div>
+        </div>
+        <button class="btn btn-primary" id="btn-unlock"><span data-i="btnUnlock">دخول</span></button>
+      </div>
+    </section>
+    <section id="scr-admin" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="admin-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminData">بيانات المتدربين</h2>
+      </div>
+      <div class="admin-stats">
+        <div class="ad-stat"><div class="n" id="a-total">0</div><div class="k" data-i="aTotal">إجمالي المتدربين</div></div>
+        <div class="ad-stat"><div class="n" id="a-pass">0</div><div class="k" data-i="aPass">اجتازوا</div></div>
+        <div class="ad-stat"><div class="n" id="a-avg">0%</div><div class="k" data-i="aAvg">متوسط النتيجة</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-i="thName">الاسم</th><th data-i="thId">الرقم الوظيفي</th>
+            <th data-i="thScore">النتيجة</th><th data-i="thStatus">الحالة</th><th data-i="thDate">التاريخ</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty" data-i="emptyMsg">لا يوجد متدربون مسجّلون حتى الآن.</div>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" id="btn-csv" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnCsv">تنزيل Excel/CSV</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRefresh">تحديث</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-copy" style="width:100%;margin-top:10px"><span data-i="btnCopy">نسخ البيانات (CSV)</span></button>
+      <textarea class="csv-out" id="csv-out" readonly></textarea>
+      <div class="note" id="store-note"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="sig" data-i="ftSig">إعداد: أشرف الحاج</div>
+    <div class="org" data-i="ftOrg">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">Hazardous Substances Control — v1.0</div>
+    <button class="admin-link" id="open-admin">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i="ftAdmin">لوحة المشرف</span>
+    </button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30, ADMIN_CODE="RSED-2026";
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","swa","quiz","result","admin-gate","admin"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let LANG="ar", currentUser=null;
+const DIG={ar:"٠١٢٣٤٥٦٧٨٩",ur:"۰۱۲۳۴۵۶۷۸۹",hi:"0123456789",bn:"0123456789",en:"0123456789"};
+const num=n=>String(n).replace(/[0-9]/g,d=>DIG[LANG][d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sv(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const ICONS=[
+ sv('<path d="M9 3h6M10 3v5l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 14h10"/>'),
+ sv('<circle cx="9" cy="8" r="3"/><path d="M4 20a5 5 0 0110 0"/><circle cx="17" cy="9" r="2"/><path d="M14.5 20a4 4 0 016.5-3"/>'),
+ sv('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 12h6M9 16h4"/>'),
+ sv('<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8v4M12 15h.01"/>'),
+ sv('<path d="M12 3l9 16H3z"/><path d="M12 9v4M12 16h.01"/>'),
+ sv('<path d="M4 5h16v4H4zM4 11h16v4H4z"/><path d="M8 17l-2 4M16 17l2 4"/>'),
+ sv('<path d="M12 4a3 3 0 013 3v2h-6V7a3 3 0 013-3z"/><rect x="5" y="9" width="14" height="11" rx="2"/><path d="M12 13v3"/>'),
+ sv('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M16 4v16M4 8h4M16 8h4M4 16h4M16 16h4"/>'),
+ sv('<path d="M8 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8"/><path d="M14 3l6 4v6"/><path d="M4 7l4-4"/>'),
+ sv('<circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 00-3 1M20 6a10 10 0 011 4M12 22a10 10 0 003-1M4 18a10 10 0 01-1-4"/><path d="M12 9v-3M15 13l3 2M9 13l-3 2"/>')
+];
+const ICO_STOP=sv('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>');
+const SCEN_ICO=['🧪','⚠️','☣️','🔥','🛢️'];
+const SCEN_BG=['linear-gradient(135deg,#1e8e5a,#48c088)','linear-gradient(135deg,#d99100,#f0b64a)','linear-gradient(135deg,#7c4dff,#a37bff)','linear-gradient(135deg,#c8362e,#e8695f)','linear-gradient(135deg,#16294f,#3b5687)'];
+const I18N={};
+I18N.ar={dir:"rtl",name:"عربي",optLbl:["أ","ب","ج","د"],
+ui:{appTitle:"التحكم بالمواد الخطرة",appSub:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",
+regTitle:"سجّل بياناتك للبدء",regSub:"برنامج التوعية بالتحكم بالمواد الخطرة",
+fName:"الاسم الكامل",fId:"الرقم الوظيفي",eName:"الرجاء إدخال الاسم الكامل",eId:"الرجاء إدخال الرقم الوظيفي",start:"ابدأ",empNo:"الرقم الوظيفي",
+progT:"تقدّمك في البرنامج",bdLearn:"التعلّم",bdScen:"المواقف",bdSwa:"التعامل الآمن",bdQuiz:"الاختبار",
+learnT:"تعلّم المتطلبات",learnS:"عشرة مواضيع + تسلسل التعامل الآمن",
+scenT:"المواقف التطبيقية",scenS:"اتخذ القرار الآمن في الميدان",
+swaT:"ترتيب تسلسل التعامل",swaS:"رتّب خطوات التعامل الآمن مع المواد الخطرة",
+quizT:"الاختبار النهائي",quizS:"١٠ أسئلة — ٣٠ ثانية لكل سؤال",quizLocked:"أكمل التعلّم أولاً لفتح الاختبار",
+rulesTitle:"مواضيع المواد الخطرة",reqT:"✓ المتطلبات الأساسية",vioT:"✕ أمثلة على المخالفات",swaStepsT:"خطوات التعامل الآمن",
+markRead:"وضع علامة: تمّت القراءة",markedRead:"تمّت القراءة ✓",
+scenTitle:"المواقف التطبيقية",scenQ:"ما التصرّف الصحيح؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"التالي",finish:"إنهاء",
+swaTitle:"ترتيب تسلسل التعامل",swaIntro:"رتّب خطوات التعامل الآمن مع المواد الخطرة الست بالترتيب الصحيح من التحديد حتى التخلص باستخدام أسهم التحريك.",
+swaCheck:"تحقّق من الترتيب",swaOk:"ممتاز! الترتيب صحيح تماماً.",swaNo:"الترتيب غير صحيح — الخطوات الخضراء في مكانها الصحيح. أعد المحاولة.",swaRetry:"أعد المحاولة",
+correctT:"إجابة صحيحة",wrongT:"إجابة خاطئة",timeUp:"انتهى الوقت",
+qOf:(a,b)=>`السؤال ${num(a)} من ${num(b)}`,nextQ:"السؤال التالي",showRes:"عرض النتيجة",
+resLbl:"النتيجة",pass:"ناجح ✓",fail:"لم يجتز",
+passSub:p=>`أحسنت! اجتزت الاختبار (حد النجاح ${num(p)}٪)`,failSub:p=>`حد النجاح ${num(p)}٪ — يُرجى إعادة المحاولة`,
+stCorrect:"إجابة صحيحة",stWrong:"إجابة خاطئة",stTotal:"إجمالي الأسئلة",
+certK:"شهادة إتمام",certT:"التحكم بالمواد الخطرة",certMeta:(id,p,d)=>`الرقم الوظيفي: ${id} — النتيجة: ${num(p)}٪ — ${d}`,
+certSign:"إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض",
+btnDl:"تحميل النتيجة",btnRetake:"أعد الاختبار",btnHome:"الرئيسية",
+adminTitle:"لوحة المشرف",adminH:"سحب بيانات المتدربين",adminP:"أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس",
+fCode:"رمز المشرف",eCode:"الرمز غير صحيح",btnUnlock:"دخول",
+adminData:"بيانات المتدربين",aTotal:"المتدربون",aPass:"اجتازوا",aAvg:"المتوسط",
+thName:"الاسم",thId:"الرقم الوظيفي",thScore:"النتيجة",thStatus:"الحالة",thDate:"التاريخ",
+stPass:"اجتاز",stFail:"لم يجتز",emptyMsg:"لا يوجد متدربون مسجّلون حتى الآن.",
+btnCsv:"تنزيل Excel/CSV",btnRefresh:"تحديث",btnCopy:"نسخ البيانات (CSV)",
+noteStore:"ℹ️ البيانات محفوظة بشكل دائم ومشتركة بين جميع مستخدمي التطبيق.",
+noteMem:"⚠️ التخزين الدائم غير متاح هنا — البيانات لهذه الجلسة فقط.",
+ftSig:"إعداد: أشرف الحاج",ftOrg:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",ftAdmin:"لوحة المشرف",
+tNoData:"لا توجد بيانات",tCopied:"تم نسخ البيانات",tDl:"تم تنزيل الملف",tDlRes:"تم تحميل النتيجة",tRefresh:"تم التحديث",
+tLearnDone:"🎉 أكملت وحدة التعلّم!",tScenDone:"🎯 أكملت المواقف التطبيقية!",tSwaDone:"🧪 أتقنت تسلسل التعامل الآمن!",tLocked:"أكمل وحدة التعلّم أولاً",
+csvHead:["الاسم","الرقم الوظيفي","النسبة %","صحيحة","إجمالي","الحالة","التاريخ"]},
+rules:[
+{t:"ما هي المواد الخطرة وتحديدها",s:"مواد مصنّفة كخطر فيزيائي أو صحي، وتوجد بأشكال متعددة (صلب، سائل، غاز، بخار، غبار، رذاذ، دخان).",req:["الخطر الفيزيائي: متفجر، قابل للاشتعال، مؤكسد، متفاعل مع الماء","الخطر الصحي: سام، أكّال، مهيّج، مسرطن، مشعّ","إنشاء سجل للمواد الخطرة وتحديثه دورياً","إصدار شهادة مناولة المواد الخطرة وشهادة دخول المركبة"],vio:["استخدام مادة دون معرفة خطورتها","عدم إنشاء سجل بالمواد الخطرة","تجاهل شكل المادة (غبار/دخان) القابل للاستنشاق"]},
+{t:"الأدوار والمسؤوليات",s:"أدوار محددة تضمن إدارة آمنة للمواد الخطرة.",req:["الإدارة توفّر الأدوات والتخزين والتدريب وتُجري التدقيق السنوي","منسق المواد الخطرة يطوّر السجل ويضمن الوسم وتوفّر SDS","الموظفون يتّبعون الإجراءات ويستخدمون PPE ويُبلّغون عن الانسكابات","المقاول يوفّر الموارد ويجري تقييم مخاطر عمله ويتخلّص من نفاياته"],vio:["استخدام مواد غير معتمدة أو دون وسم/SDS","عدم تعيين منسق للمواد الخطرة","نقل مواد خطرة دون موافقة المنسق"]},
+{t:"صحائف بيانات السلامة (SDS)",s:"لكل مادة خطرة صحيفة بيانات سلامة بصيغة ١٦ نقطة متوفرة في مواقع الاستخدام والتخزين.",req:["صيغة SDS من ١٦ نقطة، والنقاط ١–١١ و١٦ كحد أدنى","عمرها أقل من ٥ سنوات من تاريخ الإصدار","متاحة لكل من ينقل أو يخزّن أو يستخدم المادة (والإسعافات)","إن لم تتوفر SDS: لا تُستخدم المادة ولا تُنقَل ولا تُخزَّن"],vio:["استخدام مادة دون توفّر SDS","الاعتماد على SDS أقدم من ٥ سنوات","تعديل محتوى صحيفة السلامة"]},
+{t:"التصنيف والترميز (NFPA 704 / GHS)",s:"تُصنَّف المواد الخطرة إلى تسعة أصناف مع رموز ومعيّن NFPA.",req:["الأصناف ١–٩: متفجرات، غازات، سوائل قابلة للاشتعال، صلبة، مؤكسدات","سامة/معدية، مشعة، أكّالة، ومتنوعة خطرة","معيّن NFPA 704: الصحة، الاشتعال، التفاعل، ومخاطر خاصة","استخدام رموز GHS ولافتات المواد الخطرة"],vio:["تصنيف المادة بصنف خاطئ","عدم عرض معيّن/رموز الخطر","خلط المعلومات دون الرجوع للـ SDS"]},
+{t:"تقييم المخاطر (COSHH/JSA)",s:"يُقيَّم كل استخدام للمادة الخطرة قبل الاستخدام لأول مرة.",req:["جمع المعلومات، تقييم المخاطر، تحديد الضوابط، التسجيل، المراجعة","تحديد طرق الدخول: استنشاق، ابتلاع، امتصاص عبر الجلد، حقن","تحديد من يتعرّض ومصادر الخطر ومدى فعالية الضوابط","تنفيذ JSA وتقييم COSHH بواسطة أشخاص أكفاء"],vio:["استخدام مادة دون تقييم مخاطر رسمي","تجاهل طرق دخول المادة للجسم","عدم تسجيل نتائج التقييم أو مراجعتها"]},
+{t:"تسلسل الضوابط",s:"تجنّب/استبدال المادة، ثم ضوابط هندسية، ثم إدارية، ثم PPE كملاذ أخير.",req:["أولاً: تجنّب المادة أو استبدالها بأقل خطورة","ثانياً: التحكم عند المصدر (تغليف العملية والتهوية)","ثالثاً: ضوابط إدارية (تقليل عدد المعرّضين ومدة التعرّض)","أخيراً: معدات الوقاية الشخصية (PPE)"],vio:["الاعتماد على PPE بدل الضوابط الأعلى","تجاهل بدائل أقل خطورة","تعريض عدد كبير من العاملين دون داعٍ"]},
+{t:"معدات الوقاية والوسم واللافتات",s:"معدات وقاية مناسبة ووسم واضح لكل حاوية ومخزن.",req:["ملابس واقية وحماية للعين/الوجه وأجهزة تنفس حسب JSA","وسم كل حاوية باسم المنتج والمخاطر ومتطلبات الوقاية","الوسم بالعربية والإنجليزية كحد أدنى، ثابت ومقروء","الحاوية المجهولة تُوسَم «تحذير — لا تُستخدم: مادة مجهولة» وتُعزَل"],vio:["استخدام مادة دون معدات الوقاية المطلوبة","حاويات دون وسم أو بوسم غير واضح","إزالة أو تشويه الملصقات"]},
+{t:"التخزين والفصل",s:"تُخزَّن المواد بأمان مع فصل غير المتوافقة والاحتواء الثانوي.",req:["توفّر السجل وSDS بالمخزن، ووصول مقيّد للمخوّلين","فصل المواد غير المتوافقة (Segregation) حسب جدول الفصل","احتواء ثانوي، والسوائل القابلة للاشتعال بسعة احتواء ١١٠٪","تأريض الحاويات عند سكب السوائل القابلة للاشتعال، ولافتات «ممنوع اللهب/التدخين»","تهوية آمنة من الانفجار وإضاءة/تركيبات كهربائية آمنة جوهرياً"],vio:["تخزين مواد غير متوافقة معاً","سائل قابل للاشتعال دون احتواء أو تأريض","إبقاء مواد قابلة للاحتراق (خشب/كرتون) في مخزن السوائل القابلة للاشتعال"]},
+{t:"النقل والتخلص والانسكاب",s:"نقل مرخّص وتخلّص آمن، ومعالجة الانسكابات فوراً.",req:["شهادة نقل، ولوحات (Placards) ووسم المركبة، وإجراءات طوارئ لدى السائق","توفّر عدة انسكاب (Spill kit) بالقرب لاحتواء أي تسرّب","تخزين النفايات في منطقة مخصصة مع احتواء ثانوي وفصل","التخلص عبر مقاولين مرخّصين والرجوع لـ SDS للتخلص"],vio:["نقل مواد خطرة دون شهادة أو لوحات","تنظيف انسكاب دون عدة انسكاب أو PPE","التخلص العشوائي من النفايات الخطرة"]},
+{t:"المواد المشعة والمراقبة",s:"احتياطات خاصة للمواد المشعة ومراقبة الأنظمة.",req:["المواد المشعة تُخزَّن في خزائن مبطّنة بالرصaص، وبكمية يوم عمل واحد فقط","إشراف ضابط أمان إشعاعي معتمد، وتأمين المصادر ضد الوصول غير المصرّح","وسم الأنابيب الحاملة للمواد الخطرة واتجاه التدفق","حدود تشغيل آمنة موثّقة ومعلّمة، ومراقبة مستمرة (عناصر حرجة للسلامة)"],vio:["تخزين مواد مشعة دون تدريع أو ضابط إشعاعي","أنابيب غير موسومة بمحتواها","تجاوز حدود التشغيل الآمنة"]}],
+swa:{t:"تسلسل التعامل الآمن مع المواد الخطرة",s:"يمرّ التعامل مع المادة الخطرة بتسلسل منظّم من التحديد حتى التخلص لضمان الأمان.",
+steps:["التحديد — تحديد المادة ومراجعة SDS وتصنيفها","تقييم المخاطر — إجراء COSHH/JSA وإصدار شهادة المناولة","اختيار الضوابط — تطبيق تسلسل الضوابط ومعدات الوقاية","التخزين والنقل — الفصل والوسم والاحتواء الثانوي","الاستخدام الآمن — مراقبة التعرّض ومعالجة الانسكاب فوراً","التخلص — عبر مقاول مرخّص وتحديث السجل"]},
+scen:[
+{t:"عامل على وشك استخدام مادة كيميائية لكن صحيفة بيانات السلامة (SDS) غير متوفرة لها.",o:["إيقاف الاستخدام حتى توفّر SDS للمادة","استخدامها لأنها تبدو معروفة","استخدامها بكمية قليلة فقط","سؤال زميل عن مخاطرها والمتابعة"],a:0,e:"إن لم تتوفر SDS لمادة، فلا تُستخدم ولا تُنقَل ولا تُخزَّن حتى تتوفر الصحيفة لتحديد مخاطرها ووسائل الوقاية."},
+{t:"وجدت حاوية دون ملصق ولا يُعرف محتواها في منطقة العمل.",o:["وسمها «تحذير — لا تُستخدم: مادة مجهولة» وعزلها حتى تحديد المحتوى","استخدامها بحذر","نقلها للمخزن العام","سكب محتواها للتخلص منه"],a:0,e:"الحاوية مجهولة المحتوى تُوسَم بوضوح «تحذير — لا تُستخدم: مادة مجهولة» وتُعزَل حتى تحديد محتواها، وإن تعذّر يُتخلَّص منها وفق إدارة النفايات."},
+{t:"لاحظت تخزين حمض ومادة مؤكسدة (غير متوافقتين) معاً على الرف نفسه.",o:["فصل المواد غير المتوافقة حسب جدول الفصل ومسافة/حاجز مناسب","تركها فالكمية قليلة","تغطيتها بقماش فقط","نقلهما معاً لمخزن آخر"],a:0,e:"يجب فصل المواد غير المتوافقة (Segregation) حسب جدول الفصل في SDS لمنع التفاعلات الخطرة، بالمسافة أو الحواجز."},
+{t:"مخزن سوائل قابلة للاشتعال يحتوي على كرتون وخشب، ويُدخَّن قربه، والحاويات غير مؤرّضة.",o:["إزالة القابل للاحتراق، تأريض الحاويات، ووضع لافتات «ممنوع اللهب/التدخين»","المتابعة فالكمية محدودة","الاكتفاء بمطفأة قريبة","التدخين خارج المخزن مباشرة"],a:0,e:"مخازن السوائل القابلة للاشتعال تُبقى خالية من المواد القابلة للاحتراق، وتُؤرَّض الحاويات عند السكب، وتُعرَض لافتات «ممنوع اللهب/التدخين»."},
+{t:"حدث انسكاب كيميائي، وعامل يبدأ تنظيفه بيديه دون عدة انسكاب أو معدات وقاية.",o:["إيقافه واستخدام عدة الانسكاب ومعدات الوقاية لاحتواء الانسكاب والإبلاغ","تركه يجفّ","مسحه بقطعة قماش","دفع المادة بالمكنسة"],a:0,e:"يجب احتواء الانسكاب باستخدام عدة الانسكاب (Spill kit) ومعدات الوقاية المناسبة، والرجوع لـ SDS، والإبلاغ عن الحادث."}],
+bank:[
+{q:"ما أقصى عمر لصحيفة بيانات السلامة (SDS)؟",o:["٥ سنوات","١٠ سنوات","سنة واحدة","بلا حد"],a:0,e:"يجب أن تكون SDS أقل من ٥ سنوات من تاريخ الإصدار لضمان صحة المعلومات."},
+{q:"من كم نقطة تتكوّن صيغة صحيفة بيانات السلامة القياسية؟",o:["١٦ نقطة","٨ نقاط","٤ نقاط","٢٠ نقطة"],a:0,e:"تُستخدم صيغة SDS المكوّنة من ١٦ نقطة لكل مادة خطرة."},
+{q:"ماذا يجب إذا لم تتوفر SDS لمادة؟",o:["عدم استخدامها أو نقلها أو تخزينها","استخدامها بحذر","استخدام نصف الكمية","سؤال زميل والمتابعة"],a:0,e:"إن لم تتوفر SDS فلا تُستخدم المادة ولا تُنقَل ولا تُخزَّن حتى تتوفر."},
+{q:"ما نظام تحديد المخاطر المعتمد في الضابط؟",o:["NFPA 704 (المعيّن)","GHS فقط","لا يوجد","تصنيف داخلي"],a:0,e:"يعتمد الضابط نظام NFPA 704 (المعيّن الماسي: صحة/اشتعال/تفاعل/خاص)، مع إمكانية استخدام رموز GHS."},
+{q:"ما سعة الاحتواء الثانوي المطلوبة لتخزين السوائل القابلة للاشتعال؟",o:["١١٠٪ من السعة","٥٠٪","١٠٠٪ فقط","٢٥٪"],a:0,e:"يُحدَّد احتواء السوائل القابلة للاشتعال بنسبة ١١٠٪ من سعة التخزين (وفي الخزانات: ١١٠٪ لأكبر خزان أو ٢٥٪ للإجمالي أيهما أكبر)."},
+{q:"ما طرق دخول المادة الخطرة إلى الجسم؟",o:["الاستنشاق، الابتلاع، الامتصاص، الحقن","السمع فقط","الرؤية فقط","لا شيء"],a:0,e:"طرق الدخول: الاستنشاق، الابتلاع، الامتصاص عبر الجلد/العين، والحقن (بالأدوات الحادة الملوثة)."},
+{q:"ما أول خيار في تسلسل الضوابط للمواد الخطرة؟",o:["تجنّب المادة أو استبدالها بأقل خطورة","استخدام PPE","تقليل عدد العاملين","التدريب فقط"],a:0,e:"الأفضل تجنّب استخدام المادة الخطرة أو استبدالها بمادة/عملية أقل خطورة، وPPE كملاذ أخير."},
+{q:"ماذا تفعل بحاوية مجهولة المحتوى؟",o:["توسمها «تحذير — لا تُستخدم: مادة مجهولة» وتعزلها","تستخدمها بحذر","تتركها في مكانها","تسكب محتواها"],a:0,e:"تُوسَم الحاوية المجهولة «تحذير — لا تُستخدم: مادة مجهولة» وتُعزَل حتى تحديد محتواها."},
+{q:"كيف تُخزَّن المواد الكيميائية غير المتوافقة؟",o:["تُفصَل (Segregation) بمسافة أو حاجز","تُخزَّن معاً لتوفير المساحة","تُخلَط في حاوية واحدة","لا يهم"],a:0,e:"تُفصَل المواد غير المتوافقة حسب جدول الفصل لمنع التفاعلات الخطرة."},
+{q:"ما اللغة الدنيا المطلوبة لوسم المواد الخطرة؟",o:["العربية والإنجليزية","العربية فقط","الإنجليزية فقط","أي لغة"],a:0,e:"يجب أن يكون الوسم بالعربية والإنجليزية كحد أدنى، ثابتاً ومقروءاً ودائماً."},
+{q:"ما الإجراء المطلوب عند سكب/نقل السوائل القابلة للاشتعال؟",o:["التأريض (Grounding) للحاويات","تسخينها","تركها مكشوفة","الإسراع فقط"],a:0,e:"تُؤرَّض الخزائن والحاويات عند سكب السوائل القابلة للاشتعال لتفادي الكهرباء الساكنة والاشتعال."},
+{q:"من يطوّر سجل المواد الخطرة ويضمن الوسم وتوفّر SDS؟",o:["منسق المواد الخطرة","السائق","أي عامل","المدير المالي"],a:0,e:"منسق المواد الخطرة يطوّر السجل ويضمن وسم الحاويات وتوفّر صحائف بيانات السلامة."},
+{q:"ماذا يجب عند حدوث انسكاب كيميائي؟",o:["استخدام عدة الانسكاب (Spill kit) وPPE والإبلاغ","تركه يجفّ","مسحه باليد","تجاهله إن كان قليلاً"],a:0,e:"يُحتوى الانسكاب بعدة الانسكاب ومعدات الوقاية مع الرجوع لـ SDS والإبلاغ عن الحادث."},
+{q:"كيف تُخزَّن المواد المشعة؟",o:["في خزائن مبطّنة بالرصاص وبكمية يوم عمل واحد","في مخزن عادي","دون تدريع","مع المواد القابلة للاشتعال"],a:0,e:"تُخزَّن المواد المشعة في خزائن خاصة مبطّنة بالرصاص، ولا يُجلَب إلا ما يلزم ليوم عمل واحد تحت إشراف ضابط أمان إشعاعي."}]};
+</script>
+<script>
+I18N.en={dir:"ltr",name:"English",optLbl:["A","B","C","D"],
+ui:{appTitle:"Hazardous Substances",appSub:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",
+regTitle:"Register to Start",regSub:"Control of Hazardous Substances Awareness Program",
+fName:"Full Name",fId:"Employee ID",eName:"Please enter your full name",eId:"Please enter your employee ID",start:"Start",empNo:"Employee ID",
+progT:"Your Progress",bdLearn:"Learn",bdScen:"Scenarios",bdSwa:"Safe Handling",bdQuiz:"Quiz",
+learnT:"Learn the Requirements",learnS:"10 topics + the safe handling sequence",
+scenT:"Field Scenarios",scenS:"Make the safe decision on site",
+swaT:"Order the Handling Sequence",swaS:"Put the safe handling steps in order",
+quizT:"Final Quiz",quizS:"10 questions — 30 seconds each",quizLocked:"Complete the learning module to unlock",
+rulesTitle:"Hazardous Substances Topics",reqT:"✓ Key Requirements",vioT:"✕ Example Violations",swaStepsT:"Safe Handling Sequence",
+markRead:"Mark as read",markedRead:"Read ✓",
+scenTitle:"Field Scenarios",scenQ:"What is the correct action?",scenOf:(a,b)=>`${a}/${b}`,next:"Next",finish:"Finish",
+swaTitle:"Order the Handling Sequence",swaIntro:"Arrange the six safe hazardous-substance handling steps in the correct order — from identification to disposal — using the move arrows.",
+swaCheck:"Check the order",swaOk:"Excellent! The order is exactly right.",swaNo:"Not quite — the green steps are in the right place. Try again.",swaRetry:"Try again",
+correctT:"Correct",wrongT:"Incorrect",timeUp:"Time's up",
+qOf:(a,b)=>`Question ${a} of ${b}`,nextQ:"Next Question",showRes:"Show Result",
+resLbl:"Score",pass:"Passed ✓",fail:"Not Passed",
+passSub:p=>`Well done! You passed (pass mark ${p}%)`,failSub:p=>`Pass mark is ${p}% — please try again`,
+stCorrect:"Correct",stWrong:"Wrong",stTotal:"Total Questions",
+certK:"Certificate of Completion",certT:"Hazardous Substances",certMeta:(id,p,d)=>`Employee ID: ${id} — Score: ${p}% — ${d}`,
+certSign:"Prepared by: Ashraf Alhag — Riyadh Suburbs Electricity Dept.",
+btnDl:"Download Result",btnRetake:"Retake Quiz",btnHome:"Home",
+adminTitle:"Admin Panel",adminH:"Export Trainee Data",adminP:"Enter the admin code to view and export completed-course data",
+fCode:"Admin Code",eCode:"Incorrect code",btnUnlock:"Enter",
+adminData:"Trainee Records",aTotal:"Trainees",aPass:"Passed",aAvg:"Average",
+thName:"Name",thId:"Employee ID",thScore:"Score",thStatus:"Status",thDate:"Date",
+stPass:"Passed",stFail:"Failed",emptyMsg:"No trainees recorded yet.",
+btnCsv:"Download Excel/CSV",btnRefresh:"Refresh",btnCopy:"Copy Data (CSV)",
+noteStore:"ℹ️ Data is stored persistently and shared across all app users.",
+noteMem:"⚠️ Persistent storage unavailable here — data lasts this session only.",
+ftSig:"Prepared by: Ashraf Alhag",ftOrg:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",ftAdmin:"Admin Panel",
+tNoData:"No data available",tCopied:"Data copied",tDl:"File downloaded",tDlRes:"Result downloaded",tRefresh:"Refreshed",
+tLearnDone:"🎉 Learning module completed!",tScenDone:"🎯 Scenarios completed!",tSwaDone:"🧪 Safe handling sequence mastered!",tLocked:"Complete the learning module first",
+csvHead:["Name","Employee ID","Score %","Correct","Total","Status","Date"]},
+rules:[
+{t:"What Are Hazardous Substances?",s:"Substances classified as a physical or health hazard, existing in many forms (solid, liquid, gas, vapour, dust, mist, fume).",req:["Physical hazard: explosive, flammable, oxidizer, water-reactive","Health hazard: toxic, corrosive, irritant, carcinogenic, radioactive","Develop and periodically update a hazardous-substances register","Issue a hazardous-substances handling certificate and vehicle-entry certificate"],vio:["Using a substance without knowing its hazard","Not maintaining a hazardous-substances register","Ignoring an inhalable form (dust/fume)"]},
+{t:"Roles & Responsibilities",s:"Defined roles ensure safe management of hazardous substances.",req:["Management provides tools, storage, training and annual audits","The Hazardous Substances Coordinator maintains the register, labelling and SDS availability","Employees follow procedures, use PPE and report spills","Contractors provide resources, assess their work and dispose of their waste"],vio:["Using unapproved substances or ones with no label/SDS","No Hazardous Substances Coordinator assigned","Transporting substances without the coordinator's approval"]},
+{t:"Safety Data Sheets (SDS)",s:"Every hazardous substance has a 16-point SDS available at points of use and storage.",req:["A 16-point SDS format, points 1–11 and 16 as a minimum","Less than 5 years old from the date of issue","Available to everyone who transports, stores or uses it (and first aiders)","If an SDS is not available: the substance is not used, transported or stored"],vio:["Using a substance with no SDS available","Relying on an SDS older than 5 years","Altering the content of a safety data sheet"]},
+{t:"Classification & Labelling (NFPA 704 / GHS)",s:"Hazardous substances are classified into nine classes with symbols and the NFPA diamond.",req:["Classes 1–9: explosives, gases, flammable liquids, flammable solids, oxidizers","Toxic/infectious, radioactive, corrosive, and miscellaneous dangerous","The NFPA 704 diamond: health, flammability, instability and special hazards","Use GHS symbols and hazardous-material signage"],vio:["Assigning the wrong class to a substance","Not displaying the hazard diamond/symbols","Mixing up information without referring to the SDS"]},
+{t:"Risk Assessment (COSHH/JSA)",s:"Every use of a hazardous substance is assessed before first use.",req:["Gather information, evaluate risks, decide controls, record, and review","Identify routes of entry: inhalation, ingestion, skin absorption, injection","Identify who is exposed, hazard sources and the effectiveness of controls","Conduct the JSA and COSHH assessment by competent people"],vio:["Using a substance without a formal risk assessment","Ignoring the routes of entry into the body","Not recording or reviewing the assessment results"]},
+{t:"Hierarchy of Controls",s:"Avoid/substitute the substance, then engineering controls, then administrative, then PPE last.",req:["First: avoid the substance or substitute a less hazardous one","Second: control at source (enclose the process, ventilation)","Third: administrative controls (fewer exposed, shorter exposure)","Last: personal protective equipment (PPE)"],vio:["Relying on PPE instead of higher controls","Ignoring less hazardous alternatives","Exposing many workers unnecessarily"]},
+{t:"PPE, Labelling & Signage",s:"Suitable PPE and clear labelling of every container and store.",req:["Protective clothing, eye/face protection and respiratory protection per the JSA","Label each container with the product name, hazards and PPE requirements","Labelling in Arabic and English at a minimum, secure and legible","An unknown container is labelled 'CAUTION—DO NOT USE: UNKNOWN SUBSTANCE' and isolated"],vio:["Using a substance without the required PPE","Containers with no label or an unclear label","Removing or defacing labels"]},
+{t:"Storage & Segregation",s:"Substances are stored safely with incompatibles segregated and secondary containment.",req:["The register and SDS available in the store, access restricted to authorized","Segregate incompatible substances per the segregation chart","Secondary containment; flammable liquids at 110% containment capacity","Ground containers when dispensing flammable liquids; 'No flames/No smoking' signs","Explosion-safe ventilation and intrinsically safe electrical fittings"],vio:["Storing incompatible substances together","A flammable liquid with no containment or grounding","Keeping combustibles (wood/carton) in a flammable-liquid store"]},
+{t:"Transport, Disposal & Spills",s:"Licensed transport and safe disposal, with spills dealt with immediately.",req:["A transport certificate, placards, vehicle labelling and emergency procedures for the driver","A spill kit available nearby to contain any release","Store waste in a designated area with secondary containment and segregation","Dispose through licensed contractors and refer to the SDS for disposal"],vio:["Transporting hazardous substances with no certificate or placards","Cleaning a spill without a spill kit or PPE","Random disposal of hazardous waste"]},
+{t:"Radioactive Material & Monitoring",s:"Special precautions for radioactive material and monitoring of systems.",req:["Radioactive material stored in lead-lined cabinets and only a one-day quantity","Under a certified radiation safety officer; sources secured against unauthorized access","Pipes carrying hazardous substances marked with contents and flow direction","Documented and marked safe operating limits; continuous monitoring (safety-critical elements)"],vio:["Storing radioactive material without shielding or a radiation officer","Pipes not marked with their contents","Exceeding the safe operating limits"]}],
+swa:{t:"The Safe Handling Sequence",s:"Handling a hazardous substance follows a structured sequence from identification to disposal to ensure safety.",
+steps:["Identify — identify the substance, review the SDS and its classification","Assess risk — do a COSHH/JSA and issue the handling certificate","Select controls — apply the hierarchy of controls and PPE","Store & transport — segregation, labelling and secondary containment","Safe use — monitor exposure and deal with spills immediately","Dispose — through a licensed contractor and update the register"]},
+scen:[
+{t:"A worker is about to use a chemical, but no Safety Data Sheet (SDS) is available for it.",o:["Stop use until an SDS is available for the substance","Use it since it looks familiar","Use only a small amount","Ask a colleague about its hazards and continue"],a:0,e:"If no SDS is available for a substance, it is not used, transported or stored until the SDS is available to identify its hazards and controls."},
+{t:"You find an unlabelled container whose contents are unknown in the work area.",o:["Label it 'CAUTION—DO NOT USE: UNKNOWN SUBSTANCE' and isolate it until identified","Use it carefully","Move it to the general store","Pour out its contents to dispose of them"],a:0,e:"An unknown container is clearly labelled 'CAUTION—DO NOT USE: UNKNOWN SUBSTANCE' and isolated until identified; if it cannot be, it is disposed of per waste management."},
+{t:"You notice an acid and an oxidizer (incompatible) stored together on the same shelf.",o:["Segregate the incompatible substances per the segregation chart with distance/barrier","Leave them, the quantity is small","Just cover them with cloth","Move them together to another store"],a:0,e:"Incompatible substances must be segregated per the SDS segregation chart to prevent dangerous reactions, by distance or barriers."},
+{t:"A flammable-liquid store contains cartons and wood, smoking occurs nearby, and containers are not grounded.",o:["Remove combustibles, ground the containers, and post 'No flames/No smoking' signs","Continue, the quantity is limited","Just keep an extinguisher nearby","Smoke just outside the store"],a:0,e:"Flammable-liquid stores are kept free of combustibles, containers are grounded when dispensing, and 'No flames/No smoking' signs are displayed."},
+{t:"A chemical spill occurs, and a worker starts cleaning it with bare hands, with no spill kit or PPE.",o:["Stop, use the spill kit and PPE to contain the spill, and report it","Let it dry","Wipe it with a cloth","Push it with a broom"],a:0,e:"The spill must be contained with a spill kit and suitable PPE, referring to the SDS, and the incident reported."}],
+bank:[
+{q:"What is the maximum age of a Safety Data Sheet (SDS)?",o:["5 years","10 years","1 year","No limit"],a:0,e:"An SDS must be less than 5 years old from the date of issue to ensure current information."},
+{q:"How many points does a standard SDS format contain?",o:["16 points","8 points","4 points","20 points"],a:0,e:"A 16-point SDS format is used for each hazardous substance."},
+{q:"What must happen if no SDS is available for a substance?",o:["Do not use, transport or store it","Use it carefully","Use half the amount","Ask a colleague and continue"],a:0,e:"If no SDS is available, the substance is not used, transported or stored until one is available."},
+{q:"Which hazard identification system does the standard adopt?",o:["NFPA 704 (the diamond)","GHS only","None","An internal classification"],a:0,e:"The standard adopts NFPA 704 (the diamond: health/flammability/instability/special), with GHS symbols also usable."},
+{q:"What secondary containment capacity is required for storing flammable liquids?",o:["110% of the capacity","50%","100% only","25%"],a:0,e:"Flammable-liquid containment is set at 110% of the store capacity (for tanks: 110% of the biggest tank or 25% of the total, whichever is greater)."},
+{q:"What are the routes of entry of a hazardous substance into the body?",o:["Inhalation, ingestion, absorption, injection","Hearing only","Sight only","None"],a:0,e:"Routes of entry: inhalation, ingestion, skin/eye absorption, and injection (via contaminated sharps)."},
+{q:"What is the first option in the hierarchy of controls for hazardous substances?",o:["Avoid the substance or substitute a less hazardous one","Use PPE","Reduce the number of workers","Training only"],a:0,e:"It is best to avoid using the hazardous substance or substitute a less hazardous substance/process, with PPE as a last resort."},
+{q:"What do you do with a container of unknown contents?",o:["Label it 'CAUTION—DO NOT USE: UNKNOWN SUBSTANCE' and isolate it","Use it carefully","Leave it where it is","Pour out its contents"],a:0,e:"An unknown container is labelled 'CAUTION—DO NOT USE: UNKNOWN SUBSTANCE' and isolated until its contents are identified."},
+{q:"How are incompatible chemicals stored?",o:["Segregated by distance or a barrier","Stored together to save space","Mixed in one container","It doesn't matter"],a:0,e:"Incompatible substances are segregated per the segregation chart to prevent dangerous reactions."},
+{q:"What is the minimum language required for hazardous-substance labels?",o:["Arabic and English","Arabic only","English only","Any language"],a:0,e:"Labelling must be in Arabic and English at a minimum, secure, legible and durable."},
+{q:"What is required when dispensing/transferring flammable liquids?",o:["Grounding of containers","Heating them","Leaving them uncovered","Just hurrying"],a:0,e:"Cabinets and containers are grounded when dispensing flammable liquids to avoid static electricity and ignition."},
+{q:"Who develops the hazardous-substances register and ensures labelling and SDS availability?",o:["The Hazardous Substances Coordinator","The driver","Any worker","The finance manager"],a:0,e:"The Hazardous Substances Coordinator develops the register and ensures containers are labelled and SDS are available."},
+{q:"What should you do when a chemical spill occurs?",o:["Use the spill kit and PPE and report it","Let it dry","Wipe it by hand","Ignore it if small"],a:0,e:"The spill is contained with a spill kit and PPE, referring to the SDS, and the incident is reported."},
+{q:"How is radioactive material stored?",o:["In lead-lined cabinets and only a one-day quantity","In a normal store","With no shielding","With flammable materials"],a:0,e:"Radioactive material is stored in special lead-lined cabinets, and only a one-day quantity is brought, under a radiation safety officer."}]};
+</script>
+<script>
+I18N.ur={dir:"rtl",name:"اردو",optLbl:["ا","ب","ج","د"],
+ui:{appTitle:"خطرناک مواد کا کنٹرول",appSub:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",
+regTitle:"شروع کرنے کے لیے رجسٹر کریں",regSub:"خطرناک مواد کے کنٹرول کا آگاہی پروگرام",
+fName:"مکمل نام",fId:"ملازمت نمبر",eName:"براہ کرم مکمل نام درج کریں",eId:"براہ کرم ملازمت نمبر درج کریں",start:"شروع کریں",empNo:"ملازمت نمبر",
+progT:"آپ کی پیش رفت",bdLearn:"سیکھیں",bdScen:"حالات",bdSwa:"محفوظ ہینڈلنگ",bdQuiz:"امتحان",
+learnT:"متقاضے سیکھیں",learnS:"دس موضوعات + محفوظ ہینڈلنگ کی ترتیب",
+scenT:"عملی حالات",scenS:"میدان میں محفوظ فیصلہ کریں",
+swaT:"ہینڈلنگ کی ترتیب لگائیں",swaS:"محفوظ ہینڈلنگ کے مراحل ترتیب دیں",
+quizT:"حتمی امتحان",quizS:"۱۰ سوالات — ہر سوال ۳۰ سیکنڈ",quizLocked:"امتحان کھولنے کے لیے پہلے سیکھیں",
+rulesTitle:"خطرناک مواد کے موضوعات",reqT:"✓ بنیادی تقاضے",vioT:"✕ خلاف ورزیوں کی مثالیں",swaStepsT:"محفوظ ہینڈلنگ کی ترتیب",
+markRead:"پڑھ لیا نشان لگائیں",markedRead:"پڑھ لیا ✓",
+scenTitle:"عملی حالات",scenQ:"درست اقدام کیا ہے؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"اگلا",finish:"مکمل",
+swaTitle:"ہینڈلنگ کی ترتیب لگائیں",swaIntro:"خطرناک مواد کی محفوظ ہینڈلنگ کے چھ مراحل کو شناخت سے ضائع کرنے تک درست ترتیب میں تیر بٹنوں سے لگائیں۔",
+swaCheck:"ترتیب جانچیں",swaOk:"شاندار! ترتیب بالکل درست ہے۔",swaNo:"ترتیب درست نہیں — سبز مراحل اپنی درست جگہ پر ہیں۔ دوبارہ کوشش کریں۔",swaRetry:"دوبارہ کوشش",
+correctT:"درست جواب",wrongT:"غلط جواب",timeUp:"وقت ختم",
+qOf:(a,b)=>`سوال ${num(a)} از ${num(b)}`,nextQ:"اگلا سوال",showRes:"نتیجہ دیکھیں",
+resLbl:"نتیجہ",pass:"کامیاب ✓",fail:"ناکام",
+passSub:p=>`شاباش! آپ کامیاب ہوئے (کامیابی کی حد ${num(p)}٪)`,failSub:p=>`کامیابی کی حد ${num(p)}٪ — دوبارہ کوشش کریں`,
+stCorrect:"درست",stWrong:"غلط",stTotal:"کل سوالات",
+certK:"تکمیل کا سرٹیفکیٹ",certT:"خطرناک مواد کا کنٹرول",certMeta:(id,p,d)=>`ملازمت نمبر: ${id} — نتیجہ: ${num(p)}٪ — ${d}`,
+certSign:"تیار کردہ: اشرف الحاج — ریاض مضافات بجلی انتظامیہ",
+btnDl:"نتیجہ ڈاؤن لوڈ",btnRetake:"دوبارہ امتحان",btnHome:"مرکزی صفحہ",
+adminTitle:"ایڈمن پینل",adminH:"تربیت یافتہ افراد کا ڈیٹا",adminP:"ڈیٹا دیکھنے کے لیے ایڈمن کوڈ درج کریں",
+fCode:"ایڈمن کوڈ",eCode:"کوڈ غلط ہے",btnUnlock:"داخل ہوں",
+adminData:"تربیت یافتہ افراد",aTotal:"کل افراد",aPass:"کامیاب",aAvg:"اوسط",
+thName:"نام",thId:"ملازمت نمبر",thScore:"نتیجہ",thStatus:"حیثیت",thDate:"تاریخ",
+stPass:"کامیاب",stFail:"ناکام",emptyMsg:"ابھی تک کوئی فرد درج نہیں ہوا۔",
+btnCsv:"Excel/CSV ڈاؤن لوڈ",btnRefresh:"تازہ کریں",btnCopy:"ڈیٹا کاپی کریں (CSV)",
+noteStore:"ℹ️ ڈیٹا مستقل محفوظ ہے اور تمام صارفین میں مشترک ہے۔",
+noteMem:"⚠️ مستقل اسٹوریج دستیاب نہیں — ڈیٹا صرف اس سیشن کے لیے۔",
+ftSig:"تیار کردہ: اشرف الحاج",ftOrg:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",ftAdmin:"ایڈمن پینل",
+tNoData:"کوئی ڈیٹا نہیں",tCopied:"ڈیٹا کاپی ہو گیا",tDl:"فائل ڈاؤن لوڈ ہو گئی",tDlRes:"نتیجہ ڈاؤن لوڈ ہو گیا",tRefresh:"تازہ ہو گیا",
+tLearnDone:"🎉 سیکھنے کا مرحلہ مکمل!",tScenDone:"🎯 عملی حالات مکمل!",tSwaDone:"🧪 محفوظ ہینڈلنگ کی ترتیب پر عبور!",tLocked:"پہلے سیکھنے کا مرحلہ مکمل کریں",
+csvHead:["نام","ملازمت نمبر","نتیجہ %","درست","کل","حیثیت","تاریخ"]},
+rules:[
+{t:"خطرناک مواد کیا ہیں اور ان کی شناخت",s:"طبعی یا صحت کے خطرے کے طور پر درجہ بند مواد، جو کئی شکلوں میں ہوتے ہیں (ٹھوس، مائع، گیس، بخار، دھول، دھند، دھواں)۔",req:["طبعی خطرہ: دھماکہ خیز، آتش گیر، آکسیڈائزر، پانی سے متعامل","صحت خطرہ: زہریلا، اکالنے والا، مہیج، سرطان زا، تابکار","خطرناک مواد کا رجسٹر بنائیں اور وقتاً فوقتاً اپ ڈیٹ کریں","خطرناک مواد ہینڈلنگ سرٹیفکیٹ اور گاڑی داخلہ سرٹیفکیٹ جاری کریں"],vio:["مادہ کی خطورت جانے بغیر استعمال","خطرناک مواد کا رجسٹر نہ رکھنا","سانس میں جانے والی شکل (دھول/دھواں) نظرانداز"]},
+{t:"کردار و ذمہ داریاں",s:"متعین کردار خطرناک مواد کے محفوظ انتظام کو یقینی بناتے ہیں۔",req:["انتظامیہ آلات، اسٹوریج، تربیت اور سالانہ آڈٹ فراہم کرے","خطرناک مواد کوآرڈینیٹر رجسٹر بنائے، لیبلنگ اور SDS دستیابی یقینی بنائے","ملازمین طریقہ کار اپنائیں، PPE استعمال کریں اور اسپل رپورٹ کریں","ٹھیکیدار وسائل فراہم، کام کا خطرہ جائزہ اور اپنے فضلے کا نمٹان کرے"],vio:["غیر منظور یا بغیر لیبل/SDS مواد استعمال","خطرناک مواد کوآرڈینیٹر مقرر نہ کرنا","کوآرڈینیٹر کی منظوری کے بغیر مواد منتقل"]},
+{t:"سیفٹی ڈیٹا شیٹس (SDS)",s:"ہر خطرناک مادے کی ۱۶ نکاتی SDS استعمال و اسٹوریج مقامات پر دستیاب ہو۔",req:["۱۶ نکاتی SDS فارمیٹ، نکات ۱–۱۱ اور ۱۶ کم از کم","اجرا کی تاریخ سے ۵ سال سے کم پرانی","منتقل، ذخیرہ یا استعمال کرنے والے سب کے لیے دستیاب (اور ابتدائی طبی امداد)","SDS دستیاب نہ ہو تو مادہ استعمال، منتقل یا ذخیرہ نہ ہو"],vio:["بغیر SDS مادہ استعمال","۵ سال سے پرانی SDS پر انحصار","سیفٹی ڈیٹا شیٹ کا مواد تبدیل کرنا"]},
+{t:"درجہ بندی و علامات (NFPA 704 / GHS)",s:"خطرناک مواد نو کلاسوں میں علامات اور NFPA ڈائمنڈ کے ساتھ درجہ بند۔",req:["کلاس ۱–۹: دھماکہ خیز، گیسیں، آتش گیر مائع، ٹھوس، آکسیڈائزر","زہریلے/متعدی، تابکار، اکالنے والے، اور متفرق خطرناک","NFPA 704 ڈائمنڈ: صحت، آتش گیری، عدم استحکام اور خاص خطرات","GHS علامات اور خطرناک مواد کے نشانات استعمال کریں"],vio:["مادہ کو غلط کلاس دینا","خطرے کا ڈائمنڈ/علامات نہ دکھانا","SDS دیکھے بغیر معلومات ملانا"]},
+{t:"خطرے کی تشخیص (COSHH/JSA)",s:"ہر خطرناک مادے کے استعمال کا پہلی بار سے پہلے جائزہ لیا جاتا ہے۔",req:["معلومات جمع، خطرہ جائزہ، کنٹرول، ریکارڈ، نظرثانی","داخلے کے راستے: سانس، نگلنا، جلد جذب، انجیکشن","کون متاثر، خطرے کے ذرائع اور کنٹرول کی مؤثریت متعین","اہل افراد JSA اور COSHH جائزہ کریں"],vio:["بغیر باضابطہ خطرہ جائزہ مادہ استعمال","جسم میں داخلے کے راستے نظرانداز","جائزہ نتائج ریکارڈ یا نظرثانی نہ کرنا"]},
+{t:"کنٹرول کی ترتیب",s:"مادہ سے گریز/متبادل، پھر انجینئرنگ، پھر انتظامی، پھر PPE آخر میں۔",req:["پہلے: مادہ سے گریز یا کم خطرناک سے متبادل","دوسرے: ماخذ پر کنٹرول (عمل کو محصور، وینٹیلیشن)","تیسرے: انتظامی کنٹرول (کم متاثرین، کم مدت تعرض)","آخر میں: ذاتی حفاظتی سامان (PPE)"],vio:["اعلیٰ کنٹرول کے بجائے PPE پر انحصار","کم خطرناک متبادل نظرانداز","بلاوجہ زیادہ کارکنوں کو تعرض"]},
+{t:"حفاظتی سامان، لیبلنگ و نشانات",s:"مناسب حفاظتی سامان اور ہر کنٹینر و اسٹور پر واضح لیبل۔",req:["حفاظتی لباس، آنکھ/چہرہ اور سانس حفاظت JSA کے مطابق","ہر کنٹینر پر پروڈکٹ نام، خطرات اور PPE تقاضے لکھیں","لیبلنگ کم از کم عربی و انگریزی، مضبوط اور پڑھنے کے قابل","نامعلوم کنٹینر پر «تنبیہ — استعمال نہ کریں: نامعلوم مادہ» اور علیحدہ کریں"],vio:["بغیر مطلوبہ حفاظتی سامان مادہ استعمال","بغیر لیبل یا غیر واضح لیبل کنٹینر","لیبل ہٹانا یا مسخ کرنا"]},
+{t:"ذخیرہ اور علیحدگی",s:"مواد محفوظ ذخیرہ، غیر متوافق کی علیحدگی اور ثانوی احتواء کے ساتھ۔",req:["رجسٹر و SDS اسٹور میں دستیاب، مجازوں تک رسائی محدود","غیر متوافق مواد کی علیحدگی (Segregation) علیحدگی جدول کے مطابق","ثانوی احتواء؛ آتش گیر مائع ۱۱۰٪ احتواء صلاحیت پر","آتش گیر مائع سکب کرتے وقت کنٹینر ارتھ کریں؛ «شعلہ/تمباکو ممنوع» نشانات","دھماکے سے محفوظ وینٹیلیشن اور بذات خود محفوظ برقی فٹنگز"],vio:["غیر متوافق مواد اکٹھے ذخیرہ","بغیر احتواء یا ارتھنگ آتش گیر مائع","آتش گیر مائع اسٹور میں جلنے والا (لکڑی/کارٹن) رکھنا"]},
+{t:"نقل، نمٹان و اسپل",s:"لائسنس یافتہ نقل اور محفوظ نمٹان، اسپل فوراً سنبھالیں۔",req:["نقل سرٹیفکیٹ، پلے کارڈز، گاڑی لیبلنگ اور ڈرائیور کے لیے ہنگامی طریقہ","کسی رساؤ کو سنبھالنے کے لیے قریب اسپل کٹ دستیاب","فضلہ مخصوص علاقے میں ثانوی احتواء و علیحدگی کے ساتھ","لائسنس یافتہ ٹھیکیداروں سے نمٹان اور SDS سے رجوع"],vio:["بغیر سرٹیفکیٹ یا پلے کارڈ خطرناک مواد نقل","اسپل کٹ یا PPE کے بغیر اسپل صاف","خطرناک فضلے کا بے ترتیب نمٹان"]},
+{t:"تابکار مواد و نگرانی",s:"تابکار مواد کے لیے خاص احتیاط اور نظاموں کی نگرانی۔",req:["تابکار مواد سیسے سے استر شدہ الماریوں میں، صرف ایک دن کے کام کی مقدار","مصدقہ ریڈی ایشن سیفٹی افسر کی نگرانی؛ ذرائع غیر مجاز رسائی سے محفوظ","خطرناک مواد لے جانے والے پائپ مواد اور بہاؤ کی سمت سے نشان زد","دستاویزی و نشان زد محفوظ آپریٹنگ حدود؛ مسلسل نگرانی (اہم حفاظتی عناصر)"],vio:["تابکار مواد بغیر تدریع یا ریڈی ایشن افسر ذخیرہ","پائپ اپنے مواد سے نشان زد نہ ہونا","محفوظ آپریٹنگ حدود سے تجاوز"]}],
+swa:{t:"خطرناک مواد کی محفوظ ہینڈلنگ کی ترتیب",s:"خطرناک مادے کی ہینڈلنگ شناخت سے ضائع کرنے تک منظم ترتیب سے گزرتی ہے تاکہ حفاظت یقینی ہو۔",
+steps:["شناخت — مادہ متعین، SDS کا جائزہ اور اس کی درجہ بندی","خطرہ جائزہ — COSHH/JSA کریں اور ہینڈلنگ سرٹیفکیٹ جاری کریں","کنٹرول کا انتخاب — کنٹرول کی ترتیب اور حفاظتی سامان لاگو کریں","ذخیرہ و نقل — علیحدگی، لیبلنگ اور ثانوی احتواء","محفوظ استعمال — تعرض کی نگرانی اور اسپل فوراً سنبھالنا","نمٹان — لائسنس یافتہ ٹھیکیدار سے اور رجسٹر اپ ڈیٹ"]},
+scen:[
+{t:"ایک کارکن کیمیائی مادہ استعمال کرنے والا ہے مگر اس کی سیفٹی ڈیٹا شیٹ (SDS) دستیاب نہیں۔",o:["استعمال روکیں تاوقتیکہ مادے کی SDS دستیاب ہو","استعمال کریں کیونکہ مانوس لگتا ہے","صرف تھوڑی مقدار استعمال کریں","ساتھی سے خطرات پوچھ کر جاری رکھیں"],a:0,e:"اگر مادے کی SDS دستیاب نہ ہو تو اسے استعمال، منتقل یا ذخیرہ نہ کریں جب تک شیٹ دستیاب نہ ہو تاکہ خطرات و حفاظت متعین ہو۔"},
+{t:"کام کے علاقے میں ایک بغیر لیبل کنٹینر ملا جس کا مواد نامعلوم ہے۔",o:["اس پر «تنبیہ — استعمال نہ کریں: نامعلوم مادہ» لکھیں اور شناخت تک علیحدہ کریں","احتیاط سے استعمال کریں","عام اسٹور منتقل کریں","مواد بہا کر ضائع کریں"],a:0,e:"نامعلوم کنٹینر پر واضح «تنبیہ — استعمال نہ کریں: نامعلوم مادہ» لکھیں اور شناخت تک علیحدہ کریں؛ ممکن نہ ہو تو فضلہ انتظام کے مطابق ضائع کریں۔"},
+{t:"آپ نے دیکھا کہ ایک تیزاب اور آکسیڈائزر (غیر متوافق) ایک ہی شیلف پر اکٹھے ذخیرہ ہیں۔",o:["غیر متوافق مواد کو علیحدگی جدول کے مطابق فاصلہ/رکاوٹ سے علیحدہ کریں","چھوڑ دیں کیونکہ مقدار کم ہے","صرف کپڑے سے ڈھانپیں","دونوں کو ایک ساتھ دوسرے اسٹور منتقل کریں"],a:0,e:"غیر متوافق مواد SDS علیحدگی جدول کے مطابق خطرناک تعاملات روکنے کے لیے فاصلہ یا رکاوٹ سے علیحدہ کریں۔"},
+{t:"آتش گیر مائع اسٹور میں کارٹن و لکڑی، قریب سگریٹ نوشی، اور کنٹینر ارتھ نہیں۔",o:["جلنے والا ہٹائیں، کنٹینر ارتھ کریں، اور «شعلہ/تمباکو ممنوع» نشانات لگائیں","جاری رکھیں کیونکہ مقدار محدود","صرف قریب مطفأة رکھیں","بس اسٹور کے باہر سگریٹ پئیں"],a:0,e:"آتش گیر مائع اسٹور جلنے والے مواد سے پاک رکھے جائیں، سکب کرتے وقت کنٹینر ارتھ ہوں، اور «شعلہ/تمباکو ممنوع» نشانات لگے ہوں۔"},
+{t:"ایک کیمیائی اسپل ہوا اور کارکن اسے بغیر اسپل کٹ یا حفاظتی سامان کے ہاتھوں سے صاف کرنے لگا۔",o:["روکیں اور اسپل کٹ و حفاظتی سامان استعمال کر کے اسپل سنبھالیں اور رپورٹ کریں","سوکھنے دیں","کپڑے سے صاف کریں","جھاڑو سے دھکیلیں"],a:0,e:"اسپل کو اسپل کٹ اور مناسب حفاظتی سامان سے سنبھالیں، SDS سے رجوع کریں، اور واقعہ رپورٹ کریں۔"}],
+bank:[
+{q:"سیفٹی ڈیٹا شیٹ (SDS) کی زیادہ سے زیادہ عمر؟",o:["۵ سال","۱۰ سال","ایک سال","کوئی حد نہیں"],a:0,e:"SDS اجرا کی تاریخ سے ۵ سال سے کم پرانی ہو تاکہ معلومات درست ہوں۔"},
+{q:"معیاری SDS فارمیٹ کتنے نکات پر مشتمل؟",o:["۱۶ نکات","۸ نکات","۴ نکات","۲۰ نکات"],a:0,e:"ہر خطرناک مادے کے لیے ۱۶ نکاتی SDS فارمیٹ استعمال ہوتا ہے۔"},
+{q:"مادے کی SDS دستیاب نہ ہو تو کیا؟",o:["استعمال، نقل یا ذخیرہ نہ کریں","احتیاط سے استعمال کریں","آدھی مقدار استعمال","ساتھی سے پوچھ کر جاری رکھیں"],a:0,e:"SDS دستیاب نہ ہو تو مادہ استعمال، منتقل یا ذخیرہ نہ کریں جب تک دستیاب نہ ہو۔"},
+{q:"ضابطہ کون سا خطرہ شناخت نظام اپناتا ہے؟",o:["NFPA 704 (ڈائمنڈ)","صرف GHS","کوئی نہیں","اندرونی درجہ بندی"],a:0,e:"ضابطہ NFPA 704 (ڈائمنڈ: صحت/آتش گیری/عدم استحکام/خاص) اپناتا ہے، GHS علامات بھی قابل استعمال۔"},
+{q:"آتش گیر مائع ذخیرہ کے لیے ثانوی احتواء صلاحیت؟",o:["صلاحیت کا ۱۱۰٪","۵۰٪","صرف ۱۰۰٪","۲۵٪"],a:0,e:"آتش گیر مائع احتواء اسٹور صلاحیت کا ۱۱۰٪ (ٹینکوں میں: بڑے ٹینک کا ۱۱۰٪ یا کل کا ۲۵٪، جو زیادہ ہو)۔"},
+{q:"خطرناک مادے کے جسم میں داخلے کے راستے؟",o:["سانس، نگلنا، جذب، انجیکشن","صرف سماعت","صرف بصارت","کچھ نہیں"],a:0,e:"داخلے کے راستے: سانس، نگلنا، جلد/آنکھ جذب، اور انجیکشن (آلودہ تیز اشیاء سے)۔"},
+{q:"خطرناک مواد کے کنٹرول کی ترتیب میں پہلا آپشن؟",o:["مادہ سے گریز یا کم خطرناک سے متبادل","PPE استعمال","کارکنوں کی تعداد کم","صرف تربیت"],a:0,e:"بہتر ہے کہ خطرناک مادے سے گریز یا کم خطرناک مادہ/عمل سے متبادل کریں، PPE آخری حربہ۔"},
+{q:"نامعلوم مواد والے کنٹینر کے ساتھ کیا کریں؟",o:["«تنبیہ — استعمال نہ کریں: نامعلوم مادہ» لکھیں اور علیحدہ کریں","احتیاط سے استعمال کریں","جگہ پر چھوڑ دیں","مواد بہا دیں"],a:0,e:"نامعلوم کنٹینر پر «تنبیہ — استعمال نہ کریں: نامعلوم مادہ» لکھیں اور شناخت تک علیحدہ کریں۔"},
+{q:"غیر متوافق کیمیکل کیسے ذخیرہ ہوں؟",o:["فاصلہ یا رکاوٹ سے علیحدہ","جگہ بچانے کو اکٹھے","ایک کنٹینر میں ملا کر","کوئی فرق نہیں"],a:0,e:"غیر متوافق مواد علیحدگی جدول کے مطابق خطرناک تعاملات روکنے کو علیحدہ کیے جاتے ہیں۔"},
+{q:"خطرناک مواد کے لیبل کی کم از کم زبان؟",o:["عربی و انگریزی","صرف عربی","صرف انگریزی","کوئی بھی زبان"],a:0,e:"لیبلنگ کم از کم عربی و انگریزی، مضبوط، پڑھنے کے قابل اور دائمی ہو۔"},
+{q:"آتش گیر مائع سکب/منتقل کرتے وقت کیا لازمی؟",o:["کنٹینر کی ارتھنگ","انہیں گرم کرنا","کھلا چھوڑنا","صرف جلدی کرنا"],a:0,e:"آتش گیر مائع سکب کرتے وقت الماریاں و کنٹینر ارتھ کیے جاتے ہیں تاکہ جامد بجلی و اشتعال سے بچا جائے۔"},
+{q:"خطرناک مواد رجسٹر کون بناتا اور لیبلنگ و SDS دستیابی یقینی بناتا ہے؟",o:["خطرناک مواد کوآرڈینیٹر","ڈرائیور","کوئی بھی کارکن","فنانس منیجر"],a:0,e:"خطرناک مواد کوآرڈینیٹر رجسٹر بناتا اور کنٹینرز کی لیبلنگ و SDS دستیابی یقینی بناتا ہے۔"},
+{q:"کیمیائی اسپل ہونے پر کیا کریں؟",o:["اسپل کٹ و PPE استعمال کریں اور رپورٹ کریں","سوکھنے دیں","ہاتھ سے صاف کریں","کم ہو تو نظرانداز کریں"],a:0,e:"اسپل کو اسپل کٹ و PPE سے سنبھالیں، SDS سے رجوع، اور واقعہ رپورٹ کریں۔"},
+{q:"تابکار مواد کیسے ذخیرہ ہوں؟",o:["سیسے سے استر شدہ الماریوں میں، صرف ایک دن کی مقدار","عام اسٹور میں","بغیر تدریع","آتش گیر مواد کے ساتھ"],a:0,e:"تابکار مواد سیسے سے استر شدہ خاص الماریوں میں، صرف ایک دن کی مقدار، ریڈی ایشن سیفٹی افسر کی نگرانی میں۔"}]};
+</script>
+<script>
+I18N.hi={dir:"ltr",name:"हिंदी",optLbl:["क","ख","ग","घ"],
+ui:{appTitle:"खतरनाक पदार्थ नियंत्रण",appSub:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",
+regTitle:"शुरू करने के लिए पंजीकरण करें",regSub:"खतरनाक पदार्थ नियंत्रण जागरूकता कार्यक्रम",
+fName:"पूरा नाम",fId:"कर्मचारी संख्या",eName:"कृपया पूरा नाम दर्ज करें",eId:"कृपया कर्मचारी संख्या दर्ज करें",start:"शुरू करें",empNo:"कर्मचारी संख्या",
+progT:"आपकी प्रगति",bdLearn:"अध्ययन",bdScen:"परिस्थितियाँ",bdSwa:"सुरक्षित हैंडलिंग",bdQuiz:"परीक्षा",
+learnT:"आवश्यकताएँ सीखें",learnS:"10 विषय + सुरक्षित हैंडलिंग क्रम",
+scenT:"क्षेत्रीय परिस्थितियाँ",scenS:"साइट पर सुरक्षित निर्णय लें",
+swaT:"हैंडलिंग क्रम में लगाएँ",swaS:"सुरक्षित हैंडलिंग के चरण क्रम में रखें",
+quizT:"अंतिम परीक्षा",quizS:"10 प्रश्न — प्रत्येक 30 सेकंड",quizLocked:"परीक्षा खोलने हेतु पहले अध्ययन पूरा करें",
+rulesTitle:"खतरनाक पदार्थ के विषय",reqT:"✓ मुख्य आवश्यकताएँ",vioT:"✕ उल्लंघन के उदाहरण",swaStepsT:"सुरक्षित हैंडलिंग क्रम",
+markRead:"पढ़ा हुआ चिह्नित करें",markedRead:"पढ़ लिया ✓",
+scenTitle:"क्षेत्रीय परिस्थितियाँ",scenQ:"सही कार्रवाई क्या है?",scenOf:(a,b)=>`${a}/${b}`,next:"अगला",finish:"समाप्त",
+swaTitle:"हैंडलिंग क्रम में लगाएँ",swaIntro:"तीर बटनों से खतरनाक पदार्थ की सुरक्षित हैंडलिंग के छह चरणों को पहचान से निपटान तक सही क्रम में लगाएँ।",
+swaCheck:"क्रम जाँचें",swaOk:"बहुत बढ़िया! क्रम बिल्कुल सही है।",swaNo:"क्रम सही नहीं — हरे चरण सही स्थान पर हैं। पुनः प्रयास करें।",swaRetry:"पुनः प्रयास",
+correctT:"सही उत्तर",wrongT:"गलत उत्तर",timeUp:"समय समाप्त",
+qOf:(a,b)=>`प्रश्न ${a} / ${b}`,nextQ:"अगला प्रश्न",showRes:"परिणाम देखें",
+resLbl:"परिणाम",pass:"उत्तीर्ण ✓",fail:"अनुत्तीर्ण",
+passSub:p=>`बधाई! आप उत्तीर्ण हुए (उत्तीर्ण अंक ${p}%)`,failSub:p=>`उत्तीर्ण अंक ${p}% — कृपया पुनः प्रयास करें`,
+stCorrect:"सही",stWrong:"गलत",stTotal:"कुल प्रश्न",
+certK:"पूर्णता प्रमाणपत्र",certT:"खतरनाक पदार्थ नियंत्रण",certMeta:(id,p,d)=>`कर्मचारी संख्या: ${id} — परिणाम: ${p}% — ${d}`,
+certSign:"तैयारकर्ता: अशरफ अलहाज — रियाद उपनगर विद्युत विभाग",
+btnDl:"परिणाम डाउनलोड",btnRetake:"पुनः परीक्षा",btnHome:"मुख्य पृष्ठ",
+adminTitle:"एडमिन पैनल",adminH:"प्रशिक्षु डेटा निर्यात",adminP:"डेटा देखने हेतु एडमिन कोड दर्ज करें",
+fCode:"एडमिन कोड",eCode:"कोड गलत है",btnUnlock:"प्रवेश",
+adminData:"प्रशिक्षु रिकॉर्ड",aTotal:"प्रशिक्षु",aPass:"उत्तीर्ण",aAvg:"औसत",
+thName:"नाम",thId:"कर्मचारी संख्या",thScore:"परिणाम",thStatus:"स्थिति",thDate:"दिनांक",
+stPass:"उत्तीर्ण",stFail:"अनुत्तीर्ण",emptyMsg:"अभी तक कोई प्रशिक्षु दर्ज नहीं है।",
+btnCsv:"Excel/CSV डाउनलोड",btnRefresh:"रीफ़्रेश",btnCopy:"डेटा कॉपी करें (CSV)",
+noteStore:"ℹ️ डेटा स्थायी रूप से संग्रहीत और सभी उपयोगकर्ताओं में साझा है।",
+noteMem:"⚠️ स्थायी भंडारण उपलब्ध नहीं — डेटा केवल इस सत्र के लिए।",
+ftSig:"तैयारकर्ता: अशरफ अलहाज",ftOrg:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",ftAdmin:"एडमिन पैनल",
+tNoData:"कोई डेटा नहीं",tCopied:"डेटा कॉपी हुआ",tDl:"फ़ाइल डाउनलोड हुई",tDlRes:"परिणाम डाउनलोड हुआ",tRefresh:"रीफ़्रेश हुआ",
+tLearnDone:"🎉 अध्ययन मॉड्यूल पूर्ण!",tScenDone:"🎯 परिस्थितियाँ पूर्ण!",tSwaDone:"🧪 सुरक्षित हैंडलिंग क्रम में महारत!",tLocked:"पहले अध्ययन मॉड्यूल पूरा करें",
+csvHead:["नाम","कर्मचारी संख्या","परिणाम %","सही","कुल","स्थिति","दिनांक"]},
+rules:[
+{t:"खतरनाक पदार्थ क्या हैं व उनकी पहचान",s:"भौतिक या स्वास्थ्य खतरे के रूप में वर्गीकृत पदार्थ, जो कई रूपों में होते हैं (ठोस, तरल, गैस, वाष्प, धूल, कुहासा, धुआँ)।",req:["भौतिक खतरा: विस्फोटक, ज्वलनशील, ऑक्सीडाइज़र, जल-प्रतिक्रियाशील","स्वास्थ्य खतरा: विषैला, संक्षारक, उत्तेजक, कैंसरकारी, रेडियोधर्मी","खतरनाक पदार्थ रजिस्टर बनाएँ व समय-समय पर अद्यतन करें","खतरनाक पदार्थ हैंडलिंग प्रमाणपत्र व वाहन-प्रवेश प्रमाणपत्र जारी करें"],vio:["पदार्थ का खतरा जाने बिना उपयोग","खतरनाक पदार्थ रजिस्टर न रखना","साँस में जाने वाले रूप (धूल/धुआँ) की अनदेखी"]},
+{t:"भूमिकाएँ व ज़िम्मेदारियाँ",s:"निर्धारित भूमिकाएँ खतरनाक पदार्थ का सुरक्षित प्रबंधन सुनिश्चित करती हैं।",req:["प्रबंधन उपकरण, भंडारण, प्रशिक्षण व वार्षिक ऑडिट प्रदान करे","खतरनाक पदार्थ समन्वयक रजिस्टर बनाए, लेबलिंग व SDS उपलब्धता सुनिश्चित करे","कर्मचारी प्रक्रियाएँ अपनाएँ, PPE उपयोग करें व स्पिल रिपोर्ट करें","ठेकेदार संसाधन दें, कार्य जोखिम मूल्यांकन व अपने कचरे का निपटान करें"],vio:["अस्वीकृत या बिना लेबल/SDS पदार्थ उपयोग","खतरनाक पदार्थ समन्वयक नियुक्त न करना","समन्वयक की अनुमति बिना पदार्थ स्थानांतरण"]},
+{t:"सुरक्षा डेटा शीट (SDS)",s:"हर खतरनाक पदार्थ की 16-बिंदु SDS उपयोग व भंडारण स्थलों पर उपलब्ध हो।",req:["16-बिंदु SDS प्रारूप, बिंदु 1–11 व 16 न्यूनतम","जारी तिथि से 5 वर्ष से कम पुरानी","स्थानांतरण, भंडारण या उपयोग करने वाले सभी के लिए उपलब्ध (व प्राथमिक चिकित्सा)","SDS उपलब्ध न हो तो पदार्थ उपयोग, स्थानांतरण या भंडारण न हो"],vio:["बिना SDS पदार्थ उपयोग","5 वर्ष से पुरानी SDS पर निर्भरता","सुरक्षा डेटा शीट की सामग्री बदलना"]},
+{t:"वर्गीकरण व लेबलिंग (NFPA 704 / GHS)",s:"खतरनाक पदार्थ नौ वर्गों में प्रतीकों व NFPA डायमंड के साथ वर्गीकृत।",req:["वर्ग 1–9: विस्फोटक, गैसें, ज्वलनशील तरल, ठोस, ऑक्सीडाइज़र","विषैले/संक्रामक, रेडियोधर्मी, संक्षारक, व विविध खतरनाक","NFPA 704 डायमंड: स्वास्थ्य, ज्वलनशीलता, अस्थिरता व विशेष खतरे","GHS प्रतीक व खतरनाक पदार्थ संकेत उपयोग करें"],vio:["पदार्थ को गलत वर्ग देना","खतरा डायमंड/प्रतीक न दिखाना","SDS देखे बिना जानकारी मिलाना"]},
+{t:"जोखिम मूल्यांकन (COSHH/JSA)",s:"हर खतरनाक पदार्थ के उपयोग का पहली बार से पहले मूल्यांकन।",req:["जानकारी जुटाएँ, जोखिम मूल्यांकन, नियंत्रण, रिकॉर्ड, समीक्षा","प्रवेश मार्ग: साँस, निगलना, त्वचा अवशोषण, इंजेक्शन","कौन प्रभावित, खतरा स्रोत व नियंत्रण की प्रभावशीलता निर्धारित","सक्षम लोग JSA व COSHH मूल्यांकन करें"],vio:["बिना औपचारिक जोखिम मूल्यांकन पदार्थ उपयोग","शरीर में प्रवेश मार्ग अनदेखा","मूल्यांकन परिणाम रिकॉर्ड या समीक्षा न करना"]},
+{t:"नियंत्रण क्रम",s:"पदार्थ से बचें/प्रतिस्थापन, फिर इंजीनियरिंग, फिर प्रशासनिक, फिर PPE अंत में।",req:["पहले: पदार्थ से बचें या कम खतरनाक से प्रतिस्थापन","दूसरे: स्रोत पर नियंत्रण (प्रक्रिया घेरना, वेंटिलेशन)","तीसरे: प्रशासनिक नियंत्रण (कम प्रभावित, कम संपर्क अवधि)","अंत में: व्यक्तिगत सुरक्षा उपकरण (PPE)"],vio:["उच्च नियंत्रण के बजाय PPE पर निर्भरता","कम खतरनाक विकल्प अनदेखा","बेवजह अधिक कर्मचारियों को संपर्क"]},
+{t:"सुरक्षा उपकरण, लेबलिंग व संकेत",s:"उपयुक्त सुरक्षा उपकरण व हर कंटेनर व भंडार पर स्पष्ट लेबल।",req:["सुरक्षात्मक कपड़े, आँख/चेहरा व श्वसन सुरक्षा JSA अनुसार","हर कंटेनर पर उत्पाद नाम, खतरे व PPE आवश्यकताएँ","लेबलिंग न्यूनतम अरबी व अंग्रेज़ी, सुरक्षित व पठनीय","अज्ञात कंटेनर पर 'सावधान—उपयोग न करें: अज्ञात पदार्थ' व अलग करें"],vio:["बिना आवश्यक सुरक्षा उपकरण पदार्थ उपयोग","बिना लेबल या अस्पष्ट लेबल कंटेनर","लेबल हटाना या विकृत करना"]},
+{t:"भंडारण व पृथक्करण",s:"पदार्थ सुरक्षित भंडारित, असंगत का पृथक्करण व द्वितीयक कंटेनमेंट।",req:["रजिस्टर व SDS भंडार में उपलब्ध, अधिकृत तक सीमित पहुँच","असंगत पदार्थ पृथक्करण (Segregation) पृथक्करण चार्ट अनुसार","द्वितीयक कंटेनमेंट; ज्वलनशील तरल 110% कंटेनमेंट क्षमता पर","ज्वलनशील तरल वितरण पर कंटेनर अर्थ करें; 'ज्वाला/धूम्रपान निषेध' संकेत","विस्फोट-सुरक्षित वेंटिलेशन व स्वाभाविक रूप से सुरक्षित विद्युत फिटिंग"],vio:["असंगत पदार्थ एक साथ भंडारण","बिना कंटेनमेंट या अर्थिंग ज्वलनशील तरल","ज्वलनशील तरल भंडार में जलनशील (लकड़ी/कार्टन) रखना"]},
+{t:"परिवहन, निपटान व स्पिल",s:"लाइसेंसी परिवहन व सुरक्षित निपटान, स्पिल तुरंत सँभालें।",req:["परिवहन प्रमाणपत्र, प्लेकार्ड, वाहन लेबलिंग व चालक हेतु आपात प्रक्रिया","किसी रिसाव को सँभालने हेतु पास स्पिल किट उपलब्ध","कचरा निर्दिष्ट क्षेत्र में द्वितीयक कंटेनमेंट व पृथक्करण के साथ","लाइसेंसी ठेकेदारों से निपटान व SDS का संदर्भ"],vio:["बिना प्रमाणपत्र या प्लेकार्ड खतरनाक पदार्थ परिवहन","स्पिल किट या PPE बिना स्पिल साफ","खतरनाक कचरे का यादृच्छिक निपटान"]},
+{t:"रेडियोधर्मी पदार्थ व निगरानी",s:"रेडियोधर्मी पदार्थ हेतु विशेष सावधानी व प्रणालियों की निगरानी।",req:["रेडियोधर्मी पदार्थ सीसा-आस्तर अलमारियों में, केवल एक दिन की मात्रा","प्रमाणित रेडिएशन सुरक्षा अधिकारी की देखरेख; स्रोत अनधिकृत पहुँच से सुरक्षित","खतरनाक पदार्थ वाहक पाइप सामग्री व प्रवाह दिशा से चिह्नित","दस्तावेज़ी व चिह्नित सुरक्षित परिचालन सीमाएँ; निरंतर निगरानी (सुरक्षा-महत्वपूर्ण तत्व)"],vio:["रेडियोधर्मी पदार्थ बिना परिरक्षण या रेडिएशन अधिकारी भंडारण","पाइप अपनी सामग्री से चिह्नित न होना","सुरक्षित परिचालन सीमाओं से अधिक"]}],
+swa:{t:"खतरनाक पदार्थ की सुरक्षित हैंडलिंग क्रम",s:"खतरनाक पदार्थ की हैंडलिंग पहचान से निपटान तक व्यवस्थित क्रम से गुज़रती है ताकि सुरक्षा सुनिश्चित हो।",
+steps:["पहचान — पदार्थ निर्धारित, SDS की समीक्षा व उसका वर्गीकरण","जोखिम मूल्यांकन — COSHH/JSA करें व हैंडलिंग प्रमाणपत्र जारी करें","नियंत्रण चयन — नियंत्रण क्रम व सुरक्षा उपकरण लागू करें","भंडारण व परिवहन — पृथक्करण, लेबलिंग व द्वितीयक कंटेनमेंट","सुरक्षित उपयोग — संपर्क निगरानी व स्पिल तुरंत सँभालना","निपटान — लाइसेंसी ठेकेदार से व रजिस्टर अद्यतन"]},
+scen:[
+{t:"एक कर्मचारी रासायनिक पदार्थ उपयोग करने वाला है पर उसकी सुरक्षा डेटा शीट (SDS) उपलब्ध नहीं।",o:["उपयोग रोकें जब तक पदार्थ की SDS उपलब्ध हो","उपयोग करें क्योंकि परिचित लगता है","केवल थोड़ी मात्रा उपयोग करें","सहकर्मी से खतरे पूछकर जारी रखें"],a:0,e:"यदि पदार्थ की SDS उपलब्ध नहीं तो उसे उपयोग, स्थानांतरण या भंडारण न करें जब तक शीट उपलब्ध न हो ताकि खतरे व सुरक्षा निर्धारित हों।"},
+{t:"कार्य क्षेत्र में एक बिना लेबल कंटेनर मिला जिसकी सामग्री अज्ञात है।",o:["उस पर 'सावधान—उपयोग न करें: अज्ञात पदार्थ' लिखें व पहचान तक अलग करें","सावधानी से उपयोग करें","सामान्य भंडार स्थानांतरित करें","सामग्री बहाकर निपटाएँ"],a:0,e:"अज्ञात कंटेनर पर स्पष्ट 'सावधान—उपयोग न करें: अज्ञात पदार्थ' लिखें व पहचान तक अलग करें; संभव न हो तो कचरा प्रबंधन अनुसार निपटाएँ।"},
+{t:"आप देखते हैं कि एक अम्ल व ऑक्सीडाइज़र (असंगत) एक ही शेल्फ पर एक साथ भंडारित हैं।",o:["असंगत पदार्थ को पृथक्करण चार्ट अनुसार दूरी/बाधा से अलग करें","छोड़ दें क्योंकि मात्रा कम है","बस कपड़े से ढँकें","दोनों को एक साथ अन्य भंडार स्थानांतरित करें"],a:0,e:"असंगत पदार्थ SDS पृथक्करण चार्ट अनुसार खतरनाक प्रतिक्रियाएँ रोकने हेतु दूरी या बाधा से अलग करें।"},
+{t:"ज्वलनशील तरल भंडार में कार्टन व लकड़ी, पास धूम्रपान, व कंटेनर अर्थ नहीं।",o:["जलनशील हटाएँ, कंटेनर अर्थ करें, व 'ज्वाला/धूम्रपान निषेध' संकेत लगाएँ","जारी रखें क्योंकि मात्रा सीमित","बस पास अग्निशामक रखें","बस भंडार के बाहर धूम्रपान करें"],a:0,e:"ज्वलनशील तरल भंडार जलनशील पदार्थ से मुक्त रखे जाएँ, वितरण पर कंटेनर अर्थ हों, व 'ज्वाला/धूम्रपान निषेध' संकेत लगे हों।"},
+{t:"एक रासायनिक स्पिल हुआ, व कर्मचारी उसे बिना स्पिल किट या सुरक्षा उपकरण के हाथों से साफ करने लगा।",o:["रोकें व स्पिल किट व सुरक्षा उपकरण उपयोग कर स्पिल सँभालें व रिपोर्ट करें","सूखने दें","कपड़े से साफ करें","झाड़ू से धकेलें"],a:0,e:"स्पिल को स्पिल किट व उपयुक्त सुरक्षा उपकरण से सँभालें, SDS का संदर्भ लें, व घटना रिपोर्ट करें।"}],
+bank:[
+{q:"सुरक्षा डेटा शीट (SDS) की अधिकतम आयु?",o:["5 वर्ष","10 वर्ष","एक वर्ष","कोई सीमा नहीं"],a:0,e:"SDS जारी तिथि से 5 वर्ष से कम पुरानी हो ताकि जानकारी सही हो।"},
+{q:"मानक SDS प्रारूप कितने बिंदुओं का होता है?",o:["16 बिंदु","8 बिंदु","4 बिंदु","20 बिंदु"],a:0,e:"हर खतरनाक पदार्थ हेतु 16-बिंदु SDS प्रारूप उपयोग होता है।"},
+{q:"पदार्थ की SDS उपलब्ध न हो तो क्या?",o:["उपयोग, स्थानांतरण या भंडारण न करें","सावधानी से उपयोग करें","आधी मात्रा उपयोग","सहकर्मी से पूछकर जारी रखें"],a:0,e:"SDS उपलब्ध न हो तो पदार्थ उपयोग, स्थानांतरण या भंडारण न करें जब तक उपलब्ध न हो।"},
+{q:"मानक कौन सा खतरा पहचान प्रणाली अपनाता है?",o:["NFPA 704 (डायमंड)","केवल GHS","कोई नहीं","आंतरिक वर्गीकरण"],a:0,e:"मानक NFPA 704 (डायमंड: स्वास्थ्य/ज्वलनशीलता/अस्थिरता/विशेष) अपनाता है, GHS प्रतीक भी उपयोग्य।"},
+{q:"ज्वलनशील तरल भंडारण हेतु द्वितीयक कंटेनमेंट क्षमता?",o:["क्षमता का 110%","50%","केवल 100%","25%"],a:0,e:"ज्वलनशील तरल कंटेनमेंट भंडार क्षमता का 110% (टैंकों में: बड़े टैंक का 110% या कुल का 25%, जो अधिक हो)।"},
+{q:"खतरनाक पदार्थ के शरीर में प्रवेश मार्ग?",o:["साँस, निगलना, अवशोषण, इंजेक्शन","केवल श्रवण","केवल दृष्टि","कुछ नहीं"],a:0,e:"प्रवेश मार्ग: साँस, निगलना, त्वचा/आँख अवशोषण, व इंजेक्शन (दूषित तेज़ वस्तुओं से)।"},
+{q:"खतरनाक पदार्थ नियंत्रण क्रम में पहला विकल्प?",o:["पदार्थ से बचें या कम खतरनाक से प्रतिस्थापन","PPE उपयोग","कर्मचारियों की संख्या घटाना","केवल प्रशिक्षण"],a:0,e:"खतरनाक पदार्थ से बचना या कम खतरनाक पदार्थ/प्रक्रिया से प्रतिस्थापन बेहतर, PPE अंतिम उपाय।"},
+{q:"अज्ञात सामग्री वाले कंटेनर के साथ क्या करें?",o:["'सावधान—उपयोग न करें: अज्ञात पदार्थ' लिखें व अलग करें","सावधानी से उपयोग करें","जगह पर छोड़ दें","सामग्री बहा दें"],a:0,e:"अज्ञात कंटेनर पर 'सावधान—उपयोग न करें: अज्ञात पदार्थ' लिखें व पहचान तक अलग करें।"},
+{q:"असंगत रसायन कैसे भंडारित हों?",o:["दूरी या बाधा से अलग","जगह बचाने को एक साथ","एक कंटेनर में मिलाकर","कोई फ़र्क नहीं"],a:0,e:"असंगत पदार्थ पृथक्करण चार्ट अनुसार खतरनाक प्रतिक्रियाएँ रोकने को अलग किए जाते हैं।"},
+{q:"खतरनाक पदार्थ लेबल हेतु न्यूनतम भाषा?",o:["अरबी व अंग्रेज़ी","केवल अरबी","केवल अंग्रेज़ी","कोई भी भाषा"],a:0,e:"लेबलिंग न्यूनतम अरबी व अंग्रेज़ी, सुरक्षित, पठनीय व स्थायी हो।"},
+{q:"ज्वलनशील तरल वितरण/स्थानांतरण पर क्या आवश्यक?",o:["कंटेनर की अर्थिंग","उन्हें गर्म करना","खुला छोड़ना","केवल जल्दी करना"],a:0,e:"ज्वलनशील तरल वितरण पर अलमारियाँ व कंटेनर अर्थ किए जाते हैं ताकि स्थैतिक बिजली व प्रज्वलन से बचा जाए।"},
+{q:"खतरनाक पदार्थ रजिस्टर कौन बनाता व लेबलिंग व SDS उपलब्धता सुनिश्चित करता है?",o:["खतरनाक पदार्थ समन्वयक","चालक","कोई भी कर्मचारी","वित्त प्रबंधक"],a:0,e:"खतरनाक पदार्थ समन्वयक रजिस्टर बनाता व कंटेनरों की लेबलिंग व SDS उपलब्धता सुनिश्चित करता है।"},
+{q:"रासायनिक स्पिल होने पर क्या करें?",o:["स्पिल किट व PPE उपयोग करें व रिपोर्ट करें","सूखने दें","हाथ से साफ करें","कम हो तो अनदेखा करें"],a:0,e:"स्पिल को स्पिल किट व PPE से सँभालें, SDS का संदर्भ लें, व घटना रिपोर्ट करें।"},
+{q:"रेडियोधर्मी पदार्थ कैसे भंडारित हों?",o:["सीसा-आस्तर अलमारियों में, केवल एक दिन की मात्रा","सामान्य भंडार में","बिना परिरक्षण","ज्वलनशील पदार्थ के साथ"],a:0,e:"रेडियोधर्मी पदार्थ सीसा-आस्तर विशेष अलमारियों में, केवल एक दिन की मात्रा, रेडिएशन सुरक्षा अधिकारी की देखरेख में।"}]};
+</script>
+<script>
+I18N.bn={dir:"ltr",name:"বাংলা",optLbl:["ক","খ","গ","ঘ"],
+ui:{appTitle:"বিপজ্জনক পদার্থ নিয়ন্ত্রণ",appSub:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",
+regTitle:"শুরু করতে নিবন্ধন করুন",regSub:"বিপজ্জনক পদার্থ নিয়ন্ত্রণ সচেতনতা কর্মসূচি",
+fName:"পূর্ণ নাম",fId:"কর্মচারী নম্বর",eName:"অনুগ্রহ করে পূর্ণ নাম লিখুন",eId:"অনুগ্রহ করে কর্মচারী নম্বর লিখুন",start:"শুরু করুন",empNo:"কর্মচারী নম্বর",
+progT:"আপনার অগ্রগতি",bdLearn:"শেখা",bdScen:"পরিস্থিতি",bdSwa:"নিরাপদ হ্যান্ডলিং",bdQuiz:"পরীক্ষা",
+learnT:"প্রয়োজনীয়তা শিখুন",learnS:"১০টি বিষয় + নিরাপদ হ্যান্ডলিং ক্রম",
+scenT:"মাঠপর্যায়ের পরিস্থিতি",scenS:"সাইটে নিরাপদ সিদ্ধান্ত নিন",
+swaT:"হ্যান্ডলিং ক্রম সাজান",swaS:"নিরাপদ হ্যান্ডলিংয়ের ধাপ ক্রমে সাজান",
+quizT:"চূড়ান্ত পরীক্ষা",quizS:"১০টি প্রশ্ন — প্রতিটি ৩০ সেকেন্ড",quizLocked:"পরীক্ষা খুলতে আগে শেখা সম্পন্ন করুন",
+rulesTitle:"বিপজ্জনক পদার্থের বিষয়সমূহ",reqT:"✓ মূল প্রয়োজনীয়তা",vioT:"✕ লঙ্ঘনের উদাহরণ",swaStepsT:"নিরাপদ হ্যান্ডলিং ক্রম",
+markRead:"পঠিত চিহ্নিত করুন",markedRead:"পঠিত ✓",
+scenTitle:"মাঠপর্যায়ের পরিস্থিতি",scenQ:"সঠিক পদক্ষেপ কোনটি?",scenOf:(a,b)=>`${a}/${b}`,next:"পরবর্তী",finish:"সমাপ্ত",
+swaTitle:"হ্যান্ডলিং ক্রম সাজান",swaIntro:"তীর বোতাম ব্যবহার করে বিপজ্জনক পদার্থের নিরাপদ হ্যান্ডলিংয়ের ছয়টি ধাপ শনাক্তকরণ থেকে নিষ্পত্তি পর্যন্ত সঠিক ক্রমে সাজান।",
+swaCheck:"ক্রম যাচাই করুন",swaOk:"চমৎকার! ক্রম একদম সঠিক।",swaNo:"ক্রম সঠিক নয় — সবুজ ধাপগুলো সঠিক স্থানে আছে। আবার চেষ্টা করুন।",swaRetry:"আবার চেষ্টা",
+correctT:"সঠিক উত্তর",wrongT:"ভুল উত্তর",timeUp:"সময় শেষ",
+qOf:(a,b)=>`প্রশ্ন ${a} / ${b}`,nextQ:"পরবর্তী প্রশ্ন",showRes:"ফলাফল দেখুন",
+resLbl:"ফলাফল",pass:"উত্তীর্ণ ✓",fail:"অনুত্তীর্ণ",
+passSub:p=>`অভিনন্দন! আপনি উত্তীর্ণ (পাস নম্বর ${p}%)`,failSub:p=>`পাস নম্বর ${p}% — আবার চেষ্টা করুন`,
+stCorrect:"সঠিক",stWrong:"ভুল",stTotal:"মোট প্রশ্ন",
+certK:"সমাপ্তি সনদ",certT:"বিপজ্জনক পদার্থ নিয়ন্ত্রণ",certMeta:(id,p,d)=>`কর্মচারী নম্বর: ${id} — ফলাফল: ${p}% — ${d}`,
+certSign:"প্রস্তুতকারক: আশরাফ আলহাজ — রিয়াদ শহরতলি বিদ্যুৎ বিভাগ",
+btnDl:"ফলাফল ডাউনলোড",btnRetake:"পুনরায় পরীক্ষা",btnHome:"মূল পাতা",
+adminTitle:"অ্যাডমিন প্যানেল",adminH:"প্রশিক্ষণার্থীদের তথ্য",adminP:"তথ্য দেখতে অ্যাডমিন কোড লিখুন",
+fCode:"অ্যাডমিন কোড",eCode:"কোড সঠিক নয়",btnUnlock:"প্রবেশ",
+adminData:"প্রশিক্ষণার্থীদের রেকর্ড",aTotal:"প্রশিক্ষণার্থী",aPass:"উত্তীর্ণ",aAvg:"গড়",
+thName:"নাম",thId:"কর্মচারী নম্বর",thScore:"ফলাফল",thStatus:"অবস্থা",thDate:"তারিখ",
+stPass:"উত্তীর্ণ",stFail:"অনুত্তীর্ণ",emptyMsg:"এখনো কোনো প্রশিক্ষণার্থী নিবন্ধিত হয়নি।",
+btnCsv:"Excel/CSV ডাউনলোড",btnRefresh:"রিফ্রেশ",btnCopy:"ডেটা কপি করুন (CSV)",
+noteStore:"ℹ️ ডেটা স্থায়ীভাবে সংরক্ষিত ও সকল ব্যবহারকারীর মধ্যে ভাগ করা।",
+noteMem:"⚠️ স্থায়ী সংরক্ষণ সম্ভব নয় — ডেটা শুধু এই সেশনের জন্য।",
+ftSig:"প্রস্তুতকারক: আশরাফ আলহাজ",ftOrg:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",ftAdmin:"অ্যাডমিন প্যানেল",
+tNoData:"কোনো ডেটা নেই",tCopied:"ডেটা কপি হয়েছে",tDl:"ফাইল ডাউনলোড হয়েছে",tDlRes:"ফলাফল ডাউনলোড হয়েছে",tRefresh:"রিফ্রেশ হয়েছে",
+tLearnDone:"🎉 শেখার ধাপ সম্পন্ন!",tScenDone:"🎯 পরিস্থিতি সম্পন্ন!",tSwaDone:"🧪 নিরাপদ হ্যান্ডলিং ক্রমে দক্ষতা অর্জন!",tLocked:"আগে শেখার ধাপ সম্পন্ন করুন",
+csvHead:["নাম","কর্মচারী নম্বর","ফলাফল %","সঠিক","মোট","অবস্থা","তারিখ"]},
+rules:[
+{t:"বিপজ্জনক পদার্থ কী ও শনাক্তকরণ",s:"ভৌত বা স্বাস্থ্য ঝুঁকি হিসেবে শ্রেণিবদ্ধ পদার্থ, যা নানা রূপে থাকে (কঠিন, তরল, গ্যাস, বাষ্প, ধুলো, কুয়াশা, ধোঁয়া)।",req:["ভৌত ঝুঁকি: বিস্ফোরক, দাহ্য, অক্সিডাইজার, পানি-প্রতিক্রিয়াশীল","স্বাস্থ্য ঝুঁকি: বিষাক্ত, ক্ষয়কারী, উত্তেজক, কার্সিনোজেন, তেজস্ক্রিয়","বিপজ্জনক পদার্থের রেজিস্টার তৈরি ও পর্যায়ক্রমে হালনাগাদ","বিপজ্জনক পদার্থ হ্যান্ডলিং সনদ ও যান-প্রবেশ সনদ ইস্যু"],vio:["পদার্থের ঝুঁকি না জেনে ব্যবহার","বিপজ্জনক পদার্থের রেজিস্টার না রাখা","শ্বাসে যাওয়া রূপ (ধুলো/ধোঁয়া) উপেক্ষা"]},
+{t:"ভূমিকা ও দায়িত্ব",s:"নির্দিষ্ট ভূমিকা বিপজ্জনক পদার্থের নিরাপদ ব্যবস্থাপনা নিশ্চিত করে।",req:["ব্যবস্থাপনা সরঞ্জাম, সংরক্ষণ, প্রশিক্ষণ ও বার্ষিক অডিট দেয়","বিপজ্জনক পদার্থ সমন্বয়ক রেজিস্টার তৈরি, লেবেলিং ও SDS প্রাপ্যতা নিশ্চিত করে","কর্মীরা পদ্ধতি মেনে চলে, PPE ব্যবহার করে ও স্পিল রিপোর্ট করে","ঠিকাদার সম্পদ দেয়, কাজের ঝুঁকি মূল্যায়ন ও নিজের বর্জ্য নিষ্পত্তি করে"],vio:["অননুমোদিত বা লেবেল/SDS ছাড়া পদার্থ ব্যবহার","বিপজ্জনক পদার্থ সমন্বয়ক নিয়োগ না করা","সমন্বয়কের অনুমোদন ছাড়া পদার্থ স্থানান্তর"]},
+{t:"সেফটি ডেটা শিট (SDS)",s:"প্রতিটি বিপজ্জনক পদার্থের ১৬-পয়েন্ট SDS ব্যবহার ও সংরক্ষণ স্থানে উপলব্ধ থাকবে।",req:["১৬-পয়েন্ট SDS ফরম্যাট, পয়েন্ট ১–১১ ও ১৬ ন্যূনতম","ইস্যু তারিখ থেকে ৫ বছরের কম পুরনো","স্থানান্তর, সংরক্ষণ বা ব্যবহারকারী সবার জন্য উপলব্ধ (ও প্রাথমিক চিকিৎসা)","SDS না থাকলে পদার্থ ব্যবহার, স্থানান্তর বা সংরক্ষণ নয়"],vio:["SDS ছাড়া পদার্থ ব্যবহার","৫ বছরের পুরনো SDS-এর উপর নির্ভরতা","সেফটি ডেটা শিটের বিষয়বস্তু পরিবর্তন"]},
+{t:"শ্রেণিবিন্যাস ও লেবেলিং (NFPA 704 / GHS)",s:"বিপজ্জনক পদার্থ নয়টি শ্রেণিতে প্রতীক ও NFPA ডায়মন্ডসহ শ্রেণিবদ্ধ।",req:["শ্রেণি ১–৯: বিস্ফোরক, গ্যাস, দাহ্য তরল, কঠিন, অক্সিডাইজার","বিষাক্ত/সংক্রামক, তেজস্ক্রিয়, ক্ষয়কারী, ও বিবিধ বিপজ্জনক","NFPA 704 ডায়মন্ড: স্বাস্থ্য, দাহ্যতা, অস্থিতিশীলতা ও বিশেষ ঝুঁকি","GHS প্রতীক ও বিপজ্জনক পদার্থ সাইন ব্যবহার করুন"],vio:["পদার্থকে ভুল শ্রেণি দেওয়া","ঝুঁকি ডায়মন্ড/প্রতীক না দেখানো","SDS না দেখে তথ্য মেশানো"]},
+{t:"ঝুঁকি মূল্যায়ন (COSHH/JSA)",s:"প্রতিটি বিপজ্জনক পদার্থের ব্যবহার প্রথমবারের আগে মূল্যায়ন করা হয়।",req:["তথ্য সংগ্রহ, ঝুঁকি মূল্যায়ন, নিয়ন্ত্রণ, রেকর্ড, পর্যালোচনা","প্রবেশ পথ: শ্বাস, গিলে ফেলা, ত্বক শোষণ, ইনজেকশন","কে সংস্পর্শে, ঝুঁকি উৎস ও নিয়ন্ত্রণের কার্যকারিতা নির্ধারণ","দক্ষ ব্যক্তিরা JSA ও COSHH মূল্যায়ন করে"],vio:["আনুষ্ঠানিক ঝুঁকি মূল্যায়ন ছাড়া পদার্থ ব্যবহার","শরীরে প্রবেশ পথ উপেক্ষা","মূল্যায়ন ফলাফল রেকর্ড বা পর্যালোচনা না করা"]},
+{t:"নিয়ন্ত্রণ ক্রম",s:"পদার্থ এড়ানো/প্রতিস্থাপন, তারপর প্রকৌশল, তারপর প্রশাসনিক, তারপর PPE শেষে।",req:["প্রথমে: পদার্থ এড়ান বা কম বিপজ্জনক দিয়ে প্রতিস্থাপন","দ্বিতীয়: উৎসে নিয়ন্ত্রণ (প্রক্রিয়া আবদ্ধ, ভেন্টিলেশন)","তৃতীয়: প্রশাসনিক নিয়ন্ত্রণ (কম সংস্পর্শে, কম সময়)","শেষে: ব্যক্তিগত সুরক্ষা সরঞ্জাম (PPE)"],vio:["উচ্চ নিয়ন্ত্রণের বদলে PPE-তে নির্ভরতা","কম বিপজ্জনক বিকল্প উপেক্ষা","অকারণে বেশি কর্মীকে সংস্পর্শ"]},
+{t:"সুরক্ষা সরঞ্জাম, লেবেলিং ও সাইন",s:"উপযুক্ত সুরক্ষা সরঞ্জাম ও প্রতিটি কনটেইনার ও স্টোরে স্পষ্ট লেবেল।",req:["সুরক্ষা পোশাক, চোখ/মুখ ও শ্বাস সুরক্ষা JSA অনুযায়ী","প্রতিটি কনটেইনারে পণ্যের নাম, ঝুঁকি ও PPE প্রয়োজন লিখুন","লেবেলিং ন্যূনতম আরবি ও ইংরেজি, দৃঢ় ও পাঠযোগ্য","অজানা কনটেইনারে 'সতর্কতা—ব্যবহার করবেন না: অজানা পদার্থ' ও পৃথক করুন"],vio:["প্রয়োজনীয় সুরক্ষা সরঞ্জাম ছাড়া পদার্থ ব্যবহার","লেবেল ছাড়া বা অস্পষ্ট লেবেল কনটেইনার","লেবেল সরানো বা বিকৃত করা"]},
+{t:"সংরক্ষণ ও পৃথকীকরণ",s:"পদার্থ নিরাপদে সংরক্ষিত, অসঙ্গতের পৃথকীকরণ ও গৌণ কনটেইনমেন্ট।",req:["রেজিস্টার ও SDS স্টোরে উপলব্ধ, অনুমোদিতদের সীমিত প্রবেশ","অসঙ্গত পদার্থ পৃথকীকরণ (Segregation) পৃথকীকরণ চার্ট অনুযায়ী","গৌণ কনটেইনমেন্ট; দাহ্য তরল ১১০% কনটেইনমেন্ট ধারণক্ষমতায়","দাহ্য তরল বিতরণে কনটেইনার আর্থ করুন; 'শিখা/ধূমপান নিষেধ' সাইন","বিস্ফোরণ-নিরাপদ ভেন্টিলেশন ও অন্তর্গতভাবে নিরাপদ বৈদ্যুতিক ফিটিং"],vio:["অসঙ্গত পদার্থ একসাথে সংরক্ষণ","কনটেইনমেন্ট বা আর্থিং ছাড়া দাহ্য তরল","দাহ্য তরল স্টোরে দাহ্য (কাঠ/কার্টন) রাখা"]},
+{t:"পরিবহন, নিষ্পত্তি ও স্পিল",s:"লাইসেন্সপ্রাপ্ত পরিবহন ও নিরাপদ নিষ্পত্তি, স্পিল সঙ্গে সঙ্গে সামলান।",req:["পরিবহন সনদ, প্ল্যাকার্ড, যান লেবেলিং ও চালকের জন্য জরুরি পদ্ধতি","কোনো নিঃসরণ সামলাতে কাছে স্পিল কিট উপলব্ধ","বর্জ্য নির্ধারিত এলাকায় গৌণ কনটেইনমেন্ট ও পৃথকীকরণসহ","লাইসেন্সপ্রাপ্ত ঠিকাদার দিয়ে নিষ্পত্তি ও SDS-এর রেফারেন্স"],vio:["সনদ বা প্ল্যাকার্ড ছাড়া বিপজ্জনক পদার্থ পরিবহন","স্পিল কিট বা PPE ছাড়া স্পিল পরিষ্কার","বিপজ্জনক বর্জ্যের এলোমেলো নিষ্পত্তি"]},
+{t:"তেজস্ক্রিয় পদার্থ ও পর্যবেক্ষণ",s:"তেজস্ক্রিয় পদার্থের জন্য বিশেষ সতর্কতা ও সিস্টেম পর্যবেক্ষণ।",req:["তেজস্ক্রিয় পদার্থ সীসা-আস্তরিত ক্যাবিনেটে, শুধু এক দিনের পরিমাণ","সনদপ্রাপ্ত রেডিয়েশন সেফটি অফিসারের তত্ত্বাবধানে; উৎস অননুমোদিত প্রবেশ থেকে সুরক্ষিত","বিপজ্জনক পদার্থবাহী পাইপ বিষয়বস্তু ও প্রবাহ দিক দিয়ে চিহ্নিত","নথিভুক্ত ও চিহ্নিত নিরাপদ পরিচালন সীমা; ধারাবাহিক পর্যবেক্ষণ (নিরাপত্তা-গুরুত্বপূর্ণ উপাদান)"],vio:["তেজস্ক্রিয় পদার্থ পরিরক্ষণ বা রেডিয়েশন অফিসার ছাড়া সংরক্ষণ","পাইপ তার বিষয়বস্তু দিয়ে চিহ্নিত না হওয়া","নিরাপদ পরিচালন সীমা অতিক্রম"]}],
+swa:{t:"বিপজ্জনক পদার্থের নিরাপদ হ্যান্ডলিং ক্রম",s:"বিপজ্জনক পদার্থের হ্যান্ডলিং শনাক্তকরণ থেকে নিষ্পত্তি পর্যন্ত সুসংগঠিত ক্রমে যায় যাতে নিরাপত্তা নিশ্চিত হয়।",
+steps:["শনাক্তকরণ — পদার্থ নির্ধারণ, SDS পর্যালোচনা ও এর শ্রেণিবিন্যাস","ঝুঁকি মূল্যায়ন — COSHH/JSA করুন ও হ্যান্ডলিং সনদ ইস্যু করুন","নিয়ন্ত্রণ নির্বাচন — নিয়ন্ত্রণ ক্রম ও সুরক্ষা সরঞ্জাম প্রয়োগ","সংরক্ষণ ও পরিবহন — পৃথকীকরণ, লেবেলিং ও গৌণ কনটেইনমেন্ট","নিরাপদ ব্যবহার — সংস্পর্শ পর্যবেক্ষণ ও স্পিল সঙ্গে সঙ্গে সামলানো","নিষ্পত্তি — লাইসেন্সপ্রাপ্ত ঠিকাদার দিয়ে ও রেজিস্টার হালনাগাদ"]},
+scen:[
+{t:"একজন কর্মী রাসায়নিক পদার্থ ব্যবহার করতে যাচ্ছেন কিন্তু এর সেফটি ডেটা শিট (SDS) উপলব্ধ নেই।",o:["ব্যবহার থামান যতক্ষণ না পদার্থের SDS উপলব্ধ হয়","ব্যবহার করুন কারণ পরিচিত মনে হয়","শুধু অল্প পরিমাণ ব্যবহার করুন","সহকর্মীকে ঝুঁকি জিজ্ঞেস করে চালিয়ে যান"],a:0,e:"পদার্থের SDS উপলব্ধ না থাকলে তা ব্যবহার, স্থানান্তর বা সংরক্ষণ করবেন না যতক্ষণ না শিট উপলব্ধ হয় যাতে ঝুঁকি ও সুরক্ষা নির্ধারিত হয়।"},
+{t:"কাজের এলাকায় একটি লেবেলবিহীন কনটেইনার পাওয়া গেল যার বিষয়বস্তু অজানা।",o:["এতে 'সতর্কতা—ব্যবহার করবেন না: অজানা পদার্থ' লিখুন ও শনাক্তকরণ পর্যন্ত পৃথক করুন","সতর্কতার সাথে ব্যবহার করুন","সাধারণ স্টোরে সরান","বিষয়বস্তু ঢেলে নিষ্পত্তি করুন"],a:0,e:"অজানা কনটেইনারে স্পষ্ট 'সতর্কতা—ব্যবহার করবেন না: অজানা পদার্থ' লিখুন ও শনাক্তকরণ পর্যন্ত পৃথক করুন; সম্ভব না হলে বর্জ্য ব্যবস্থাপনা অনুযায়ী নিষ্পত্তি।"},
+{t:"আপনি দেখলেন একটি অ্যাসিড ও অক্সিডাইজার (অসঙ্গত) একই শেলফে একসাথে সংরক্ষিত।",o:["অসঙ্গত পদার্থ পৃথকীকরণ চার্ট অনুযায়ী দূরত্ব/বাধা দিয়ে পৃথক করুন","রেখে দিন কারণ পরিমাণ কম","শুধু কাপড়ে ঢাকুন","দুটোই একসাথে অন্য স্টোরে সরান"],a:0,e:"অসঙ্গত পদার্থ SDS পৃথকীকরণ চার্ট অনুযায়ী বিপজ্জনক বিক্রিয়া রোধে দূরত্ব বা বাধা দিয়ে পৃথক করুন।"},
+{t:"দাহ্য তরল স্টোরে কার্টন ও কাঠ, কাছে ধূমপান, ও কনটেইনার আর্থ নয়।",o:["দাহ্য সরান, কনটেইনার আর্থ করুন, ও 'শিখা/ধূমপান নিষেধ' সাইন লাগান","চালিয়ে যান কারণ পরিমাণ সীমিত","শুধু কাছে অগ্নিনির্বাপক রাখুন","শুধু স্টোরের বাইরে ধূমপান করুন"],a:0,e:"দাহ্য তরল স্টোর দাহ্য পদার্থমুক্ত রাখা হয়, বিতরণে কনটেইনার আর্থ হয়, ও 'শিখা/ধূমপান নিষেধ' সাইন থাকে।"},
+{t:"একটি রাসায়নিক স্পিল হলো, ও কর্মী তা স্পিল কিট বা সুরক্ষা সরঞ্জাম ছাড়া হাত দিয়ে পরিষ্কার করতে লাগল।",o:["থামুন ও স্পিল কিট ও সুরক্ষা সরঞ্জাম দিয়ে স্পিল সামলান ও রিপোর্ট করুন","শুকাতে দিন","কাপড়ে পরিষ্কার করুন","ঝাড়ু দিয়ে ঠেলুন"],a:0,e:"স্পিল স্পিল কিট ও উপযুক্ত সুরক্ষা সরঞ্জাম দিয়ে সামলান, SDS-এর রেফারেন্স নিন, ও ঘটনা রিপোর্ট করুন।"}],
+bank:[
+{q:"সেফটি ডেটা শিট (SDS)-এর সর্বোচ্চ বয়স?",o:["৫ বছর","১০ বছর","এক বছর","কোনো সীমা নেই"],a:0,e:"SDS ইস্যু তারিখ থেকে ৫ বছরের কম পুরনো হবে যাতে তথ্য সঠিক থাকে।"},
+{q:"মানক SDS ফরম্যাট কত পয়েন্টের?",o:["১৬ পয়েন্ট","৮ পয়েন্ট","৪ পয়েন্ট","২০ পয়েন্ট"],a:0,e:"প্রতিটি বিপজ্জনক পদার্থের জন্য ১৬-পয়েন্ট SDS ফরম্যাট ব্যবহৃত হয়।"},
+{q:"পদার্থের SDS না থাকলে কী?",o:["ব্যবহার, স্থানান্তর বা সংরক্ষণ করবেন না","সতর্কতার সাথে ব্যবহার করুন","অর্ধেক পরিমাণ ব্যবহার","সহকর্মীকে জিজ্ঞেস করে চালিয়ে যান"],a:0,e:"SDS না থাকলে পদার্থ ব্যবহার, স্থানান্তর বা সংরক্ষণ করবেন না যতক্ষণ উপলব্ধ না হয়।"},
+{q:"মানকটি কোন ঝুঁকি শনাক্তকরণ ব্যবস্থা গ্রহণ করে?",o:["NFPA 704 (ডায়মন্ড)","শুধু GHS","কোনোটি নয়","অভ্যন্তরীণ শ্রেণিবিন্যাস"],a:0,e:"মানকটি NFPA 704 (ডায়মন্ড: স্বাস্থ্য/দাহ্যতা/অস্থিতিশীলতা/বিশেষ) গ্রহণ করে, GHS প্রতীকও ব্যবহার্য।"},
+{q:"দাহ্য তরল সংরক্ষণে গৌণ কনটেইনমেন্ট ধারণক্ষমতা?",o:["ধারণক্ষমতার ১১০%","৫০%","শুধু ১০০%","২৫%"],a:0,e:"দাহ্য তরল কনটেইনমেন্ট স্টোর ধারণক্ষমতার ১১০% (ট্যাংকে: বড় ট্যাংকের ১১০% বা মোটের ২৫%, যেটি বেশি)।"},
+{q:"বিপজ্জনক পদার্থের শরীরে প্রবেশ পথ?",o:["শ্বাস, গিলে ফেলা, শোষণ, ইনজেকশন","শুধু শ্রবণ","শুধু দৃষ্টি","কিছু না"],a:0,e:"প্রবেশ পথ: শ্বাস, গিলে ফেলা, ত্বক/চোখ শোষণ, ও ইনজেকশন (দূষিত ধারালো বস্তু দিয়ে)।"},
+{q:"বিপজ্জনক পদার্থ নিয়ন্ত্রণ ক্রমে প্রথম বিকল্প?",o:["পদার্থ এড়ান বা কম বিপজ্জনক দিয়ে প্রতিস্থাপন","PPE ব্যবহার","কর্মীর সংখ্যা কমানো","শুধু প্রশিক্ষণ"],a:0,e:"বিপজ্জনক পদার্থ এড়ানো বা কম বিপজ্জনক পদার্থ/প্রক্রিয়া দিয়ে প্রতিস্থাপন ভালো, PPE শেষ উপায়।"},
+{q:"অজানা বিষয়বস্তুর কনটেইনার নিয়ে কী করবেন?",o:["'সতর্কতা—ব্যবহার করবেন না: অজানা পদার্থ' লিখুন ও পৃথক করুন","সতর্কতার সাথে ব্যবহার করুন","জায়গায় রেখে দিন","বিষয়বস্তু ঢেলে দিন"],a:0,e:"অজানা কনটেইনারে 'সতর্কতা—ব্যবহার করবেন না: অজানা পদার্থ' লিখুন ও শনাক্তকরণ পর্যন্ত পৃথক করুন।"},
+{q:"অসঙ্গত রাসায়নিক কীভাবে সংরক্ষিত হয়?",o:["দূরত্ব বা বাধা দিয়ে পৃথক","জায়গা বাঁচাতে একসাথে","এক কনটেইনারে মিশিয়ে","কোনো পার্থক্য নেই"],a:0,e:"অসঙ্গত পদার্থ পৃথকীকরণ চার্ট অনুযায়ী বিপজ্জনক বিক্রিয়া রোধে পৃথক করা হয়।"},
+{q:"বিপজ্জনক পদার্থ লেবেলের ন্যূনতম ভাষা?",o:["আরবি ও ইংরেজি","শুধু আরবি","শুধু ইংরেজি","যেকোনো ভাষা"],a:0,e:"লেবেলিং ন্যূনতম আরবি ও ইংরেজি, দৃঢ়, পাঠযোগ্য ও স্থায়ী হবে।"},
+{q:"দাহ্য তরল বিতরণ/স্থানান্তরে কী আবশ্যক?",o:["কনটেইনারের আর্থিং","গরম করা","খোলা রাখা","শুধু দ্রুত করা"],a:0,e:"দাহ্য তরল বিতরণে ক্যাবিনেট ও কনটেইনার আর্থ করা হয় যাতে স্থির বিদ্যুৎ ও প্রজ্বলন এড়ানো যায়।"},
+{q:"বিপজ্জনক পদার্থ রেজিস্টার কে তৈরি করে ও লেবেলিং ও SDS প্রাপ্যতা নিশ্চিত করে?",o:["বিপজ্জনক পদার্থ সমন্বয়ক","চালক","যেকোনো কর্মী","অর্থ ব্যবস্থাপক"],a:0,e:"বিপজ্জনক পদার্থ সমন্বয়ক রেজিস্টার তৈরি করে ও কনটেইনারের লেবেলিং ও SDS প্রাপ্যতা নিশ্চিত করে।"},
+{q:"রাসায়নিক স্পিল হলে কী করবেন?",o:["স্পিল কিট ও PPE ব্যবহার করুন ও রিপোর্ট করুন","শুকাতে দিন","হাত দিয়ে পরিষ্কার করুন","কম হলে উপেক্ষা করুন"],a:0,e:"স্পিল স্পিল কিট ও PPE দিয়ে সামলান, SDS-এর রেফারেন্স নিন, ও ঘটনা রিপোর্ট করুন।"},
+{q:"তেজস্ক্রিয় পদার্থ কীভাবে সংরক্ষিত হয়?",o:["সীসা-আস্তরিত ক্যাবিনেটে, শুধু এক দিনের পরিমাণ","সাধারণ স্টোরে","পরিরক্ষণ ছাড়া","দাহ্য পদার্থের সাথে"],a:0,e:"তেজস্ক্রিয় পদার্থ সীসা-আস্তরিত বিশেষ ক্যাবিনেটে, শুধু এক দিনের পরিমাণ, রেডিয়েশন সেফটি অফিসারের তত্ত্বাবধানে।"}]};
+</script>
+<script>
+Object.keys(I18N).forEach(k=>{const u=I18N[k].ui;u.progLbl=u.progT;u.quizHint=u.quizLocked;});
+const st={read:new Set(),scenDone:false,swaDone:false,quizDone:false};
+function T(){return I18N[LANG];}
+const RULE_COUNT=11;
+function learnDone(){return st.read.size>=RULE_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.swaDone;}
+function updateProgress(){
+  let p=(st.read.size/RULE_COUNT)*40;
+  if(st.scenDone)p+=20; if(st.swaDone)p+=15; if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%"; $("#prog-pct").textContent=num(p)+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-swa").classList.toggle("done",st.swaDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=num(st.read.size)+"/"+num(RULE_COUNT);
+}
+function applyLang(l){
+  LANG=l;const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.body.setAttribute("data-lang",l);
+  $("#lang-cur").textContent=t.name;
+  document.querySelectorAll(".lang-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t.ui[k]==="string")el.textContent=t.ui[k];});
+  buildRules();buildSWA();
+  if(currentUser)$("#w-id").textContent=t.ui.empNo+": "+currentUser.id;
+  if(!$("#scr-quiz").classList.contains("hidden"))renderQ(true);
+  if(!$("#scr-scen").classList.contains("hidden"))renderScen(true);
+  if(!$("#scr-result").classList.contains("hidden"))renderResultTexts();
+  if(!$("#scr-admin").classList.contains("hidden"))renderAdmin();
+  updateProgress();
+  try{localStorage.setItem("hz_lang",l);}catch(e){}
+}
+$("#lang-btn").addEventListener("click",e=>{e.stopPropagation();$("#lang-menu").classList.toggle("open");});
+document.addEventListener("click",()=>$("#lang-menu").classList.remove("open"));
+document.querySelectorAll(".lang-item").forEach(b=>b.addEventListener("click",()=>{applyLang(b.dataset.lang);$("#lang-menu").classList.remove("open");}));
+function buildRules(){
+  const t=T(),wrap=$("#rules-list");let h="";
+  const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  t.rules.forEach((r,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="rule${rd?" read":""}"><div class="rule-head" data-rule>
+      <div class="rule-num">${rd?"✓":num(i+1)}</div><div class="rule-ico">${ICONS[i]}</div>
+      <div class="rule-ttl">${r.t}</div>
+      <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="rule-body"><div class="rule-inner">
+      <div class="stmt">${r.s}</div>
+      <div class="lst-ttl req">${t.ui.reqT}</div><ul class="tick req">${r.req.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lst-ttl vio">${t.ui.vioT}</div><ul class="tick vio">${r.vio.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${CHK}${rd?t.ui.markedRead:t.ui.markRead}</button>
+    </div></div></div>`;
+  });
+  const si=10,srd=st.read.has(si);
+  h+=`<div class="rule${srd?" read":""}"><div class="rule-head" data-rule>
+    <div class="rule-num" style="${srd?'':'background:var(--orange)'}">${srd?"✓":"!"}</div>
+    <div class="rule-ico" style="background:#fdf0e3;color:var(--orange)">${ICO_STOP}</div>
+    <div class="rule-ttl">${t.swa.t}</div>
+    <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div><div class="rule-body"><div class="rule-inner">
+    <div class="stmt" style="border-color:var(--orange);background:#fff7ec;color:#8a5a14">${t.swa.s}</div>
+    <div class="lst-ttl req" style="color:var(--navy)">${t.ui.swaStepsT}</div>
+    <ul class="tick req">${t.swa.steps.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <button class="read-btn${srd?" done":""}" data-read="${si}">${CHK}${srd?t.ui.markedRead:t.ui.markRead}</button>
+  </div></div></div>`;
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-rule]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".rule.open").forEach(o=>{o.classList.remove("open");o.querySelector(".rule-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildRules();updateProgress();
+    if(finished){toast(T().ui.tLearnDone);burst();}
+  }));
+}
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(keep){
+  const t=T(),item=t.scen[sc.i];
+  if(!keep)sc.answered=false;
+  $("#scen-mini").textContent=t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-bar").style.width=((sc.i+1)/t.scen.length*100)+"%";
+  $("#scen-ico").innerHTML=`<span style="font-size:26px">${SCEN_ICO[sc.i%SCEN_ICO.length]}</span>`;
+  document.querySelector(".scen-img").style.background=SCEN_BG[sc.i%SCEN_BG.length];
+  $("#scen-tag").textContent=t.ui.scenT+" "+t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-title").textContent=t.rules[[2,6,7,7,8][sc.i]].t;
+  $("#scen-q").textContent=item.t+" — "+t.ui.scenQ;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===t.scen.length-1?t.ui.finish:t.ui.next;
+}
+function pickScen(pos){
+  if(sc.answered)return;sc.answered=true;
+  const t=T(),item=t.scen[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+t.ui.wrongT}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  const t=T();
+  if(sc.i<t.scen.length-1){sc.i++;renderScen();}
+  else{ if(!st.scenDone){st.scenDone=true;updateProgress();toast(t.ui.tScenDone);burst();} setTimeout(()=>show("home"),600); }
+});
+let swaOrder=[];
+function buildSWA(){
+  const t=T();
+  $("#swa-intro").textContent=t.ui.swaIntro;
+  if(swaOrder.length!==t.swa.steps.length){ do{swaOrder=shuffle([0,1,2,3,4,5]);}while(swaOrder.every((v,i)=>v===i)); }
+  renderSWA();
+}
+function renderSWA(marks){
+  const t=T(),list=$("#order-list");if(!list)return;list.innerHTML="";
+  const UP='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  swaOrder.forEach((si,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(si===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${num(pos+1)}</span><span style="flex:1">${t.swa.steps[si]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>${UP}</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===swaOrder.length-1?"disabled":""}>${DN}</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[swaOrder[i-1],swaOrder[i]]=[swaOrder[i],swaOrder[i-1]];renderSWA();$("#swa-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[swaOrder[i+1],swaOrder[i]]=[swaOrder[i],swaOrder[i+1]];renderSWA();$("#swa-exp").className="explain";}));
+}
+$("#swa-check").addEventListener("click",()=>{
+  const t=T(),ok=swaOrder.every((v,i)=>v===i);
+  renderSWA(true);
+  const e=$("#swa-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.swaOk:"✕ "+t.ui.swaNo}</b>`;
+  if(ok&&!st.swaDone){st.swaDone=true;updateProgress();toast(t.ui.tSwaDone);burst();setTimeout(()=>show("home"),1700);}
+});
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const bank=T().bank;
+  const idxs=shuffle(bank.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,bank.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(bank[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(keep){
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi];
+  if(!keep){quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;}
+  $("#qcount").textContent=t.ui.qOf(quiz.idx+1,quiz.set.length);
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").textContent=src.q;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?t.ui.showRes:t.ui.nextQ;
+  const e=$("#q-exp");
+  if(quiz.answered){
+    mark(quiz.picked);
+    const ok=quiz.picked===it.cp;
+    e.className="explain show "+(ok?"ok":"no");
+    e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(quiz.picked===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+    $("#btn-next").classList.remove("hidden");
+    clearInterval(quiz.timer);$("#tnum").textContent=num(Math.max(quiz.left,0));
+  }else{
+    e.className="explain";e.innerHTML="";
+    $("#btn-next").classList.add("hidden");
+    startTimer(keep);
+  }
+}
+function startTimer(resume){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  if(!resume)quiz.left=SEC_PER_Q;
+  tEl.classList.toggle("warn",quiz.left<=10);nEl.textContent=num(quiz.left);
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=num(Math.max(quiz.left,0));
+    if(quiz.left<=10)tEl.classList.add("warn");
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(p===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{ if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz(); });
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+  saveParticipant({name:currentUser.name,id:currentUser.id,score:pct,correct:quiz.correct,total,passed,date:ds,ts:Date.now()});
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  $("#r-pct").textContent=num(r.pct)+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=num(r.correct);
+  $("#r-wrong").textContent=num(r.wrong);
+  $("#r-total").textContent=num(r.total);
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?t.ui.pass:t.ui.fail;
+  $("#r-sub").textContent=r.passed?t.ui.passSub(PASS_MARK):t.ui.failSub(PASS_MARK);
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=t.ui.certMeta(currentUser.id,r.pct,r.date);
+  const cs=$("#ct-sign");if(cs)cs.textContent=t.ui.certSign;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+const KEY="hz_rsed:";let mem={};
+const hasStore=(typeof window!=="undefined"&&window.storage&&typeof window.storage.set==="function");
+async function saveParticipant(rec){
+  const k=KEY+rec.id;
+  try{if(hasStore)await window.storage.set(k,JSON.stringify(rec),true);else mem[k]=rec;}catch(e){mem[k]=rec;}
+}
+async function loadParticipants(){
+  let l=[];
+  try{
+    if(hasStore){
+      const res=await window.storage.list(KEY,true);const keys=(res&&res.keys)||[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)l.push(JSON.parse(r.value));}catch(e){}}
+    }else l=Object.values(mem);
+  }catch(e){l=Object.values(mem);}
+  l.sort((a,b)=>(b.ts||0)-(a.ts||0));return l;
+}
+async function renderAdmin(){
+  const t=T(),list=await loadParticipants(),tb=$("#tbody");tb.innerHTML="";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const pass=list.filter(r=>r.passed).length;
+  const avg=list.length?Math.round(list.reduce((s,r)=>s+(r.score||0),0)/list.length):0;
+  $("#a-total").textContent=num(list.length);$("#a-pass").textContent=num(pass);$("#a-avg").textContent=num(avg)+"%";
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${num(r.score)}%</td><td class="${r.passed?'pass':'fail'}">${r.passed?t.ui.stPass:t.ui.stFail}</td><td>${esc(r.date||'')}</td>`;
+    tb.appendChild(tr);
+  });
+  const rows=list.map(r=>[r.name,r.id,r.score,r.correct,r.total,r.passed?t.ui.stPass:t.ui.stFail,r.date]);
+  const csv=[t.ui.csvHead,...rows].map(row=>row.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const out=$("#csv-out");if(out)out.value=list.length?csv:"";
+  window._csv=csv;window._cnt=list.length;
+  const nt=$("#store-note");if(nt)nt.textContent=hasStore?t.ui.noteStore:t.ui.noteMem;
+}
+function dlCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{
+    const b=new Blob(["﻿"+window._csv],{type:"text/csv;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="HAZMAT_RSED_trainees.csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDl);
+  }catch(e){toast(t.ui.tNoData);}
+}
+async function cpCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{await navigator.clipboard.writeText(window._csv);toast(t.ui.tCopied);}
+  catch(e){const ta=$("#csv-out");if(ta){ta.select();document.execCommand("copy");}toast(t.ui.tCopied);}
+}
+function dlResult(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  const txt=`${t.ui.certK} — ${t.ui.certT}\n${t.ui.ftOrg}\nHazardous Substances Control\n\n${t.ui.fName}: ${currentUser.name}\n${t.ui.empNo}: ${currentUser.id}\n${t.ui.resLbl}: ${r.pct}%\n${t.ui.stCorrect}: ${r.correct}/${r.total}\n${r.passed?t.ui.stPass:t.ui.stFail}\n${r.date}\n\n${t.ui.ftSig}`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`HAZMAT_result_${currentUser.id}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDlRes);
+  }catch(e){try{navigator.clipboard.writeText(txt);toast(t.ui.tCopied);}catch(_){}}
+}
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim(),id=$("#f-id").value.trim();
+  let ok=true;
+  $("#e-name").classList.toggle("show",!nm);if(!nm)ok=false;
+  $("#e-id").classList.toggle("show",!id);if(!id)ok=false;
+  if(!ok)return;
+  currentUser={name:nm,id};
+  $("#w-name").textContent=nm;
+  $("#w-id").textContent=T().ui.empNo+": "+id;
+  $("#ava").textContent=nm[0]||"?";
+  updateProgress();show("home");
+});
+["f-name","f-id"].forEach(i=>$("#"+i).addEventListener("input",()=>$("#e-"+i.split("-")[1]).classList.remove("show")));
+$("#f-id").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-swa").addEventListener("click",()=>{buildSWA();$("#swa-exp").className="explain";show("swa");});
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast(T().ui.tLocked);return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+$("#open-admin").addEventListener("click",()=>{$("#f-code").value="";$("#e-code").classList.remove("show");show("admin-gate");});
+$("#btn-unlock").addEventListener("click",()=>{ if($("#f-code").value.trim()===ADMIN_CODE){show("admin");renderAdmin();} else $("#e-code").classList.add("show"); });
+$("#f-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-unlock").click();});
+$("#admin-back").addEventListener("click",()=>show(currentUser?"home":"reg"));
+$("#btn-csv").addEventListener("click",dlCSV);
+const bc=$("#btn-copy");if(bc)bc.addEventListener("click",cpCSV);
+$("#btn-refresh").addEventListener("click",()=>{renderAdmin();toast(T().ui.tRefresh);});
+let sl="ar";try{sl=localStorage.getItem("hz_lang")||"ar";}catch(e){}
+applyLang(I18N[sl]?sl:"ar");
+show("reg");
+</script>
+</body>
+</html>

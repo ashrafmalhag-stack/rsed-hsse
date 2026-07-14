@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>العمل على المرتفعات — إدارة كهرباء ضواحي الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --amber:#d99100;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px;
+    --f-body:'Tajawal',system-ui,sans-serif;
+    --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  body[data-lang="en"]{--f-body:'Noto Sans',system-ui,sans-serif;--f-head:'Noto Sans',sans-serif}
+  body[data-lang="ur"]{--f-body:'Noto Nastaliq Urdu','Tajawal',serif;--f-head:'Noto Nastaliq Urdu','Cairo',serif;line-height:2}
+  body[data-lang="hi"]{--f-body:'Noto Sans Devanagari',sans-serif;--f-head:'Noto Sans Devanagari',sans-serif}
+  body[data-lang="bn"]{--f-body:'Noto Sans Bengali',sans-serif;--f-head:'Noto Sans Bengali',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo svg{display:block}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:16px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+  .lang-wrap{position:relative;flex:0 0 auto}
+  .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-family:var(--f-body);font-size:13px;font-weight:700}
+  .lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;display:none;z-index:50}
+  .lang-menu.open{display:block;animation:fade .2s ease}
+  .lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:start}
+  .lang-item:hover{background:#f1f6fd}
+  .lang-item .flag{font-size:17px}
+  .lang-item .chk{margin-inline-start:auto;color:var(--blue);opacity:0}
+  .lang-item.active .chk{opacity:1}
+  .lang-item.active{background:#eaf3ff;font-weight:700}
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:22px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn-green{background:linear-gradient(135deg,#178a52,#26a866);color:#fff;box-shadow:0 6px 18px rgba(30,142,90,.28)}
+  .btn-sm{padding:11px 14px;font-size:14px;width:auto}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track > i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.swa{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  .menu-card:disabled .chev{display:none}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .rule.read{border-color:#bfe5cf}
+  .rule-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .rule-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto;position:relative}
+  .rule.read .rule-num{background:var(--green)}
+  .rule-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+  .rule-ttl{flex:1;font-weight:800;font-size:15px;color:var(--ink);line-height:1.35;font-family:var(--f-head)}
+  .rule-tog{color:#9fb1c9;transition:.25s}
+  .rule.open .rule-tog{transform:rotate(180deg);color:var(--blue)}
+  .rule-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .rule-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:14px}
+  .lst-ttl{font-weight:800;font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .lst-ttl.req{color:var(--green)} .lst-ttl.vio{color:var(--red)}
+  ul.tick{list-style:none;margin:0 0 14px;padding:0}
+  ul.tick li{position:relative;padding-inline-start:22px;font-size:13.5px;margin-bottom:7px;color:#33425a}
+  ul.tick li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%}
+  ul.tick.req li::before{background:var(--green)}
+  ul.tick.vio li::before{background:var(--red)}
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .qcount{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px}
+  .timer{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)}
+  .timer.warn{border-color:var(--red);color:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{50%{background:#fdeceb}}
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+  .qtext{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.6}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13.5px;margin:2px 0 14px;line-height:1.6;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:14px;line-height:1.6}
+  .swa-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
+  .order-item:hover{border-color:#bcd4f6}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.picked{border-color:var(--blue);background:#f3f8ff}
+  .order-item.picked .oi-n{background:var(--blue);color:#fff}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:18px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+  .lock-box{text-align:center;padding:8px}
+  .lock-ico{width:64px;height:64px;border-radius:18px;background:#fdf0e3;color:var(--orange);display:grid;place-items:center;margin:6px auto 14px}
+  .admin-stats{display:flex;gap:10px;margin-bottom:14px}
+  .ad-stat{flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:13px 10px;text-align:center}
+  .ad-stat .n{font-family:var(--f-head);font-weight:800;font-size:22px}
+  .ad-stat .k{font-size:11px;opacity:.85}
+  .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:440px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-family:var(--f-head);position:sticky;top:0}
+  td.pass{color:var(--green);font-weight:700} td.fail{color:var(--red);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13.5px}
+  .csv-out{width:100%;height:110px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-family:monospace;font-size:11.5px;background:#f9fbfe;resize:vertical;direction:ltr;text-align:left}
+  .note{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+  .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9fb1c9;font-size:11.5px;background:none;border:none;cursor:pointer;font-family:inherit}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:0;z-index:60;pointer-events:none;border-radius:2px}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="ar">
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#fff" opacity=".10"/>
+          <path d="M11 25c-2-7 4-13 11-12 4 .6 6 3 6 3" stroke="#0B7EF1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 15c2 7-4 13-11 12-4-.6-6-3-6-3" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28.5" cy="13.5" r="2.4" fill="#F58220"/>
+        </svg>
+      </div>
+      <div class="bar-titles">
+        <div class="t1" data-i="appTitle">العمل على المرتفعات</div>
+        <div class="t2" data-i="appSub">إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-label="Language">
+          🌍 <span id="lang-cur">عربي</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-item" data-lang="ar"><span class="flag">🇸🇦</span> العربية <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="en"><span class="flag">🇬🇧</span> English <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="ur"><span class="flag">🇵🇰</span> اردو <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="hi"><span class="flag">🇮🇳</span> हिंदी <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="bn"><span class="flag">🇧🇩</span> বাংলা <span class="chk">✓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+  <main id="main">
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7-4.3-7-10a7 7 0 0114 0c0 5.7-7 10-7 10z" stroke="#fff" stroke-width="1.7"/>
+            <path d="M9 12l2 2 4-4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 data-i="regTitle">سجّل بياناتك للبدء</h2>
+        <p class="sub" data-i="regSub">برنامج التوعية بالعمل على المرتفعات — HSSEBL_001_CO_015</p>
+        <div class="field">
+          <label for="f-name" data-i="fName">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name" data-i="eName">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <div class="field">
+          <label for="f-id" data-i="fId">الرقم الوظيفي</label>
+          <input type="text" id="f-id" inputmode="numeric" autocomplete="off">
+          <div class="err" id="e-id" data-i="eId">الرجاء إدخال الرقم الوظيفي</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span data-i="start">ابدأ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div>
+            <div class="nm" id="w-name">—</div>
+            <div class="id" id="w-id">—</div>
+          </div>
+        </div>
+        <div class="prog-label"><span data-i="progLbl">تقدّم التدريب</span><span id="prog-pct">٠٪</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 014 17.5v-12z" stroke="#fff" stroke-width="1.7"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5A1.5 1.5 0 0020 17.5v-12z" stroke="#fff" stroke-width="1.7"/></svg></div>
+          <div><div class="mc-t" data-i="learnT">تعلّم المتطلبات</div><div class="mc-s" data-i="learnS">عشرة مواضيع + صلاحية إيقاف العمل</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="scenT">مواقف تطبيقية</div><div class="mc-s" data-i="scenS">اتخذ القرار الآمن في مواقف واقعية</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-swa">
+          <div class="menu-ico swa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="swaT">تمرين إيقاف العمل</div><div class="mc-s" data-i="swaS">رتّب خطوات صلاحية إيقاف العمل</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div><div class="mc-t" data-i="quizT">الاختبار النهائي</div><div class="mc-s" data-i="quizS">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="lock-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden" data-i="quizHint">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="rulesTitle">مواضيع العمل على المرتفعات</h2>
+        <span class="mini-prog" id="learn-mini">٠/١١</span>
+      </div>
+      <div id="rules-list"></div>
+    </section>
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="scenTitle">مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">١/٥</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:20%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico"></div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">—</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q">—</div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-swa" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="swaTitle">تمرين إيقاف العمل</h2>
+      </div>
+      <div class="swa-intro" id="swa-intro">—</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="swa-check"><span data-i="swaCheck">تحقّق من الترتيب</span></button>
+      <div class="explain" id="swa-exp" style="margin-top:12px"></div>
+    </section>
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">—</span>
+        <span class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="qtext" id="qtext">—</h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl" data-i="resLbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k" data-i="stCorrect">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k" data-i="stWrong">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k" data-i="stTotal">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k" data-i="certK">شهادة إتمام</div>
+        <div class="ct-t" data-i="certT">العمل على المرتفعات</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign" id="ct-sign">—</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnDl">تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRetake">أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span data-i="btnHome">الرئيسية</span></button>
+      </div>
+    </section>
+    <section id="scr-admin-gate" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminTitle">لوحة المشرف</h2>
+      </div>
+      <div class="card pad lock-box">
+        <div class="lock-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3 style="margin:0 0 4px;color:var(--navy)" data-i="adminH">سحب بيانات المتدربين</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 18px" data-i="adminP">أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس</p>
+        <div class="field" style="text-align:start">
+          <label for="f-code" data-i="fCode">رمز المشرف</label>
+          <input type="text" id="f-code" placeholder="••••••••" autocomplete="off">
+          <div class="err" id="e-code" data-i="eCode">الرمز غير صحيح</div>
+        </div>
+        <button class="btn btn-primary" id="btn-unlock"><span data-i="btnUnlock">دخول</span></button>
+      </div>
+    </section>
+    <section id="scr-admin" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="admin-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminData">بيانات المتدربين</h2>
+      </div>
+      <div class="admin-stats">
+        <div class="ad-stat"><div class="n" id="a-total">0</div><div class="k" data-i="aTotal">إجمالي المتدربين</div></div>
+        <div class="ad-stat"><div class="n" id="a-pass">0</div><div class="k" data-i="aPass">اجتازوا</div></div>
+        <div class="ad-stat"><div class="n" id="a-avg">0%</div><div class="k" data-i="aAvg">متوسط النتيجة</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-i="thName">الاسم</th><th data-i="thId">الرقم الوظيفي</th>
+            <th data-i="thScore">النتيجة</th><th data-i="thStatus">الحالة</th><th data-i="thDate">التاريخ</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty" data-i="emptyMsg">لا يوجد متدربون مسجّلون حتى الآن.</div>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" id="btn-csv" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnCsv">تنزيل Excel/CSV</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRefresh">تحديث</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-copy" style="width:100%;margin-top:10px"><span data-i="btnCopy">نسخ البيانات (CSV)</span></button>
+      <textarea class="csv-out" id="csv-out" readonly></textarea>
+      <div class="note" id="store-note"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="sig" data-i="ftSig">إعداد: أشرف الحاج</div>
+    <div class="org" data-i="ftOrg">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">HSSEBL_001_CO_015 — v1.0</div>
+    <button class="admin-link" id="open-admin">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i="ftAdmin">لوحة المشرف</span>
+    </button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30, ADMIN_CODE="RSED-2026";
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","swa","quiz","result","admin-gate","admin"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let LANG="ar", currentUser=null;
+const DIG={ar:"٠١٢٣٤٥٦٧٨٩",ur:"۰۱۲۳۴۵۶۷۸۹",hi:"0123456789",bn:"0123456789",en:"0123456789"};
+const num=n=>String(n).replace(/[0-9]/g,d=>DIG[LANG][d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sv(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const ICONS=[
+ sv('<path d="M12 3v4M5 8l2 2M19 8l-2 2M4 21h16M7 21l2-6h6l2 6"/><path d="M9 15a3 3 0 016 0"/>'),
+ sv('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+ sv('<path d="M6 21V8m0 0l-3 3m3-3l3 3"/><circle cx="16" cy="6" r="2"/><path d="M16 8v5l3 3M16 13l-3 3"/>'),
+ sv('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+ sv('<circle cx="12" cy="7" r="3"/><path d="M12 10v6M9 13l3 3 3-3M4 21h16"/>'),
+ sv('<path d="M4 6h16v10H4z"/><path d="M8 16v4M16 16v4M8 20h8"/>'),
+ sv('<path d="M4 21V5l13 2M4 5l16 2M4 21h6M13 8v10"/>'),
+ sv('<rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/>'),
+ sv('<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),
+ sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')
+];
+const ICO_STOP=sv('<path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9 12h6"/>');
+const SCEN_ICO=['📐','🪜','🚚','🗼','🚑'];
+const SCEN_BG=['linear-gradient(135deg,#0b7ef1,#4aa8ff)','linear-gradient(135deg,#e8731a,#f5a14e)','linear-gradient(135deg,#16294f,#3b5687)','linear-gradient(135deg,#7c4dff,#a37bff)','linear-gradient(135deg,#c8362e,#e8695f)'];
+const I18N={};
+I18N.ar={dir:"rtl",name:"عربي",optLbl:["أ","ب","ج","د"],
+ui:{appTitle:"العمل على المرتفعات",appSub:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",
+regTitle:"سجّل بياناتك للبدء",regSub:"برنامج التوعية بالعمل على المرتفعات — HSSEBL_001_CO_015",
+fName:"الاسم الكامل",fId:"الرقم الوظيفي",eName:"الرجاء إدخال الاسم الكامل",eId:"الرجاء إدخال الرقم الوظيفي",start:"ابدأ",empNo:"الرقم الوظيفي",
+progT:"تقدّمك في البرنامج",bdLearn:"التعلّم",bdScen:"المواقف",bdSwa:"تمرين SWA",bdQuiz:"الاختبار",
+learnT:"تعلّم المتطلبات",learnS:"عشرة مواضيع + صلاحية إيقاف العمل",
+scenT:"المواقف التطبيقية",scenS:"اتخذ القرار الآمن في الميدان",
+swaT:"تمرين إيقاف العمل",swaS:"رتّب خطوات SWA الصحيحة",
+quizT:"الاختبار النهائي",quizS:"١٠ أسئلة — ٣٠ ثانية لكل سؤال",quizLocked:"أكمل التعلّم أولاً لفتح الاختبار",
+rulesTitle:"مواضيع العمل على المرتفعات",reqT:"✓ المتطلبات الأساسية",vioT:"✕ أمثلة على المخالفات",swaStepsT:"خطوات صلاحية إيقاف العمل",
+markRead:"وضع علامة: تمّت القراءة",markedRead:"تمّت القراءة ✓",
+scenTitle:"المواقف التطبيقية",scenQ:"ما التصرّف الصحيح؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"التالي",finish:"إنهاء",
+swaTitle:"تمرين إيقاف العمل",swaIntro:"رتّب الخطوات الست لصلاحية إيقاف العمل (SWA) بالترتيب الصحيح باستخدام أسهم التحريك.",
+swaCheck:"تحقّق من الترتيب",swaOk:"ممتاز! الترتيب صحيح تماماً.",swaNo:"الترتيب غير صحيح — الخطوات الخضراء في مكانها الصحيح. أعد المحاولة.",swaRetry:"أعد المحاولة",
+correctT:"إجابة صحيحة",wrongT:"إجابة خاطئة",timeUp:"انتهى الوقت",
+qOf:(a,b)=>`السؤال ${num(a)} من ${num(b)}`,nextQ:"السؤال التالي",showRes:"عرض النتيجة",
+resLbl:"النتيجة",pass:"ناجح ✓",fail:"لم يجتز",
+passSub:p=>`أحسنت! اجتزت الاختبار (حد النجاح ${num(p)}٪)`,failSub:p=>`حد النجاح ${num(p)}٪ — يُرجى إعادة المحاولة`,
+stCorrect:"إجابة صحيحة",stWrong:"إجابة خاطئة",stTotal:"إجمالي الأسئلة",
+certK:"شهادة إتمام",certT:"العمل على المرتفعات",certMeta:(id,p,d)=>`الرقم الوظيفي: ${id} — النتيجة: ${num(p)}٪ — ${d}`,
+certSign:"إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض",
+btnDl:"تحميل النتيجة",btnRetake:"أعد الاختبار",btnHome:"الرئيسية",
+adminTitle:"لوحة المشرف",adminH:"سحب بيانات المتدربين",adminP:"أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس",
+fCode:"رمز المشرف",eCode:"الرمز غير صحيح",btnUnlock:"دخول",
+adminData:"بيانات المتدربين",aTotal:"المتدربون",aPass:"اجتازوا",aAvg:"المتوسط",
+thName:"الاسم",thId:"الرقم الوظيفي",thScore:"النتيجة",thStatus:"الحالة",thDate:"التاريخ",
+stPass:"اجتاز",stFail:"لم يجتز",emptyMsg:"لا يوجد متدربون مسجّلون حتى الآن.",
+btnCsv:"تنزيل Excel/CSV",btnRefresh:"تحديث",btnCopy:"نسخ البيانات (CSV)",
+noteStore:"ℹ️ البيانات محفوظة بشكل دائم ومشتركة بين جميع مستخدمي التطبيق.",
+noteMem:"⚠️ التخزين الدائم غير متاح هنا — البيانات لهذه الجلسة فقط.",
+ftSig:"إعداد: أشرف الحاج",ftOrg:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",ftAdmin:"لوحة المشرف",
+tNoData:"لا توجد بيانات",tCopied:"تم نسخ البيانات",tDl:"تم تنزيل الملف",tDlRes:"تم تحميل النتيجة",tRefresh:"تم التحديث",
+tLearnDone:"🎉 أكملت وحدة التعلّم!",tScenDone:"🎯 أكملت المواقف التطبيقية!",tSwaDone:"🛑 أتقنت خطوات إيقاف العمل!",tLocked:"أكمل وحدة التعلّم أولاً",
+csvHead:["الاسم","الرقم الوظيفي","النسبة %","صحيحة","إجمالي","الحالة","التاريخ"]},
+rules:[
+{t:"تحديد العمل على المرتفعات",s:"يُعتبر العمل «على مرتفع» من ارتفاع ١.٨ متر فأعلى، أو ضمن ٢ متر من حافة مكشوفة.",req:["العمل من ١.٨م فأعلى يستوجب حماية من السقوط","حصر مواقع وأنشطة العمل على المرتفعات في سجل","يشمل الأعمدة والأبراج والأسطح المائلة بزاوية أكبر من ١٥°","اعتبار العمل قرب حافة مكشوفة ضمن ٢م عملاً على مرتفع"],vio:["العمل على ١.٨م دون تقييم أو حماية من السقوط","عدم حصر أنشطة العمل على المرتفعات","تجاهل خطر الحافة المكشوفة القريبة"]},
+{t:"الأدوار والمسؤوليات",s:"أدوار حرجة للسلامة: سلطة المنطقة، مُصدر التصريح، مستلم التصريح.",req:["سلطة المنطقة تتحقق من التصريح وتحدد مدته","مُصدر التصريح يفحص الموقع ويعزل الطاقة ويصدر التصريح","مستلم التصريح يوقّع ويؤكد جاهزية الإنقاذ ويجري حديث الأدوات (TBT)","المقاول يوفّر أفراداً أكفاء تحت إشراف سلطة المنطقة"],vio:["بدء العمل دون أدوار محددة","إسناد المهام لغير الأكفاء","عدم إجراء الفحص المشترك للموقع"]},
+{t:"التخطيط وتسلسل الضوابط",s:"طبّق تسلسل الضوابط: تجنّب العمل، ثم منع السقوط، ثم تقليل عواقبه.",req:["تجنّب العمل على المرتفعات كلما أمكن (أدوات عن بُعد / تصنيع مسبق)","منع السقوط بالدرابزينات وحماية الحواف","تقليل العواقب بالشباك وأنظمة إيقاف السقوط","إيقاف العمل عند تجاوز الرياح ١٢.٥ م/ث"],vio:["الاعتماد على إيقاف السقوط الشخصي كخيار أول","العمل في رياح عالية","تجاهل بدائل تجنّب الارتفاع"]},
+{t:"الحماية من السقوط ومعدات الوقاية",s:"اختر وسيلة الحماية المناسبة وارتدِ معدات الوقاية الشخصية.",req:["ارتداء خوذة بحزام ذقن وأحذية ونظارات وقفازات حسب التصريح","استخدام تقييد الحركة أو تحديد الوضع أو إيقاف السقوط حسب المهمة","فحص معدات الحماية قبل كل استخدام","تفضيل الحماية الجماعية على الشخصية"],vio:["عدم ارتداء المعدات المطلوبة","استخدام نظام تحديد الوضع لإيقاف السقوط","استخدام معدات غير مفحوصة"]},
+{t:"نظام إيقاف السقوط (ABC)",s:"يتكوّن من نقطة تثبيت، وحزام كامل، وأجهزة وصل.",req:["نقطة تثبيت تتحمّل ٢٢.٢ kN لكل شخص ومستقلة","حزام كامل يوزّع القوى ويُفحص قبل الاستخدام","أجهزة وصل ماصة للطاقة ومناسبة","شريط تخفيف صدمة التعليق وطول رابط لا يتجاوز ٢م"],vio:["استخدام نقطة تثبيت غير معتمدة أو ضعيفة","استخدام حزام تحديد الوضع لإيقاف السقوط","تجاهل خطر صدمة التعليق"]},
+{t:"الحواجز والدرابزينات والشباك",s:"تُقدَّم الحماية الجماعية على الشخصية كلما أمكن.",req:["درابزين علوي لا يقل عن ٩٠٠مم ولوح قدم ١٥٠مم","فجوات الدرابزين الأوسط لا تتجاوز ٤٥٠مم","خطوط الحياة تُعتمد من مهندس وتُفحص أسبوعياً","شباك الأمان ≤ ١٠م تحت سطح العمل وتُختبر كل ٦ أشهر"],vio:["درابزين أقل من ٩٠٠مم أو دون لوح قدم","نقاط تثبيت خطوط حياة غير معتمدة","شباك تالفة أو غير مفحوصة"]},
+{t:"السلالم",s:"تُستخدم بأمان فقط، وممنوع المعدني قرب الكهرباء.",req:["ألياف زجاجية غير موصّلة قرب الخطوط الحية فقط","زاوية ١:٤ وتمتد ٩٠٠مم فوق الهبوط وتُربط","ثلاث نقاط تلامس وشخص واحد فقط على السلّم","الفحص قبل الاستخدام ووجود بطاقة فحص"],vio:["سلالم معدنية قرب الخطوط الحية","سلالم مرتجلة غير معتمدة","الاستخدام في رياح تتجاوز ١٠.٣ كم/س"]},
+{t:"منصات الرفع المتحركة (MEWP)",s:"تشغيل آمن للمنصات المتحركة.",req:["شخصان كحد أدنى وعدم تجاوز حمل العمل الآمن (SWL)","حزام بحبل تقييد قصير مثبّت داخل السلة","أرض صلبة مستوية وصندوق ألياف للأعمال الكهربائية","جهاز حماية ثانوي ضد الاحتجاز وفحص قبل الاستخدام"],vio:["استخدام المنصة كرافعة أو تجاوز الحمل","التشغيل في رياح تتجاوز ١٢.٥ م/ث","عدم ربط حزام التقييد داخل السلة"]},
+{t:"التصريح والإنقاذ والطوارئ",s:"تصريح عام مع قائمة فحص، وخطة إنقاذ لا تعتمد على الخدمات الخارجية.",req:["تصريح عام وإكمال قائمة فحص العمل على المرتفعات وإرفاقها","خطة إنقاذ فوري بحيث تكون الاستجابة خلال ٥ دقائق","أرقام الطوارئ: ٩٩٧ الهلال الأحمر، ٩٩٨ الدفاع المدني، ١١٢ الأمن","توفّر الإسعافات الأولية ووسيلة تواصل فعّالة"],vio:["العمل دون تصريح أو قائمة فحص","الاعتماد على خدمات الطوارئ الخارجية للإنقاذ","غياب خطة إنقاذ لحالة صدمة التعليق"]},
+{t:"التفتيش والترميز اللوني",s:"تُفحص المعدات وتُوسم بالترميز اللوني الشهري.",req:["فحص المنصات على فترات لا تتجاوز ٧ أيام (عند ١.٨م فأعلى)","أزرق/أبيض/أخضر/أصفر: صالح للخدمة حسب رمز الشهر","أحمر: خارج الخدمة يُسحب فوراً ويُعزل","تسجيل ووسم جميع المعدات قبل الاستخدام"],vio:["استخدام معدة ببطاقة حمراء أو منتهية","عدم تسجيل المعدات","تجاوز مدة الفحص المحددة"]}],
+swa:{t:"صلاحية إيقاف العمل (SWA)",s:"لكل فرد — موظفاً كان أو مقاولاً — الحق والمسؤولية في إيقاف أي عمل غير آمن فوراً، دون خوف من أي رد فعل سلبي.",
+steps:["إيقاف — أوقف المهمة أو العملية فوراً","إبلاغ — أعلِم الفريق والمشرف بالملاحظة","تحقيق — قيّم الوضع بشكل جماعي لفهم المخاطر","تصحيح — نفّذ الضوابط والإجراءات التصحيحية","استئناف — استأنف العمل بعد التحقق والتفويض الرسمي","متابعة — وثّق الحادث وشارك الدروس المستفادة"]},
+scen:[
+{t:"وجدت فنياً بدأ العمل على سطح مائل دون تركيب نقطة تثبيت أو ارتداء حزام الأمان.",o:["أوقف العمل فوراً وأبلغ المشرف حتى تأمين نقطة التثبيت والحزام","تنبيهه شفهياً وتتركه يكمل بسرعة","تصوّر المخالفة وتبلغ لاحقاً","تركّب أنت الحزام نيابةً عنه"],a:0,e:"العمل على المرتفعات يشترط تحقيق الربط الكامل ١٠٠٪ ونظام حماية من السقوط قبل بدء أي مهمة على السطح المائل. التأجيل لا يزيل الخطر القائم."},
+{t:"عامل يستخدم سلّم ألمنيوم لأداء مهمة قرب خط كهربائي هوائي حي.",o:["إيقاف العمل واستبدال السلّم بسلّم ألياف زجاجية غير موصّل","السماح لأن المهمة قصيرة","الطلب منه الابتعاد قليلاً فقط","السماح مع مراقبة المسافة"],a:0,e:"السلالم المعدنية/الموصّلة ممنوعة منعاً باتاً قرب الخطوط الحية والمعدات الكهربائية — يُستخدم فقط الألياف الزجاجية غير الموصّلة أو المعزولة."},
+{t:"عامل داخل سلة منصة رفع (MEWP) لم يربط حزام التقييد، وسرعة الرياح بدأت ترتفع فوق الحد.",o:["إيقاف العمل وإنزال المنصة وربط حزام التقييد ومراقبة الرياح","الاستمرار لأنه ماهر","الطلب منه الإمساك بالحاجز فقط","السماح حتى انتهاء المهمة"],a:0,e:"يجب ربط حزام بحبل تقييد قصير بنقطة داخل السلة، وإيقاف التشغيل عند تجاوز الرياح ١٢.٥ م/ث لتفادي الانقلاب والسقوط."},
+{t:"فني يتسلّق برج نقل بحبل أمان أحادي، ويقول إنه سيربط الحبل الثاني عند وصوله للأعلى.",o:["إيقافه فوراً — يجب استخدام حبال مزدوجة لضمان ربط ١٠٠٪ أثناء الصعود والنزول","السماح طالما سيربط عند الوصول","مراقبته من الأسفل","السماح إذا كان الارتفاع أقل من ٥ أمتار"],a:0,e:"قاعدة العمل على المرتفعات تشترط الربط الكامل ١٠٠٪ في جميع الأوقات؛ استخدام حبل أحادي أثناء تسلق البرج مخالفة صريحة."},
+{t:"فريق يستعد للعمل على مرتفع دون وجود خطة إنقاذ أو فريق إنقاذ جاهز في الموقع.",o:["إيقاف العمل حتى توفير خطة إنقاذ فوري وفريق قادر على الاستجابة خلال ٥ دقائق","البدء والاعتماد على الدفاع المدني عند الحاجة","الاكتفاء بوجود إسعافات أولية","البدء وإبلاغ الإنقاذ لاحقاً"],a:0,e:"يجب أن تكون خطة الإنقاذ متناسبة مع الخطر ولا تعتمد على الخدمات الخارجية، مع استجابة داخلية خلال ٥ دقائق لتفادي صدمة التعليق."}],
+bank:[
+{q:"من أي ارتفاع يُعتبر العمل «على مرتفعات»؟",o:["١.٨ متر فأعلى","١ متر فأعلى","٣ أمتار فأعلى","٥ أمتار فأعلى"],a:0,e:"يُحدَّد العمل على المرتفعات من ارتفاع ١.٨ متر أو أكثر، أو ضمن ٢م من حافة مكشوفة."},
+{q:"ما الحد الأدنى لقدرة نقطة التثبيت لكل شخص؟",o:["٢٢.٢ kN (٥٠٠٠ رطل)","١٠٠٠ رطل","٢٥٠٠ رطل","٥٠٠ كجم"],a:0,e:"يجب أن تتحمّل نقطة التثبيت ٢٢.٢ kN (٥٠٠٠ رطل) لكل شخص متصل بها، وأن تكون مستقلة."},
+{q:"ما أقصى سرعة رياح مسموحة للعمل على المرتفعات؟",o:["١٢.٥ م/ث (٤٥ كم/س)","٨ م/ث","٢٠ م/ث","٣٠ م/ث"],a:0,e:"الحد الأقصى ١٢.٥ م/ث أي نحو ٤٥ كم/س، ويُوقف العمل عند تجاوزها."},
+{q:"ما الملاذ الأخير في تسلسل الضوابط؟",o:["نظام إيقاف السقوط الشخصي","تجنّب العمل على المرتفعات","الدرابزينات","حماية الحواف"],a:0,e:"أنظمة إيقاف السقوط الشخصية هي الملاذ الأخير لأنها لا تمنع السقوط بل تخفف عواقبه."},
+{q:"ما نوع السلالم المسموح قرب الخطوط الكهربائية الحية؟",o:["الألياف الزجاجية غير الموصّلة","الألمنيوم","المعدنية","أي نوع"],a:0,e:"يُمنع الموصّل؛ تُستخدم فقط سلالم الألياف الزجاجية غير الموصّلة أو المعزولة."},
+{q:"خلال كم دقيقة يجب أن يستجيب فريق الإنقاذ الداخلي؟",o:["٥ دقائق","٣ دقائق","١٠ دقائق","١٥ دقيقة"],a:0,e:"إذا تعذّر الإنقاذ الداخلي خلال ٥ دقائق تُستدعى خدمات الإطفاء والإسعاف."},
+{q:"ماذا يعني اللون الأحمر في نظام الترميز اللوني للتفتيش؟",o:["خارج الخدمة","صالح للخدمة","قيد التخزين","جديد"],a:0,e:"الأحمر يعني خارج الخدمة (صيانة/معايرة) وتُسحب المعدة فوراً."},
+{q:"ما الحد الأدنى لعدد الأشخاص في منصة الرفع المتحركة (MEWP)؟",o:["شخصان","شخص واحد","ثلاثة","أربعة"],a:0,e:"الحد الأدنى شخصان، والأقصى حسب تعليمات الصانع."},
+{q:"ما الوسيلة التي تخفف صدمة التعليق بعد إيقاف السقوط؟",o:["شريط تخفيف صدمة التعليق","خوذة إضافية","قفازات مبطّنة","حذاء عازل"],a:0,e:"شريط تخفيف صدمة التعليق يوفّر موطئ قدم للعامل المعلّق ويقلّل تجمّع الدم في الساقين."},
+{q:"ما الحد الأدنى لارتفاع الدرابزين العلوي؟",o:["٩٠٠مم","٦٠٠مم","٧٥٠مم","١٢٠٠مم"],a:0,e:"الدرابزين العلوي لا يقل عن ٩٠٠مم، مع لوح قدم ١٥٠مم ودرابزين أوسط بفجوات ≤ ٤٥٠مم."},
+{q:"من يوقّع التصريح ويؤكد جاهزية الإنقاذ ويجري حديث الأدوات؟",o:["مستلم التصريح","سلطة المنطقة","مُصدر التصريح","المدير العام"],a:0,e:"مستلم التصريح (PR) يوقّع قبل البدء ويتأكد من توفّر معدات وفرق الإنقاذ ويجري حديث الأدوات (TBT)."},
+{q:"كم نقطة تلامس يجب الحفاظ عليها عند استخدام السلّم؟",o:["ثلاث نقاط","نقطة واحدة","نقطتان","أربع نقاط"],a:0,e:"ثلاث نقاط تلامس (يدان وقدم أو قدمان ويد)، وشخص واحد فقط على السلّم."},
+{q:"ضمن كم متر من الحافة المكشوفة يُعدّ العمل على مرتفعات؟",o:["٢ متر أو أقل","٥ أمتار","١٠ أمتار","لا علاقة بالحافة"],a:0,e:"العمل ضمن ٢ متر أو أقل من حافة مكشوفة مع احتمال السقوط ١.٨م+ يُعدّ عملاً على مرتفعات."},
+{q:"من لديه صلاحية إيقاف العمل غير الآمن (SWA)؟",o:["جميع الموظفين والمقاولين","المشرف فقط","مسؤول السلامة فقط","الإدارة فقط"],a:0,e:"لكل فرد الحق والمسؤولية في إيقاف العمل غير الآمن فوراً دون خوف من رد فعل سلبي."}]};
+</script>
+<script>
+I18N.en={dir:"ltr",name:"English",optLbl:["A","B","C","D"],
+ui:{appTitle:"Working at Height",appSub:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",
+regTitle:"Register to Start",regSub:"Working at Height Awareness Program — HSSEBL_001_CO_015",
+fName:"Full Name",fId:"Employee ID",eName:"Please enter your full name",eId:"Please enter your employee ID",start:"Start",empNo:"Employee ID",
+progT:"Your Progress",bdLearn:"Learn",bdScen:"Scenarios",bdSwa:"SWA Drill",bdQuiz:"Quiz",
+learnT:"Learn the Requirements",learnS:"10 topics + Stop Work Authority",
+scenT:"Field Scenarios",scenS:"Make the safe decision on site",
+swaT:"Stop Work Drill",swaS:"Put the SWA steps in the right order",
+quizT:"Final Quiz",quizS:"10 questions — 30 seconds each",quizLocked:"Complete the learning module to unlock",
+rulesTitle:"Working at Height Topics",reqT:"✓ Key Requirements",vioT:"✕ Example Violations",swaStepsT:"Stop Work Authority Steps",
+markRead:"Mark as read",markedRead:"Read ✓",
+scenTitle:"Field Scenarios",scenQ:"What is the correct action?",scenOf:(a,b)=>`${a}/${b}`,next:"Next",finish:"Finish",
+swaTitle:"Stop Work Drill",swaIntro:"Arrange the six Stop Work Authority (SWA) steps in the correct order using the move arrows.",
+swaCheck:"Check the order",swaOk:"Excellent! The order is exactly right.",swaNo:"Not quite — the green steps are in the right place. Try again.",swaRetry:"Try again",
+correctT:"Correct",wrongT:"Incorrect",timeUp:"Time's up",
+qOf:(a,b)=>`Question ${a} of ${b}`,nextQ:"Next Question",showRes:"Show Result",
+resLbl:"Score",pass:"Passed ✓",fail:"Not Passed",
+passSub:p=>`Well done! You passed (pass mark ${p}%)`,failSub:p=>`Pass mark is ${p}% — please try again`,
+stCorrect:"Correct",stWrong:"Wrong",stTotal:"Total Questions",
+certK:"Certificate of Completion",certT:"Working at Height",certMeta:(id,p,d)=>`Employee ID: ${id} — Score: ${p}% — ${d}`,
+certSign:"Prepared by: Ashraf Alhag — Riyadh Suburbs Electricity Dept.",
+btnDl:"Download Result",btnRetake:"Retake Quiz",btnHome:"Home",
+adminTitle:"Admin Panel",adminH:"Export Trainee Data",adminP:"Enter the admin code to view and export completed-course data",
+fCode:"Admin Code",eCode:"Incorrect code",btnUnlock:"Enter",
+adminData:"Trainee Records",aTotal:"Trainees",aPass:"Passed",aAvg:"Average",
+thName:"Name",thId:"Employee ID",thScore:"Score",thStatus:"Status",thDate:"Date",
+stPass:"Passed",stFail:"Failed",emptyMsg:"No trainees recorded yet.",
+btnCsv:"Download Excel/CSV",btnRefresh:"Refresh",btnCopy:"Copy Data (CSV)",
+noteStore:"ℹ️ Data is stored persistently and shared across all app users.",
+noteMem:"⚠️ Persistent storage unavailable here — data lasts this session only.",
+ftSig:"Prepared by: Ashraf Alhag",ftOrg:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",ftAdmin:"Admin Panel",
+tNoData:"No data available",tCopied:"Data copied",tDl:"File downloaded",tDlRes:"Result downloaded",tRefresh:"Refreshed",
+tLearnDone:"🎉 Learning module completed!",tScenDone:"🎯 Scenarios completed!",tSwaDone:"🛑 SWA steps mastered!",tLocked:"Complete the learning module first",
+csvHead:["Name","Employee ID","Score %","Correct","Total","Status","Date"]},
+rules:[
+{t:"Identifying Work at Height",s:"Work is 'at height' from 1.8 m (6 ft) or higher, or within 2 m of an unprotected edge.",req:["Work at 1.8 m or higher requires fall protection","Register all work-at-height locations and activities","Includes poles, towers and roofs sloped more than 15°","Work within 2 m of an open edge counts as work at height"],vio:["Working at 1.8 m without assessment or fall protection","Not registering work-at-height activities","Ignoring a nearby unprotected edge"]},
+{t:"Roles and Responsibilities",s:"HSSE-critical roles: Area Authority, Permit Issuer, Permit Receiver.",req:["Area Authority verifies the permit and sets its duration","Permit Issuer inspects the site, isolates energy and issues the permit","Permit Receiver signs, confirms rescue readiness and runs the toolbox talk","Contractor provides competent personnel under Area Authority supervision"],vio:["Starting work with undefined roles","Assigning tasks to non-competent persons","Skipping the joint site inspection"]},
+{t:"Planning & Hierarchy of Controls",s:"Apply the hierarchy: avoid the work, then prevent the fall, then minimise consequences.",req:["Avoid work at height where possible (remote tools / off-site prefab)","Prevent falls with guardrails and edge protection","Minimise consequences with nets and fall-arrest systems","Stop work when wind exceeds 12.5 m/s"],vio:["Relying on personal fall arrest as the first option","Working in high winds","Ignoring options to avoid the height"]},
+{t:"Fall Protection & PPE",s:"Select the right protection method and wear the proper PPE.",req:["Wear helmet with chin strap, safety shoes, glasses and gloves per the permit","Use restraint, work positioning or fall arrest as the task requires","Inspect fall-protection equipment before every use","Prefer collective over personal protection"],vio:["Not wearing the required PPE","Using a positioning system for fall arrest","Using uninspected equipment"]},
+{t:"Fall Arrest System (ABC)",s:"Made up of an Anchorage, a Body harness and Connectors.",req:["Anchorage rated at least 22.2 kN per person and independent","Full body harness that distributes forces; inspect before use","Energy-absorbing connectors suitable for the task","Suspension-trauma relief strap; lanyard working slack ≤ 2 m"],vio:["Using an unapproved or weak anchor point","Using a positioning harness for fall arrest","Ignoring the risk of suspension trauma"]},
+{t:"Barriers, Guardrails & Nets",s:"Collective protection takes priority over personal protection.",req:["Top rail at least 900 mm and a 150 mm toe board","Mid-rail gaps no wider than 450 mm","Lifelines approved by an engineer and inspected weekly","Safety nets ≤ 10 m below the work surface, tested every 6 months"],vio:["A guardrail under 900 mm or with no toe board","Unapproved lifeline anchor points","Damaged or uninspected nets"]},
+{t:"Ladders",s:"Use safely only; metal ladders are prohibited near electricity.",req:["Only non-conductive fibreglass ladders near live lines","Pitch 1:4, extend 900 mm above the landing and tie off","Three points of contact; one person only on the ladder","Inspect before use and keep an inspection tag"],vio:["Metal ladders near live lines","Makeshift, non-approved ladders","Using ladders in wind above 10.3 km/h"]},
+{t:"Mobile Elevating Work Platforms (MEWP)",s:"Safe operation of mobile elevating platforms.",req:["Minimum two persons; never exceed the Safe Working Load","Harness with a short restraint lanyard anchored inside the basket","Firm level ground; fibreglass insert for electrical work","Secondary anti-entrapment device; inspect before use"],vio:["Using the MEWP as a crane or exceeding the load","Operating in wind above 12.5 m/s","Not attaching the restraint lanyard inside the basket"]},
+{t:"Permit, Rescue & Emergency",s:"General permit with a checklist, and a rescue plan that does not rely on external services.",req:["General permit; complete and attach the work-at-height checklist","Timely rescue plan — response within 5 minutes","Emergency numbers: 997 Red Crescent, 998 Civil Defence, 112 Security","First aid available and effective means of communication"],vio:["Working without a permit or checklist","Relying on external emergency services for rescue","No rescue plan for suspension trauma"]},
+{t:"Inspection & Colour Coding",s:"Equipment is inspected and tagged with the monthly colour code.",req:["Inspect platforms at intervals not exceeding 7 days (at 1.8 m+)","Blue/White/Green/Yellow: in service per the month's code","Red: out of service — remove and lock out immediately","Register and tag all equipment before use"],vio:["Using equipment with a red or expired tag","Not registering equipment","Exceeding the inspection interval"]}],
+swa:{t:"Stop Work Authority (SWA)",s:"Every individual — employee or contractor — has the right and responsibility to immediately stop any unsafe work, without fear of retaliation.",
+steps:["Stop — halt the task or operation immediately","Notify — inform the team and supervisor","Investigate — assess the situation together to understand the risks","Correct — implement the necessary controls and corrective actions","Resume — only after verification and formal authorization","Follow-Up — document the event and share lessons learned"]},
+scen:[
+{t:"You find a technician has started working on a sloped roof without an anchor point or a safety harness.",o:["Stop the work and notify the supervisor until an anchor and harness are in place","Warn him verbally and let him finish quickly","Photograph the violation and report it later","Fit the harness for him yourself"],a:0,e:"Working at height requires 100% tie-off and a fall-protection system before any task on a sloped roof. Delaying does not remove the live hazard."},
+{t:"A worker uses an aluminium ladder for a task close to a live overhead power line.",o:["Stop the work and replace it with a non-conductive fibreglass ladder","Allow it since the task is short","Just ask him to move slightly away","Allow it while watching the distance"],a:0,e:"Metal/conductive ladders are strictly prohibited near live lines and electrical equipment — only non-conductive fibreglass or insulated ladders may be used."},
+{t:"A worker in a MEWP basket has not attached the restraint lanyard, and the wind is rising above the limit.",o:["Stop, lower the platform, attach the restraint lanyard and monitor the wind","Continue because he is skilled","Just ask him to hold the guardrail","Allow it until the task finishes"],a:0,e:"A short restraint lanyard must be anchored inside the basket, and operation must stop when wind exceeds 12.5 m/s to prevent overturning and falls."},
+{t:"A technician climbs a transmission tower using a single lanyard, saying he will attach the second one at the top.",o:["Stop him immediately — double lanyards are required for 100% tie-off while climbing","Allow it as long as he ties off at the top","Watch him from the ground","Allow it if the height is under 5 metres"],a:0,e:"Work at height requires 100% tie-off at all times; using a single lanyard while climbing a tower is an explicit violation."},
+{t:"A crew is preparing to work at height with no rescue plan or rescue team ready on site.",o:["Stop the work until a timely rescue plan and a team able to respond within 5 minutes are in place","Start and rely on Civil Defence if needed","Just having first aid is enough","Start and arrange rescue later"],a:0,e:"The rescue method must be proportionate to the risk and not rely on external services, with an internal response within 5 minutes to prevent suspension trauma."}],
+bank:[
+{q:"From what height is work considered 'at height'?",o:["1.8 m or higher","1 m or higher","3 m or higher","5 m or higher"],a:0,e:"Work at height is defined from 1.8 m or more, or within 2 m of an unprotected edge."},
+{q:"What is the minimum anchorage strength per person?",o:["22.2 kN (5000 lb)","1000 lb","2500 lb","500 kg"],a:0,e:"The anchorage must support at least 22.2 kN (5000 lb) per attached person and be independent."},
+{q:"What is the maximum wind speed allowed for work at height?",o:["12.5 m/s (45 km/h)","8 m/s","20 m/s","30 m/s"],a:0,e:"The maximum is 12.5 m/s, about 45 km/h, and work stops when exceeded."},
+{q:"What is the last resort in the hierarchy of controls?",o:["Personal fall arrest system","Avoiding work at height","Guardrails","Edge protection"],a:0,e:"Personal fall-arrest systems are the last resort because they do not prevent the fall, only reduce its consequences."},
+{q:"Which ladder type is allowed near live power lines?",o:["Non-conductive fibreglass","Aluminium","Metal","Any type"],a:0,e:"Conductive ladders are prohibited; only non-conductive fibreglass or insulated ladders may be used."},
+{q:"Within how many minutes must the internal rescue team respond?",o:["5 minutes","3 minutes","10 minutes","15 minutes"],a:0,e:"If internal rescue cannot be achieved within 5 minutes, fire and ambulance services are called."},
+{q:"What does the red tag mean in the inspection colour code?",o:["Out of service","In service","In storage","New"],a:0,e:"Red means out of service (maintenance/calibration) and the item is removed immediately."},
+{q:"What is the minimum number of people in a MEWP?",o:["Two","One","Three","Four"],a:0,e:"Minimum two persons, with the maximum per the manufacturer's instructions."},
+{q:"What relieves suspension trauma after a fall is arrested?",o:["A suspension-trauma relief strap","An extra helmet","Padded gloves","Insulated boots"],a:0,e:"A suspension-trauma relief strap gives the suspended worker a foothold and reduces blood pooling in the legs."},
+{q:"What is the minimum height of the top guardrail?",o:["900 mm","600 mm","750 mm","1200 mm"],a:0,e:"The top rail is at least 900 mm, with a 150 mm toe board and mid-rail gaps of 450 mm or less."},
+{q:"Who signs the permit, confirms rescue readiness and runs the toolbox talk?",o:["The Permit Receiver","The Area Authority","The Permit Issuer","The general manager"],a:0,e:"The Permit Receiver (PR) signs before start, confirms rescue equipment/teams and runs the toolbox talk (TBT)."},
+{q:"How many points of contact must you keep on a ladder?",o:["Three points","One point","Two points","Four points"],a:0,e:"Three points of contact (two hands and a foot, or two feet and a hand), and only one person on the ladder."},
+{q:"Within how many metres of an open edge is work considered 'at height'?",o:["2 m or less","5 m","10 m","No relation to the edge"],a:0,e:"Work within 2 m or less of an open edge with a fall potential of 1.8 m+ counts as work at height."},
+{q:"Who holds Stop Work Authority (SWA)?",o:["All employees and contractors","Supervisors only","The safety officer only","Management only"],a:0,e:"Every individual has the right and responsibility to immediately stop unsafe work, without fear of retaliation."}]};
+</script>
+<script>
+I18N.ur={dir:"rtl",name:"اردو",optLbl:["ا","ب","ج","د"],
+ui:{appTitle:"بلندی پر کام",appSub:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",
+regTitle:"شروع کرنے کے لیے رجسٹر کریں",regSub:"بلندی پر کام آگاہی پروگرام — HSSEBL_001_CO_015",
+fName:"مکمل نام",fId:"ملازمت نمبر",eName:"براہ کرم مکمل نام درج کریں",eId:"براہ کرم ملازمت نمبر درج کریں",start:"شروع کریں",empNo:"ملازمت نمبر",
+progT:"آپ کی پیش رفت",bdLearn:"سیکھیں",bdScen:"حالات",bdSwa:"SWA مشق",bdQuiz:"امتحان",
+learnT:"متقاضے سیکھیں",learnS:"دس موضوعات + کام روکنے کا اختیار",
+scenT:"عملی حالات",scenS:"میدان میں محفوظ فیصلہ کریں",
+swaT:"کام روکنے کی مشق",swaS:"SWA کے مراحل درست ترتیب دیں",
+quizT:"حتمی امتحان",quizS:"۱۰ سوالات — ہر سوال ۳۰ سیکنڈ",quizLocked:"امتحان کھولنے کے لیے پہلے سیکھیں",
+rulesTitle:"بلندی پر کام کے موضوعات",reqT:"✓ بنیادی تقاضے",vioT:"✕ خلاف ورزیوں کی مثالیں",swaStepsT:"کام روکنے کے اختیار کے مراحل",
+markRead:"پڑھ لیا نشان لگائیں",markedRead:"پڑھ لیا ✓",
+scenTitle:"عملی حالات",scenQ:"درست اقدام کیا ہے؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"اگلا",finish:"مکمل",
+swaTitle:"کام روکنے کی مشق",swaIntro:"کام روکنے کے اختیار (SWA) کے چھ مراحل کو تیر کے بٹنوں سے درست ترتیب میں لگائیں۔",
+swaCheck:"ترتیب جانچیں",swaOk:"شاندار! ترتیب بالکل درست ہے۔",swaNo:"ترتیب درست نہیں — سبز مراحل اپنی درست جگہ پر ہیں۔ دوبارہ کوشش کریں۔",swaRetry:"دوبارہ کوشش",
+correctT:"درست جواب",wrongT:"غلط جواب",timeUp:"وقت ختم",
+qOf:(a,b)=>`سوال ${num(a)} از ${num(b)}`,nextQ:"اگلا سوال",showRes:"نتیجہ دیکھیں",
+resLbl:"نتیجہ",pass:"کامیاب ✓",fail:"ناکام",
+passSub:p=>`شاباش! آپ کامیاب ہوئے (کامیابی کی حد ${num(p)}٪)`,failSub:p=>`کامیابی کی حد ${num(p)}٪ — دوبارہ کوشش کریں`,
+stCorrect:"درست",stWrong:"غلط",stTotal:"کل سوالات",
+certK:"تکمیل کا سرٹیفکیٹ",certT:"بلندی پر کام",certMeta:(id,p,d)=>`ملازمت نمبر: ${id} — نتیجہ: ${num(p)}٪ — ${d}`,
+certSign:"تیار کردہ: اشرف الحاج — ریاض مضافات بجلی انتظامیہ",
+btnDl:"نتیجہ ڈاؤن لوڈ",btnRetake:"دوبارہ امتحان",btnHome:"مرکزی صفحہ",
+adminTitle:"ایڈمن پینل",adminH:"تربیت یافتہ افراد کا ڈیٹا",adminP:"ڈیٹا دیکھنے کے لیے ایڈمن کوڈ درج کریں",
+fCode:"ایڈمن کوڈ",eCode:"کوڈ غلط ہے",btnUnlock:"داخل ہوں",
+adminData:"تربیت یافتہ افراد",aTotal:"کل افراد",aPass:"کامیاب",aAvg:"اوسط",
+thName:"نام",thId:"ملازمت نمبر",thScore:"نتیجہ",thStatus:"حیثیت",thDate:"تاریخ",
+stPass:"کامیاب",stFail:"ناکام",emptyMsg:"ابھی تک کوئی فرد درج نہیں ہوا۔",
+btnCsv:"Excel/CSV ڈاؤن لوڈ",btnRefresh:"تازہ کریں",btnCopy:"ڈیٹا کاپی کریں (CSV)",
+noteStore:"ℹ️ ڈیٹا مستقل محفوظ ہے اور تمام صارفین میں مشترک ہے۔",
+noteMem:"⚠️ مستقل اسٹوریج دستیاب نہیں — ڈیٹا صرف اس سیشن کے لیے۔",
+ftSig:"تیار کردہ: اشرف الحاج",ftOrg:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",ftAdmin:"ایڈمن پینل",
+tNoData:"کوئی ڈیٹا نہیں",tCopied:"ڈیٹا کاپی ہو گیا",tDl:"فائل ڈاؤن لوڈ ہو گئی",tDlRes:"نتیجہ ڈاؤن لوڈ ہو گیا",tRefresh:"تازہ ہو گیا",
+tLearnDone:"🎉 سیکھنے کا مرحلہ مکمل!",tScenDone:"🎯 عملی حالات مکمل!",tSwaDone:"🛑 SWA مراحل پر عبور!",tLocked:"پہلے سیکھنے کا مرحلہ مکمل کریں",
+csvHead:["نام","ملازمت نمبر","نتیجہ %","درست","کل","حیثیت","تاریخ"]},
+rules:[
+{t:"بلندی پر کام کی شناخت",s:"۱.۸ میٹر یا اس سے زیادہ بلندی، یا کھلے کنارے سے ۲ میٹر کے اندر کام «بلندی پر کام» شمار ہوتا ہے۔",req:["۱.۸ میٹر یا زیادہ پر کام کے لیے گرنے سے حفاظت لازم","بلندی پر کام کے تمام مقامات و سرگرمیوں کا رجسٹر","کھمبے، ٹاور اور ۱۵° سے زیادہ ڈھلوان چھتیں شامل","کھلے کنارے سے ۲ میٹر کے اندر کام بھی شامل"],vio:["۱.۸ میٹر پر بغیر تشخیص یا حفاظت کے کام","سرگرمیوں کا رجسٹر نہ رکھنا","قریبی کھلے کنارے کے خطرے کو نظرانداز کرنا"]},
+{t:"کردار و ذمہ داریاں",s:"اہم کردار: ایریا اتھارٹی، پرمٹ جاری کنندہ، پرمٹ وصول کنندہ۔",req:["ایریا اتھارٹی پرمٹ کی تصدیق اور مدت مقرر کرے","پرمٹ جاری کنندہ سائٹ کا معائنہ، توانائی علیحدہ اور پرمٹ جاری کرے","پرمٹ وصول کنندہ دستخط، ریسکیو کی تیاری کی تصدیق اور ٹول باکس ٹاک کرے","ٹھیکیدار ایریا اتھارٹی کی نگرانی میں اہل افراد فراہم کرے"],vio:["کرداروں کے تعین کے بغیر کام","غیر اہل افراد کو کام دینا","مشترکہ سائٹ معائنہ نہ کرنا"]},
+{t:"منصوبہ بندی اور کنٹرول کی ترتیب",s:"ترتیب: کام سے بچیں، پھر گرنے سے روکیں، پھر نتائج کم کریں۔",req:["ممکن ہو تو بلندی پر کام سے گریز (ریموٹ اوزار / پہلے سے تیار سازی)","ریلنگ اور کنارے کی حفاظت سے گرنے سے روکیں","جال اور فال اریسٹ سے نتائج کم کریں","ہوا ۱۲.۵ م/س سے زیادہ ہو تو کام روکیں"],vio:["ذاتی فال اریسٹ کو پہلا آپشن بنانا","تیز ہوا میں کام","بلندی سے بچنے کے متبادل کو نظرانداز"]},
+{t:"گرنے سے حفاظت اور PPE",s:"مناسب حفاظتی طریقہ منتخب کریں اور درست PPE پہنیں۔",req:["پرمٹ کے مطابق ٹھوڑی پٹی والا ہیلمٹ، جوتے، چشمے اور دستانے","کام کے مطابق ریسٹرینٹ، پوزیشننگ یا فال اریسٹ","ہر استعمال سے پہلے حفاظتی سامان کا معائنہ","اجتماعی حفاظت کو ذاتی پر ترجیح"],vio:["مطلوبہ PPE نہ پہننا","پوزیشننگ سسٹم کو فال اریسٹ کے لیے استعمال","بغیر معائنہ سامان استعمال"]},
+{t:"فال اریسٹ سسٹم (ABC)",s:"اینکر پوائنٹ، مکمل ہارنس اور کنیکٹرز پر مشتمل۔",req:["اینکر ہر شخص کے لیے ≥ ۲۲.۲ kN اور آزاد ہو","مکمل ہارنس قوت تقسیم کرے؛ استعمال سے پہلے معائنہ","توانائی جذب کرنے والے مناسب کنیکٹرز","سسپینشن ٹراما اسٹریپ؛ لینیارڈ کی ڈھیل ≤ ۲م"],vio:["غیر منظور یا کمزور اینکر پوائنٹ","پوزیشننگ ہارنس کو فال اریسٹ کے لیے استعمال","سسپینشن ٹراما کے خطرے کو نظرانداز"]},
+{t:"رکاوٹیں، ریلنگ اور جال",s:"اجتماعی حفاظت کو ذاتی حفاظت پر ترجیح دی جاتی ہے۔",req:["اوپری ریل کم از کم ۹۰۰مم اور ۱۵۰مم ٹو بورڈ","درمیانی ریل کے خلا ۴۵۰مم سے زیادہ نہ ہوں","لائف لائن انجینئر سے منظور اور ہفتہ وار معائنہ","حفاظتی جال ≤ ۱۰م سطح کے نیچے، ہر ۶ ماہ ٹیسٹ"],vio:["۹۰۰مم سے کم ریلنگ یا بغیر ٹو بورڈ","غیر منظور لائف لائن اینکر","خراب یا بغیر معائنہ جال"]},
+{t:"سیڑھیاں",s:"صرف محفوظ استعمال؛ بجلی کے قریب دھاتی سیڑھیاں ممنوع۔",req:["زندہ لائنوں کے قریب صرف غیر موصل فائبر گلاس سیڑھی","زاویہ ۱:۴، لینڈنگ سے ۹۰۰مم اوپر اور باندھی ہوئی","تین رابطہ نقاط؛ سیڑھی پر صرف ایک شخص","استعمال سے پہلے معائنہ اور ٹیگ"],vio:["زندہ لائنوں کے قریب دھاتی سیڑھیاں","خودساختہ غیر منظور سیڑھیاں","۱۰.۳ کم/س سے زیادہ ہوا میں استعمال"]},
+{t:"موبائل ایلیویٹنگ ورک پلیٹ فارم (MEWP)",s:"موبائل بلند پلیٹ فارم کا محفوظ آپریشن۔",req:["کم از کم دو افراد؛ محفوظ ورکنگ لوڈ سے تجاوز نہ کریں","باسکٹ کے اندر مختصر ریسٹرینٹ لینیارڈ سے ہارنس","سخت ہموار زمین؛ بجلی کے کام کے لیے فائبر گلاس انسرٹ","اینٹی اینٹریپمنٹ ثانوی آلہ؛ استعمال سے پہلے معائنہ"],vio:["MEWP کو کرین کے طور پر یا لوڈ سے تجاوز","۱۲.۵ م/س سے زیادہ ہوا میں آپریشن","باسکٹ کے اندر ریسٹرینٹ لینیارڈ نہ باندھنا"]},
+{t:"پرمٹ، ریسکیو اور ہنگامی صورت",s:"چیک لسٹ کے ساتھ جنرل پرمٹ، اور ریسکیو پلان جو بیرونی خدمات پر انحصار نہ کرے۔",req:["جنرل پرمٹ؛ بلندی پر کام چیک لسٹ مکمل کر کے منسلک کریں","فوری ریسکیو پلان — جواب ۵ منٹ کے اندر","ہنگامی نمبر: ۹۹۷ ہلال احمر، ۹۹۸ سول ڈیفنس، ۱۱۲ سیکیورٹی","ابتدائی طبی امداد اور مؤثر رابطہ ذریعہ"],vio:["پرمٹ یا چیک لسٹ کے بغیر کام","ریسکیو کے لیے بیرونی خدمات پر انحصار","سسپینشن ٹراما کے لیے ریسکیو پلان کا نہ ہونا"]},
+{t:"معائنہ اور رنگین کوڈنگ",s:"سامان کا معائنہ اور ماہانہ رنگین کوڈ سے ٹیگنگ۔",req:["پلیٹ فارم کا معائنہ ۷ دن سے زیادہ وقفے پر نہ ہو (۱.۸م+ پر)","نیلا/سفید/سبز/پیلا: ماہ کے کوڈ کے مطابق قابل استعمال","سرخ: خارج از خدمت — فوراً ہٹا کر لاک آؤٹ","استعمال سے پہلے تمام سامان رجسٹر اور ٹیگ"],vio:["سرخ یا میعاد ختم ٹیگ والا سامان استعمال","سامان رجسٹر نہ کرنا","معائنہ کی مدت سے تجاوز"]}],
+swa:{t:"کام روکنے کا اختیار (SWA)",s:"ہر فرد — ملازم ہو یا ٹھیکیدار — کو حق اور ذمہ داری ہے کہ کسی بھی غیر محفوظ کام کو فوراً روکے، بغیر کسی خوف کے۔",
+steps:["روکیں — کام فوراً بند کریں","اطلاع دیں — ٹیم اور سپروائزر کو آگاہ کریں","تحقیق کریں — مل کر خطرات کا جائزہ لیں","درست کریں — ضروری اقدامات نافذ کریں","بحال کریں — تصدیق اور اجازت کے بعد ہی","پیروی کریں — واقعہ درج کریں اور اسباق شیئر کریں"]},
+scen:[
+{t:"ایک ٹیکنیشن ڈھلوان چھت پر اینکر پوائنٹ یا حفاظتی ہارنس کے بغیر کام شروع کر چکا ہے۔",o:["کام روکیں اور اینکر و ہارنس لگنے تک سپروائزر کو اطلاع دیں","زبانی تنبیہ کر کے جلدی مکمل کرنے دیں","تصویر لے کر بعد میں رپورٹ کریں","خود اس کے لیے ہارنس لگا دیں"],a:0,e:"بلندی پر کام میں ڈھلوان چھت پر کسی بھی کام سے پہلے ۱۰۰٪ ٹائی آف اور فال پروٹیکشن لازم ہے؛ تاخیر خطرہ ختم نہیں کرتی۔"},
+{t:"ایک کارکن زندہ اوور ہیڈ بجلی لائن کے قریب کام کے لیے ایلومینیم سیڑھی استعمال کر رہا ہے۔",o:["کام روکیں اور غیر موصل فائبر گلاس سیڑھی سے تبدیل کریں","اجازت دیں کیونکہ کام مختصر ہے","صرف تھوڑا دور ہونے کو کہیں","فاصلہ دیکھتے ہوئے اجازت دیں"],a:0,e:"زندہ لائنوں کے قریب دھاتی/موصل سیڑھیاں سختی سے ممنوع ہیں — صرف غیر موصل فائبر گلاس یا انسولیٹڈ سیڑھیاں استعمال ہوں۔"},
+{t:"MEWP باسکٹ میں کارکن نے ریسٹرینٹ لینیارڈ نہیں باندھا، اور ہوا حد سے بڑھ رہی ہے۔",o:["روکیں، پلیٹ فارم نیچے لائیں، ریسٹرینٹ لینیارڈ باندھیں اور ہوا کی نگرانی کریں","جاری رکھیں کیونکہ وہ ماہر ہے","صرف ریلنگ پکڑنے کو کہیں","کام مکمل ہونے تک اجازت دیں"],a:0,e:"باسکٹ کے اندر مختصر ریسٹرینٹ لینیارڈ باندھنا لازم ہے، اور ہوا ۱۲.۵ م/س سے بڑھنے پر آپریشن روکنا چاہیے۔"},
+{t:"ایک ٹیکنیشن سنگل لینیارڈ کے ساتھ ٹرانسمیشن ٹاور پر چڑھ رہا ہے، کہتا ہے اوپر جا کر دوسرا باندھ لے گا۔",o:["فوراً روکیں — چڑھتے وقت ۱۰۰٪ ٹائی آف کے لیے ڈبل لینیارڈ لازمی","اوپر باندھنے پر اجازت دیں","نیچے سے نگرانی کریں","۵ میٹر سے کم ہو تو اجازت دیں"],a:0,e:"بلندی پر کام میں ہر وقت ۱۰۰٪ ٹائی آف لازمی ہے؛ ٹاور پر سنگل لینیارڈ صریح خلاف ورزی ہے۔"},
+{t:"ایک ٹیم سائٹ پر بغیر ریسکیو پلان یا تیار ریسکیو ٹیم کے بلندی پر کام کی تیاری کر رہی ہے۔",o:["کام روکیں جب تک فوری ریسکیو پلان اور ۵ منٹ میں جواب دینے والی ٹیم نہ ہو","شروع کریں اور ضرورت پر سول ڈیفنس پر انحصار کریں","صرف ابتدائی طبی امداد کافی ہے","شروع کریں اور بعد میں ریسکیو کا بندوبست کریں"],a:0,e:"ریسکیو کا طریقہ خطرے کے متناسب ہو اور بیرونی خدمات پر انحصار نہ کرے، سسپینشن ٹراما سے بچنے کے لیے اندرونی جواب ۵ منٹ میں۔"}],
+bank:[
+{q:"کس بلندی سے کام «بلندی پر کام» شمار ہوتا ہے؟",o:["۱.۸ میٹر یا زیادہ","۱ میٹر یا زیادہ","۳ میٹر یا زیادہ","۵ میٹر یا زیادہ"],a:0,e:"۱.۸ میٹر یا اس سے زیادہ، یا کھلے کنارے سے ۲ میٹر کے اندر کام بلندی پر کام ہے۔"},
+{q:"ہر شخص کے لیے اینکر کی کم از کم طاقت؟",o:["۲۲.۲ kN (۵۰۰۰ پونڈ)","۱۰۰۰ پونڈ","۲۵۰۰ پونڈ","۵۰۰ کلوگرام"],a:0,e:"اینکر ہر منسلک شخص کے لیے کم از کم ۲۲.۲ kN برداشت کرے اور آزاد ہو۔"},
+{q:"بلندی پر کام کے لیے زیادہ سے زیادہ ہوا کی رفتار؟",o:["۱۲.۵ م/س (۴۵ کم/س)","۸ م/س","۲۰ م/س","۳۰ م/س"],a:0,e:"زیادہ سے زیادہ ۱۲.۵ م/س (تقریباً ۴۵ کم/س)، اس سے بڑھنے پر کام رک جاتا ہے۔"},
+{q:"کنٹرول کی ترتیب میں آخری حربہ کیا ہے؟",o:["ذاتی فال اریسٹ سسٹم","بلندی پر کام سے گریز","ریلنگ","کنارے کی حفاظت"],a:0,e:"ذاتی فال اریسٹ آخری حربہ ہے کیونکہ یہ گرنے کو نہیں روکتا بلکہ نتائج کم کرتا ہے۔"},
+{q:"زندہ بجلی لائنوں کے قریب کون سی سیڑھی جائز ہے؟",o:["غیر موصل فائبر گلاس","ایلومینیم","دھاتی","کوئی بھی"],a:0,e:"موصل سیڑھیاں ممنوع؛ صرف غیر موصل فائبر گلاس یا انسولیٹڈ سیڑھیاں۔"},
+{q:"اندرونی ریسکیو ٹیم کو کتنے منٹ میں جواب دینا چاہیے؟",o:["۵ منٹ","۳ منٹ","۱۰ منٹ","۱۵ منٹ"],a:0,e:"اگر اندرونی ریسکیو ۵ منٹ میں ممکن نہ ہو تو فائر اور ایمبولینس بلائی جاتی ہے۔"},
+{q:"معائنہ کوڈ میں سرخ ٹیگ کا کیا مطلب؟",o:["خارج از خدمت","قابل استعمال","اسٹوریج میں","نیا"],a:0,e:"سرخ کا مطلب خارج از خدمت (مرمت/کیلیبریشن) اور سامان فوراً ہٹا دیا جاتا ہے۔"},
+{q:"MEWP میں افراد کی کم از کم تعداد؟",o:["دو","ایک","تین","چار"],a:0,e:"کم از کم دو افراد، زیادہ سے زیادہ صانع کی ہدایات کے مطابق۔"},
+{q:"گرنے کے بعد سسپینشن ٹراما کو کیا کم کرتا ہے؟",o:["سسپینشن ٹراما ریلیف اسٹریپ","اضافی ہیلمٹ","گدے دار دستانے","انسولیٹڈ جوتے"],a:0,e:"سسپینشن ٹراما اسٹریپ معلق کارکن کو پاؤں رکھنے کی جگہ دیتی ہے اور ٹانگوں میں خون جمع ہونا کم کرتی ہے۔"},
+{q:"اوپری ریلنگ کی کم از کم بلندی؟",o:["۹۰۰مم","۶۰۰مم","۷۵۰مم","۱۲۰۰مم"],a:0,e:"اوپری ریل کم از کم ۹۰۰مم، ۱۵۰مم ٹو بورڈ اور درمیانی ریل کے خلا ≤ ۴۵۰مم۔"},
+{q:"پرمٹ پر دستخط، ریسکیو تیاری کی تصدیق اور ٹول باکس ٹاک کون کرتا ہے؟",o:["پرمٹ وصول کنندہ","ایریا اتھارٹی","پرمٹ جاری کنندہ","جنرل مینیجر"],a:0,e:"پرمٹ وصول کنندہ (PR) شروع سے پہلے دستخط کرتا، ریسکیو سامان/ٹیم کی تصدیق اور ٹول باکس ٹاک کرتا ہے۔"},
+{q:"سیڑھی پر کتنے رابطہ نقاط رکھنے چاہئیں؟",o:["تین نقاط","ایک نقطہ","دو نقاط","چار نقاط"],a:0,e:"تین رابطہ نقاط (دو ہاتھ ایک پاؤں یا دو پاؤں ایک ہاتھ)، اور سیڑھی پر صرف ایک شخص۔"},
+{q:"کھلے کنارے سے کتنے میٹر کے اندر کام «بلندی پر کام» ہے؟",o:["۲ میٹر یا کم","۵ میٹر","۱۰ میٹر","کنارے سے کوئی تعلق نہیں"],a:0,e:"کھلے کنارے سے ۲ میٹر یا کم کے اندر ۱.۸م+ گرنے کے امکان کے ساتھ کام بلندی پر کام ہے۔"},
+{q:"غیر محفوظ کام روکنے کا اختیار (SWA) کس کے پاس ہے؟",o:["تمام ملازمین اور ٹھیکیدار","صرف سپروائزر","صرف سیفٹی افسر","صرف انتظامیہ"],a:0,e:"ہر فرد کو بغیر خوف کے غیر محفوظ کام فوراً روکنے کا حق اور ذمہ داری حاصل ہے۔"}]};
+</script>
+<script>
+I18N.hi={dir:"ltr",name:"हिंदी",optLbl:["क","ख","ग","घ"],
+ui:{appTitle:"ऊँचाई पर कार्य",appSub:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",
+regTitle:"शुरू करने के लिए पंजीकरण करें",regSub:"ऊँचाई पर कार्य जागरूकता कार्यक्रम — HSSEBL_001_CO_015",
+fName:"पूरा नाम",fId:"कर्मचारी संख्या",eName:"कृपया पूरा नाम दर्ज करें",eId:"कृपया कर्मचारी संख्या दर्ज करें",start:"शुरू करें",empNo:"कर्मचारी संख्या",
+progT:"आपकी प्रगति",bdLearn:"अध्ययन",bdScen:"परिस्थितियाँ",bdSwa:"SWA अभ्यास",bdQuiz:"परीक्षा",
+learnT:"आवश्यकताएँ सीखें",learnS:"10 विषय + कार्य रोकने का अधिकार",
+scenT:"क्षेत्रीय परिस्थितियाँ",scenS:"साइट पर सुरक्षित निर्णय लें",
+swaT:"कार्य रोकने का अभ्यास",swaS:"SWA चरणों को सही क्रम में रखें",
+quizT:"अंतिम परीक्षा",quizS:"10 प्रश्न — प्रत्येक 30 सेकंड",quizLocked:"परीक्षा खोलने हेतु पहले अध्ययन पूरा करें",
+rulesTitle:"ऊँचाई पर कार्य के विषय",reqT:"✓ मुख्य आवश्यकताएँ",vioT:"✕ उल्लंघन के उदाहरण",swaStepsT:"कार्य रोकने के अधिकार के चरण",
+markRead:"पढ़ा हुआ चिह्नित करें",markedRead:"पढ़ लिया ✓",
+scenTitle:"क्षेत्रीय परिस्थितियाँ",scenQ:"सही कार्रवाई क्या है?",scenOf:(a,b)=>`${a}/${b}`,next:"अगला",finish:"समाप्त",
+swaTitle:"कार्य रोकने का अभ्यास",swaIntro:"तीर बटनों से कार्य रोकने के अधिकार (SWA) के छह चरणों को सही क्रम में लगाएँ।",
+swaCheck:"क्रम जाँचें",swaOk:"बहुत बढ़िया! क्रम बिल्कुल सही है।",swaNo:"क्रम सही नहीं — हरे चरण सही स्थान पर हैं। पुनः प्रयास करें।",swaRetry:"पुनः प्रयास",
+correctT:"सही उत्तर",wrongT:"गलत उत्तर",timeUp:"समय समाप्त",
+qOf:(a,b)=>`प्रश्न ${a} / ${b}`,nextQ:"अगला प्रश्न",showRes:"परिणाम देखें",
+resLbl:"परिणाम",pass:"उत्तीर्ण ✓",fail:"अनुत्तीर्ण",
+passSub:p=>`बधाई! आप उत्तीर्ण हुए (उत्तीर्ण अंक ${p}%)`,failSub:p=>`उत्तीर्ण अंक ${p}% — कृपया पुनः प्रयास करें`,
+stCorrect:"सही",stWrong:"गलत",stTotal:"कुल प्रश्न",
+certK:"पूर्णता प्रमाणपत्र",certT:"ऊँचाई पर कार्य",certMeta:(id,p,d)=>`कर्मचारी संख्या: ${id} — परिणाम: ${p}% — ${d}`,
+certSign:"तैयारकर्ता: अशरफ अलहाज — रियाद उपनगर विद्युत विभाग",
+btnDl:"परिणाम डाउनलोड",btnRetake:"पुनः परीक्षा",btnHome:"मुख्य पृष्ठ",
+adminTitle:"एडमिन पैनल",adminH:"प्रशिक्षु डेटा निर्यात",adminP:"डेटा देखने हेतु एडमिन कोड दर्ज करें",
+fCode:"एडमिन कोड",eCode:"कोड गलत है",btnUnlock:"प्रवेश",
+adminData:"प्रशिक्षु रिकॉर्ड",aTotal:"प्रशिक्षु",aPass:"उत्तीर्ण",aAvg:"औसत",
+thName:"नाम",thId:"कर्मचारी संख्या",thScore:"परिणाम",thStatus:"स्थिति",thDate:"दिनांक",
+stPass:"उत्तीर्ण",stFail:"अनुत्तीर्ण",emptyMsg:"अभी तक कोई प्रशिक्षु दर्ज नहीं है।",
+btnCsv:"Excel/CSV डाउनलोड",btnRefresh:"रीफ़्रेश",btnCopy:"डेटा कॉपी करें (CSV)",
+noteStore:"ℹ️ डेटा स्थायी रूप से संग्रहीत और सभी उपयोगकर्ताओं में साझा है।",
+noteMem:"⚠️ स्थायी भंडारण उपलब्ध नहीं — डेटा केवल इस सत्र के लिए।",
+ftSig:"तैयारकर्ता: अशरफ अलहाज",ftOrg:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",ftAdmin:"एडमिन पैनल",
+tNoData:"कोई डेटा नहीं",tCopied:"डेटा कॉपी हुआ",tDl:"फ़ाइल डाउनलोड हुई",tDlRes:"परिणाम डाउनलोड हुआ",tRefresh:"रीफ़्रेश हुआ",
+tLearnDone:"🎉 अध्ययन मॉड्यूल पूर्ण!",tScenDone:"🎯 परिस्थितियाँ पूर्ण!",tSwaDone:"🛑 SWA चरणों में महारत!",tLocked:"पहले अध्ययन मॉड्यूल पूरा करें",
+csvHead:["नाम","कर्मचारी संख्या","परिणाम %","सही","कुल","स्थिति","दिनांक"]},
+rules:[
+{t:"ऊँचाई पर कार्य की पहचान",s:"1.8 मीटर या अधिक ऊँचाई, या खुले किनारे से 2 मीटर के भीतर कार्य «ऊँचाई पर कार्य» माना जाता है।",req:["1.8 मीटर या अधिक पर कार्य हेतु गिरने से सुरक्षा आवश्यक","सभी ऊँचाई-कार्य स्थलों व गतिविधियों का रजिस्टर","खंभे, टावर और 15° से अधिक ढलान वाली छतें शामिल","खुले किनारे से 2 मीटर के भीतर कार्य भी शामिल"],vio:["1.8 मीटर पर बिना आकलन या सुरक्षा के कार्य","गतिविधियों का रजिस्टर न रखना","निकट खुले किनारे के खतरे की अनदेखी"]},
+{t:"भूमिकाएँ एवं ज़िम्मेदारियाँ",s:"महत्वपूर्ण भूमिकाएँ: एरिया अथॉरिटी, परमिट जारीकर्ता, परमिट प्राप्तकर्ता।",req:["एरिया अथॉरिटी परमिट सत्यापित कर अवधि तय करे","परमिट जारीकर्ता साइट निरीक्षण, ऊर्जा पृथक्करण व परमिट जारी करे","परमिट प्राप्तकर्ता हस्ताक्षर, बचाव तैयारी की पुष्टि व टूलबॉक्स टॉक करे","ठेकेदार एरिया अथॉरिटी की निगरानी में सक्षम कर्मी दे"],vio:["भूमिकाओं के बिना कार्य शुरू","अक्षम व्यक्तियों को कार्य देना","संयुक्त साइट निरीक्षण न करना"]},
+{t:"योजना एवं नियंत्रण क्रम",s:"क्रम: कार्य से बचें, फिर गिरना रोकें, फिर परिणाम घटाएँ।",req:["संभव हो तो ऊँचाई पर कार्य से बचें (रिमोट उपकरण / पूर्व-निर्माण)","रेलिंग व किनारा सुरक्षा से गिरना रोकें","जाल व फॉल अरेस्ट से परिणाम घटाएँ","हवा 12.5 म/से से अधिक हो तो कार्य रोकें"],vio:["व्यक्तिगत फॉल अरेस्ट को पहला विकल्प बनाना","तेज़ हवा में कार्य","ऊँचाई से बचने के विकल्पों की अनदेखी"]},
+{t:"गिरने से सुरक्षा एवं PPE",s:"उचित सुरक्षा विधि चुनें और सही PPE पहनें।",req:["परमिट अनुसार ठुड्डी-पट्टी हेलमेट, जूते, चश्मे व दस्ताने","कार्य अनुसार रेस्ट्रेंट, पोज़िशनिंग या फॉल अरेस्ट","हर उपयोग से पहले सुरक्षा उपकरण जाँचें","सामूहिक सुरक्षा को व्यक्तिगत पर वरीयता"],vio:["आवश्यक PPE न पहनना","पोज़िशनिंग सिस्टम को फॉल अरेस्ट हेतु उपयोग","बिना जाँचे उपकरण उपयोग"]},
+{t:"फॉल अरेस्ट सिस्टम (ABC)",s:"एंकर पॉइंट, फुल बॉडी हार्नेस और कनेक्टर से बना।",req:["एंकर प्रति व्यक्ति ≥ 22.2 kN और स्वतंत्र हो","फुल हार्नेस बल वितरित करे; उपयोग से पहले जाँच","ऊर्जा-अवशोषक उपयुक्त कनेक्टर","सस्पेंशन ट्रॉमा स्ट्रैप; लैनयार्ड ढील ≤ 2मी"],vio:["अस्वीकृत या कमज़ोर एंकर पॉइंट","पोज़िशनिंग हार्नेस को फॉल अरेस्ट हेतु उपयोग","सस्पेंशन ट्रॉमा के खतरे की अनदेखी"]},
+{t:"अवरोध, रेलिंग एवं जाल",s:"सामूहिक सुरक्षा को व्यक्तिगत सुरक्षा पर वरीयता।",req:["ऊपरी रेल कम से कम 900मिमी और 150मिमी टो बोर्ड","मध्य रेल के अंतराल 450मिमी से अधिक नहीं","लाइफलाइन इंजीनियर से स्वीकृत व साप्ताहिक जाँच","सुरक्षा जाल ≤ 10मी सतह के नीचे, हर 6 माह परीक्षण"],vio:["900मिमी से कम रेलिंग या बिना टो बोर्ड","अस्वीकृत लाइफलाइन एंकर","क्षतिग्रस्त या बिना जाँचे जाल"]},
+{t:"सीढ़ियाँ",s:"केवल सुरक्षित उपयोग; बिजली के पास धातु सीढ़ियाँ निषिद्ध।",req:["जीवित लाइनों के पास केवल गैर-चालक फाइबरग्लास सीढ़ी","कोण 1:4, लैंडिंग से 900मिमी ऊपर और बँधी हुई","तीन संपर्क बिंदु; सीढ़ी पर केवल एक व्यक्ति","उपयोग से पहले जाँच और टैग"],vio:["जीवित लाइनों के पास धातु सीढ़ियाँ","बनावटी अस्वीकृत सीढ़ियाँ","10.3 किमी/घं से अधिक हवा में उपयोग"]},
+{t:"मोबाइल एलिवेटिंग वर्क प्लेटफॉर्म (MEWP)",s:"मोबाइल उठाने वाले प्लेटफॉर्म का सुरक्षित संचालन।",req:["न्यूनतम दो व्यक्ति; सुरक्षित कार्य भार से अधिक नहीं","बास्केट के अंदर छोटे रेस्ट्रेंट लैनयार्ड से हार्नेस","ठोस समतल भूमि; विद्युत कार्य हेतु फाइबरग्लास इंसर्ट","एंटी-एंट्रैपमेंट द्वितीयक उपकरण; उपयोग से पहले जाँच"],vio:["MEWP को क्रेन के रूप में या भार से अधिक","12.5 म/से से अधिक हवा में संचालन","बास्केट के अंदर रेस्ट्रेंट लैनयार्ड न बाँधना"]},
+{t:"परमिट, बचाव एवं आपातकाल",s:"चेकलिस्ट सहित जनरल परमिट, और बचाव योजना जो बाहरी सेवाओं पर निर्भर न हो।",req:["जनरल परमिट; ऊँचाई-कार्य चेकलिस्ट पूर्ण कर संलग्न करें","त्वरित बचाव योजना — प्रतिक्रिया 5 मिनट के भीतर","आपात नंबर: 997 रेड क्रीसेंट, 998 सिविल डिफेंस, 112 सुरक्षा","प्राथमिक चिकित्सा और प्रभावी संचार साधन"],vio:["परमिट या चेकलिस्ट के बिना कार्य","बचाव हेतु बाहरी आपात सेवाओं पर निर्भरता","सस्पेंशन ट्रॉमा हेतु बचाव योजना का अभाव"]},
+{t:"निरीक्षण एवं रंग कोडिंग",s:"उपकरण का निरीक्षण और मासिक रंग कोड से टैगिंग।",req:["प्लेटफॉर्म का निरीक्षण 7 दिन से अधिक अंतराल पर नहीं (1.8मी+ पर)","नीला/सफेद/हरा/पीला: माह के कोड अनुसार सेवा में","लाल: सेवा से बाहर — तुरंत हटाएँ और लॉक आउट","उपयोग से पहले सभी उपकरण रजिस्टर व टैग"],vio:["लाल या समाप्त टैग वाला उपकरण उपयोग","उपकरण रजिस्टर न करना","निरीक्षण अंतराल से अधिक"]}],
+swa:{t:"कार्य रोकने का अधिकार (SWA)",s:"प्रत्येक व्यक्ति — कर्मचारी या ठेकेदार — को किसी भी असुरक्षित कार्य को तुरंत रोकने का अधिकार और ज़िम्मेदारी है, बिना किसी भय के।",
+steps:["रोकें — कार्य तुरंत बंद करें","सूचित करें — टीम और पर्यवेक्षक को बताएँ","जाँच करें — मिलकर जोखिमों का आकलन करें","सुधारें — आवश्यक नियंत्रण लागू करें","पुनः आरंभ — सत्यापन और औपचारिक अनुमति के बाद ही","अनुवर्तन — घटना दर्ज करें और सीख साझा करें"]},
+scen:[
+{t:"आपने पाया कि एक तकनीशियन बिना एंकर पॉइंट या सुरक्षा हार्नेस के ढलान वाली छत पर कार्य शुरू कर चुका है।",o:["कार्य रोकें और एंकर व हार्नेस लगने तक पर्यवेक्षक को सूचित करें","मौखिक चेतावनी देकर जल्दी पूरा करने दें","फोटो लेकर बाद में रिपोर्ट करें","स्वयं उसके लिए हार्नेस लगा दें"],a:0,e:"ऊँचाई पर कार्य में ढलान छत पर किसी भी कार्य से पहले 100% टाई-ऑफ़ और फॉल प्रोटेक्शन आवश्यक है; देरी खतरा नहीं हटाती।"},
+{t:"एक कर्मचारी जीवित ओवरहेड बिजली लाइन के पास कार्य हेतु एल्युमिनियम सीढ़ी उपयोग कर रहा है।",o:["कार्य रोकें और गैर-चालक फाइबरग्लास सीढ़ी से बदलें","अनुमति दें क्योंकि कार्य छोटा है","बस थोड़ा दूर होने को कहें","दूरी देखते हुए अनुमति दें"],a:0,e:"जीवित लाइनों के पास धातु/चालक सीढ़ियाँ सख्ती से निषिद्ध हैं — केवल गैर-चालक फाइबरग्लास या इंसुलेटेड सीढ़ियाँ उपयोग हों।"},
+{t:"MEWP बास्केट में कर्मचारी ने रेस्ट्रेंट लैनयार्ड नहीं बाँधा, और हवा सीमा से ऊपर बढ़ रही है।",o:["रोकें, प्लेटफॉर्म नीचे लाएँ, रेस्ट्रेंट लैनयार्ड बाँधें और हवा पर नज़र रखें","जारी रखें क्योंकि वह कुशल है","बस रेलिंग पकड़ने को कहें","कार्य पूरा होने तक अनुमति दें"],a:0,e:"बास्केट के अंदर छोटा रेस्ट्रेंट लैनयार्ड बाँधना आवश्यक है, और हवा 12.5 म/से से ऊपर होने पर संचालन रोकना चाहिए।"},
+{t:"एक तकनीशियन सिंगल लैनयार्ड से ट्रांसमिशन टावर पर चढ़ रहा है, कहता है ऊपर जाकर दूसरा बाँध लेगा।",o:["तुरंत रोकें — चढ़ते समय 100% टाई-ऑफ़ हेतु डबल लैनयार्ड अनिवार्य","ऊपर बाँधने पर अनुमति दें","नीचे से निगरानी करें","5 मीटर से कम हो तो अनुमति दें"],a:0,e:"ऊँचाई पर कार्य में हर समय 100% टाई-ऑफ़ अनिवार्य है; टावर पर सिंगल लैनयार्ड स्पष्ट उल्लंघन है।"},
+{t:"एक टीम साइट पर बिना बचाव योजना या तैयार बचाव टीम के ऊँचाई पर कार्य की तैयारी कर रही है।",o:["कार्य रोकें जब तक त्वरित बचाव योजना और 5 मिनट में प्रतिक्रिया देने वाली टीम न हो","शुरू करें और आवश्यकता पर सिविल डिफेंस पर निर्भर करें","केवल प्राथमिक चिकित्सा पर्याप्त है","शुरू करें और बाद में बचाव की व्यवस्था करें"],a:0,e:"बचाव विधि जोखिम के अनुपात में हो और बाहरी सेवाओं पर निर्भर न हो, सस्पेंशन ट्रॉमा से बचने हेतु आंतरिक प्रतिक्रिया 5 मिनट में।"}],
+bank:[
+{q:"किस ऊँचाई से कार्य «ऊँचाई पर कार्य» माना जाता है?",o:["1.8 मीटर या अधिक","1 मीटर या अधिक","3 मीटर या अधिक","5 मीटर या अधिक"],a:0,e:"1.8 मीटर या अधिक, या खुले किनारे से 2 मीटर के भीतर कार्य ऊँचाई पर कार्य है।"},
+{q:"प्रति व्यक्ति एंकर की न्यूनतम क्षमता?",o:["22.2 kN (5000 पाउंड)","1000 पाउंड","2500 पाउंड","500 किग्रा"],a:0,e:"एंकर प्रत्येक जुड़े व्यक्ति हेतु कम से कम 22.2 kN सहन करे और स्वतंत्र हो।"},
+{q:"ऊँचाई पर कार्य हेतु अधिकतम हवा गति?",o:["12.5 म/से (45 किमी/घं)","8 म/से","20 म/से","30 म/से"],a:0,e:"अधिकतम 12.5 म/से (लगभग 45 किमी/घं), इससे अधिक पर कार्य रुक जाता है।"},
+{q:"नियंत्रण क्रम में अंतिम उपाय क्या है?",o:["व्यक्तिगत फॉल अरेस्ट सिस्टम","ऊँचाई पर कार्य से बचना","रेलिंग","किनारा सुरक्षा"],a:0,e:"व्यक्तिगत फॉल अरेस्ट अंतिम उपाय है क्योंकि यह गिरना नहीं रोकता, केवल परिणाम घटाता है।"},
+{q:"जीवित बिजली लाइनों के पास कौन सी सीढ़ी अनुमत है?",o:["गैर-चालक फाइबरग्लास","एल्युमिनियम","धातु","कोई भी"],a:0,e:"चालक सीढ़ियाँ निषिद्ध; केवल गैर-चालक फाइबरग्लास या इंसुलेटेड सीढ़ियाँ।"},
+{q:"आंतरिक बचाव टीम को कितने मिनट में प्रतिक्रिया देनी चाहिए?",o:["5 मिनट","3 मिनट","10 मिनट","15 मिनट"],a:0,e:"यदि आंतरिक बचाव 5 मिनट में संभव न हो तो अग्निशमन व एम्बुलेंस बुलाई जाती है।"},
+{q:"निरीक्षण कोड में लाल टैग का क्या अर्थ?",o:["सेवा से बाहर","सेवा में","भंडारण में","नया"],a:0,e:"लाल का अर्थ सेवा से बाहर (मरम्मत/कैलिब्रेशन) और उपकरण तुरंत हटा दिया जाता है।"},
+{q:"MEWP में व्यक्तियों की न्यूनतम संख्या?",o:["दो","एक","तीन","चार"],a:0,e:"न्यूनतम दो व्यक्ति, अधिकतम निर्माता के निर्देशानुसार।"},
+{q:"गिरने के बाद सस्पेंशन ट्रॉमा को क्या घटाता है?",o:["सस्पेंशन ट्रॉमा रिलीफ स्ट्रैप","अतिरिक्त हेलमेट","गद्देदार दस्ताने","इंसुलेटेड जूते"],a:0,e:"सस्पेंशन ट्रॉमा स्ट्रैप लटके कर्मचारी को पैर रखने की जगह देती है और टाँगों में रक्त जमाव घटाती है।"},
+{q:"ऊपरी रेलिंग की न्यूनतम ऊँचाई?",o:["900मिमी","600मिमी","750मिमी","1200मिमी"],a:0,e:"ऊपरी रेल कम से कम 900मिमी, 150मिमी टो बोर्ड और मध्य रेल अंतराल ≤ 450मिमी।"},
+{q:"परमिट पर हस्ताक्षर, बचाव तैयारी की पुष्टि व टूलबॉक्स टॉक कौन करता है?",o:["परमिट प्राप्तकर्ता","एरिया अथॉरिटी","परमिट जारीकर्ता","महाप्रबंधक"],a:0,e:"परमिट प्राप्तकर्ता (PR) शुरू से पहले हस्ताक्षर, बचाव उपकरण/टीम की पुष्टि व टूलबॉक्स टॉक करता है।"},
+{q:"सीढ़ी पर कितने संपर्क बिंदु रखने चाहिए?",o:["तीन बिंदु","एक बिंदु","दो बिंदु","चार बिंदु"],a:0,e:"तीन संपर्क बिंदु (दो हाथ एक पैर या दो पैर एक हाथ), और सीढ़ी पर केवल एक व्यक्ति।"},
+{q:"खुले किनारे से कितने मीटर के भीतर कार्य «ऊँचाई पर कार्य» है?",o:["2 मीटर या कम","5 मीटर","10 मीटर","किनारे से कोई संबंध नहीं"],a:0,e:"खुले किनारे से 2 मीटर या कम के भीतर 1.8मी+ गिरने की संभावना के साथ कार्य ऊँचाई पर कार्य है।"},
+{q:"असुरक्षित कार्य रोकने का अधिकार (SWA) किसके पास है?",o:["सभी कर्मचारी और ठेकेदार","केवल पर्यवेक्षक","केवल सुरक्षा अधिकारी","केवल प्रबंधन"],a:0,e:"प्रत्येक व्यक्ति को बिना भय के असुरक्षित कार्य तुरंत रोकने का अधिकार और ज़िम्मेदारी है।"}]};
+</script>
+<script>
+I18N.bn={dir:"ltr",name:"বাংলা",optLbl:["ক","খ","গ","ঘ"],
+ui:{appTitle:"উচ্চতায় কাজ",appSub:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",
+regTitle:"শুরু করতে নিবন্ধন করুন",regSub:"উচ্চতায় কাজ সচেতনতা কর্মসূচি — HSSEBL_001_CO_015",
+fName:"পূর্ণ নাম",fId:"কর্মচারী নম্বর",eName:"অনুগ্রহ করে পূর্ণ নাম লিখুন",eId:"অনুগ্রহ করে কর্মচারী নম্বর লিখুন",start:"শুরু করুন",empNo:"কর্মচারী নম্বর",
+progT:"আপনার অগ্রগতি",bdLearn:"শেখা",bdScen:"পরিস্থিতি",bdSwa:"SWA অনুশীলন",bdQuiz:"পরীক্ষা",
+learnT:"প্রয়োজনীয়তা শিখুন",learnS:"১০টি বিষয় + কাজ বন্ধ করার ক্ষমতা",
+scenT:"মাঠপর্যায়ের পরিস্থিতি",scenS:"সাইটে নিরাপদ সিদ্ধান্ত নিন",
+swaT:"কাজ বন্ধের অনুশীলন",swaS:"SWA ধাপগুলো সঠিক ক্রমে সাজান",
+quizT:"চূড়ান্ত পরীক্ষা",quizS:"১০টি প্রশ্ন — প্রতিটি ৩০ সেকেন্ড",quizLocked:"পরীক্ষা খুলতে আগে শেখা সম্পন্ন করুন",
+rulesTitle:"উচ্চতায় কাজের বিষয়সমূহ",reqT:"✓ মূল প্রয়োজনীয়তা",vioT:"✕ লঙ্ঘনের উদাহরণ",swaStepsT:"কাজ বন্ধ করার ধাপসমূহ",
+markRead:"পঠিত চিহ্নিত করুন",markedRead:"পঠিত ✓",
+scenTitle:"মাঠপর্যায়ের পরিস্থিতি",scenQ:"সঠিক পদক্ষেপ কোনটি?",scenOf:(a,b)=>`${a}/${b}`,next:"পরবর্তী",finish:"সমাপ্ত",
+swaTitle:"কাজ বন্ধের অনুশীলন",swaIntro:"তীর বোতাম ব্যবহার করে কাজ বন্ধ করার ক্ষমতার (SWA) ছয়টি ধাপ সঠিক ক্রমে সাজান।",
+swaCheck:"ক্রম যাচাই করুন",swaOk:"চমৎকার! ক্রম একদম সঠিক।",swaNo:"ক্রম সঠিক নয় — সবুজ ধাপগুলো সঠিক স্থানে আছে। আবার চেষ্টা করুন।",swaRetry:"আবার চেষ্টা",
+correctT:"সঠিক উত্তর",wrongT:"ভুল উত্তর",timeUp:"সময় শেষ",
+qOf:(a,b)=>`প্রশ্ন ${a} / ${b}`,nextQ:"পরবর্তী প্রশ্ন",showRes:"ফলাফল দেখুন",
+resLbl:"ফলাফল",pass:"উত্তীর্ণ ✓",fail:"অনুত্তীর্ণ",
+passSub:p=>`অভিনন্দন! আপনি উত্তীর্ণ (পাস নম্বর ${p}%)`,failSub:p=>`পাস নম্বর ${p}% — আবার চেষ্টা করুন`,
+stCorrect:"সঠিক",stWrong:"ভুল",stTotal:"মোট প্রশ্ন",
+certK:"সমাপ্তি সনদ",certT:"উচ্চতায় কাজ",certMeta:(id,p,d)=>`কর্মচারী নম্বর: ${id} — ফলাফল: ${p}% — ${d}`,
+certSign:"প্রস্তুতকারক: আশরাফ আলহাজ — রিয়াদ শহরতলি বিদ্যুৎ বিভাগ",
+btnDl:"ফলাফল ডাউনলোড",btnRetake:"পুনরায় পরীক্ষা",btnHome:"মূল পাতা",
+adminTitle:"অ্যাডমিন প্যানেল",adminH:"প্রশিক্ষণার্থীদের তথ্য",adminP:"তথ্য দেখতে অ্যাডমিন কোড লিখুন",
+fCode:"অ্যাডমিন কোড",eCode:"কোড সঠিক নয়",btnUnlock:"প্রবেশ",
+adminData:"প্রশিক্ষণার্থীদের রেকর্ড",aTotal:"প্রশিক্ষণার্থী",aPass:"উত্তীর্ণ",aAvg:"গড়",
+thName:"নাম",thId:"কর্মচারী নম্বর",thScore:"ফলাফল",thStatus:"অবস্থা",thDate:"তারিখ",
+stPass:"উত্তীর্ণ",stFail:"অনুত্তীর্ণ",emptyMsg:"এখনো কোনো প্রশিক্ষণার্থী নিবন্ধিত হয়নি।",
+btnCsv:"Excel/CSV ডাউনলোড",btnRefresh:"রিফ্রেশ",btnCopy:"ডেটা কপি করুন (CSV)",
+noteStore:"ℹ️ ডেটা স্থায়ীভাবে সংরক্ষিত ও সকল ব্যবহারকারীর মধ্যে ভাগ করা।",
+noteMem:"⚠️ স্থায়ী সংরক্ষণ সম্ভব নয় — ডেটা শুধু এই সেশনের জন্য।",
+ftSig:"প্রস্তুতকারক: আশরাফ আলহাজ",ftOrg:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",ftAdmin:"অ্যাডমিন প্যানেল",
+tNoData:"কোনো ডেটা নেই",tCopied:"ডেটা কপি হয়েছে",tDl:"ফাইল ডাউনলোড হয়েছে",tDlRes:"ফলাফল ডাউনলোড হয়েছে",tRefresh:"রিফ্রেশ হয়েছে",
+tLearnDone:"🎉 শেখার ধাপ সম্পন্ন!",tScenDone:"🎯 পরিস্থিতি সম্পন্ন!",tSwaDone:"🛑 SWA ধাপে দক্ষতা অর্জন!",tLocked:"আগে শেখার ধাপ সম্পন্ন করুন",
+csvHead:["নাম","কর্মচারী নম্বর","ফলাফল %","সঠিক","মোট","অবস্থা","তারিখ"]},
+rules:[
+{t:"উচ্চতায় কাজ শনাক্তকরণ",s:"১.৮ মিটার বা বেশি উচ্চতা, বা খোলা কিনারা থেকে ২ মিটারের মধ্যে কাজ «উচ্চতায় কাজ» হিসেবে গণ্য।",req:["১.৮ মিটার বা বেশিতে কাজে পতন সুরক্ষা আবশ্যক","সব উচ্চতা-কাজের স্থান ও কার্যক্রমের রেজিস্টার","খুঁটি, টাওয়ার ও ১৫° এর বেশি ঢালু ছাদ অন্তর্ভুক্ত","খোলা কিনারা থেকে ২ মিটারের মধ্যে কাজও অন্তর্ভুক্ত"],vio:["১.৮ মিটারে মূল্যায়ন বা সুরক্ষা ছাড়া কাজ","কার্যক্রমের রেজিস্টার না রাখা","কাছের খোলা কিনারার ঝুঁকি উপেক্ষা"]},
+{t:"ভূমিকা ও দায়িত্ব",s:"গুরুত্বপূর্ণ ভূমিকা: এরিয়া অথরিটি, পারমিট ইস্যুকারী, পারমিট গ্রহীতা।",req:["এরিয়া অথরিটি পারমিট যাচাই ও মেয়াদ নির্ধারণ করবেন","পারমিট ইস্যুকারী সাইট পরিদর্শন, শক্তি বিচ্ছিন্ন ও পারমিট ইস্যু করবেন","পারমিট গ্রহীতা স্বাক্ষর, উদ্ধার প্রস্তুতি নিশ্চিত ও টুলবক্স টক করবেন","ঠিকাদার এরিয়া অথরিটির তত্ত্বাবধানে দক্ষ কর্মী দেবেন"],vio:["ভূমিকা নির্ধারণ ছাড়া কাজ শুরু","অদক্ষদের কাজ দেওয়া","যৌথ সাইট পরিদর্শন না করা"]},
+{t:"পরিকল্পনা ও নিয়ন্ত্রণ ক্রম",s:"ক্রম: কাজ এড়ান, তারপর পতন রোধ, তারপর পরিণতি কমান।",req:["সম্ভব হলে উচ্চতায় কাজ এড়ান (রিমোট টুল / পূর্ব-নির্মাণ)","রেলিং ও কিনারা সুরক্ষায় পতন রোধ করুন","জাল ও ফল অ্যারেস্টে পরিণতি কমান","বাতাস ১২.৫ মি/সে অতিক্রম করলে কাজ বন্ধ করুন"],vio:["ব্যক্তিগত ফল অ্যারেস্টকে প্রথম বিকল্প করা","প্রবল বাতাসে কাজ","উচ্চতা এড়ানোর বিকল্প উপেক্ষা"]},
+{t:"পতন সুরক্ষা ও PPE",s:"সঠিক সুরক্ষা পদ্ধতি বাছুন এবং সঠিক PPE পরুন।",req:["পারমিট অনুযায়ী চিন-স্ট্র্যাপ হেলমেট, জুতা, চশমা ও গ্লাভস","কাজ অনুযায়ী রেস্ট্রেইন্ট, পজিশনিং বা ফল অ্যারেস্ট","প্রতিবার ব্যবহারের আগে সুরক্ষা সরঞ্জাম পরীক্ষা","সমষ্টিগত সুরক্ষাকে ব্যক্তিগতের উপর অগ্রাধিকার"],vio:["প্রয়োজনীয় PPE না পরা","পজিশনিং সিস্টেম ফল অ্যারেস্টে ব্যবহার","অপরীক্ষিত সরঞ্জাম ব্যবহার"]},
+{t:"ফল অ্যারেস্ট সিস্টেম (ABC)",s:"অ্যাংকর পয়েন্ট, ফুল বডি হার্নেস ও কানেক্টর নিয়ে গঠিত।",req:["অ্যাংকর প্রতি ব্যক্তির জন্য ≥ ২২.২ kN ও স্বাধীন","ফুল হার্নেস বল বণ্টন করে; ব্যবহারের আগে পরীক্ষা","শক্তি-শোষক উপযুক্ত কানেক্টর","সাসপেনশন ট্রমা স্ট্র্যাপ; ল্যানইয়ার্ড ঢিল ≤ ২মি"],vio:["অননুমোদিত বা দুর্বল অ্যাংকর পয়েন্ট","পজিশনিং হার্নেস ফল অ্যারেস্টে ব্যবহার","সাসপেনশন ট্রমার ঝুঁকি উপেক্ষা"]},
+{t:"বাধা, রেলিং ও জাল",s:"সমষ্টিগত সুরক্ষা ব্যক্তিগত সুরক্ষার উপর অগ্রাধিকার পায়।",req:["উপরের রেল কমপক্ষে ৯০০মিমি ও ১৫০মিমি টো বোর্ড","মধ্য রেলের ফাঁক ৪৫০মিমির বেশি নয়","লাইফলাইন প্রকৌশলী কর্তৃক অনুমোদিত ও সাপ্তাহিক পরীক্ষা","সুরক্ষা জাল ≤ ১০মি পৃষ্ঠের নিচে, প্রতি ৬ মাসে পরীক্ষা"],vio:["৯০০মিমির কম রেলিং বা টো বোর্ড ছাড়া","অননুমোদিত লাইফলাইন অ্যাংকর","ক্ষতিগ্রস্ত বা অপরীক্ষিত জাল"]},
+{t:"মই",s:"শুধু নিরাপদ ব্যবহার; বিদ্যুতের কাছে ধাতব মই নিষিদ্ধ।",req:["সক্রিয় লাইনের কাছে শুধু অ-পরিবাহী ফাইবারগ্লাস মই","কোণ ১:৪, ল্যান্ডিং থেকে ৯০০মিমি উপরে ও বাঁধা","তিন সংস্পর্শ বিন্দু; মইয়ে শুধু একজন","ব্যবহারের আগে পরীক্ষা ও ট্যাগ"],vio:["সক্রিয় লাইনের কাছে ধাতব মই","বানানো অননুমোদিত মই","১০.৩ কিমি/ঘ এর বেশি বাতাসে ব্যবহার"]},
+{t:"মোবাইল এলিভেটিং ওয়ার্ক প্ল্যাটফর্ম (MEWP)",s:"মোবাইল উত্তোলন প্ল্যাটফর্মের নিরাপদ পরিচালনা।",req:["ন্যূনতম দুইজন; নিরাপদ কার্যভার অতিক্রম নয়","বাস্কেটের ভেতরে ছোট রেস্ট্রেইন্ট ল্যানইয়ার্ডসহ হার্নেস","শক্ত সমতল জমি; বৈদ্যুতিক কাজে ফাইবারগ্লাস ইনসার্ট","অ্যান্টি-এন্ট্রাপমেন্ট গৌণ যন্ত্র; ব্যবহারের আগে পরীক্ষা"],vio:["MEWP ক্রেন হিসেবে বা ভার অতিক্রম","১২.৫ মি/সে এর বেশি বাতাসে পরিচালনা","বাস্কেটের ভেতরে রেস্ট্রেইন্ট ল্যানইয়ার্ড না বাঁধা"]},
+{t:"পারমিট, উদ্ধার ও জরুরি",s:"চেকলিস্টসহ জেনারেল পারমিট, এবং উদ্ধার পরিকল্পনা যা বাহ্যিক সেবার উপর নির্ভর করে না।",req:["জেনারেল পারমিট; উচ্চতা-কাজ চেকলিস্ট সম্পূর্ণ করে সংযুক্ত করুন","দ্রুত উদ্ধার পরিকল্পনা — সাড়া ৫ মিনিটের মধ্যে","জরুরি নম্বর: ৯৯৭ রেড ক্রিসেন্ট, ৯৯৮ সিভিল ডিফেন্স, ১১২ নিরাপত্তা","প্রাথমিক চিকিৎসা ও কার্যকর যোগাযোগ মাধ্যম"],vio:["পারমিট বা চেকলিস্ট ছাড়া কাজ","উদ্ধারে বাহ্যিক জরুরি সেবার উপর নির্ভরতা","সাসপেনশন ট্রমার জন্য উদ্ধার পরিকল্পনার অভাব"]},
+{t:"পরিদর্শন ও রঙ কোডিং",s:"সরঞ্জাম পরিদর্শন ও মাসিক রঙ কোডে ট্যাগিং।",req:["প্ল্যাটফর্ম পরিদর্শন ৭ দিনের বেশি বিরতিতে নয় (১.৮মি+ এ)","নীল/সাদা/সবুজ/হলুদ: মাসের কোড অনুযায়ী সেবায়","লাল: সেবার বাইরে — অবিলম্বে সরিয়ে লক আউট","ব্যবহারের আগে সব সরঞ্জাম রেজিস্টার ও ট্যাগ"],vio:["লাল বা মেয়াদোত্তীর্ণ ট্যাগযুক্ত সরঞ্জাম ব্যবহার","সরঞ্জাম রেজিস্টার না করা","পরিদর্শন বিরতি অতিক্রম"]}],
+swa:{t:"কাজ বন্ধ করার ক্ষমতা (SWA)",s:"প্রত্যেক ব্যক্তির — কর্মচারী বা ঠিকাদার — যেকোনো অনিরাপদ কাজ অবিলম্বে বন্ধ করার অধিকার ও দায়িত্ব রয়েছে, কোনো ভয় ছাড়াই।",
+steps:["বন্ধ করুন — কাজ অবিলম্বে থামান","জানান — দল ও সুপারভাইজারকে অবহিত করুন","তদন্ত করুন — একসাথে ঝুঁকি মূল্যায়ন করুন","সংশোধন করুন — প্রয়োজনীয় ব্যবস্থা নিন","পুনরায় শুরু — যাচাই ও আনুষ্ঠানিক অনুমোদনের পরই","অনুসরণ — ঘটনা নথিভুক্ত করুন ও শিক্ষা ভাগ করুন"]},
+scen:[
+{t:"আপনি দেখলেন একজন টেকনিশিয়ান অ্যাংকর পয়েন্ট বা সুরক্ষা হার্নেস ছাড়াই ঢালু ছাদে কাজ শুরু করেছেন।",o:["কাজ বন্ধ করুন এবং অ্যাংকর ও হার্নেস না লাগানো পর্যন্ত সুপারভাইজারকে জানান","মৌখিক সতর্ক করে দ্রুত শেষ করতে দিন","ছবি তুলে পরে রিপোর্ট করুন","নিজে তার জন্য হার্নেস লাগিয়ে দিন"],a:0,e:"উচ্চতায় কাজে ঢালু ছাদে যেকোনো কাজের আগে ১০০% টাই-অফ ও ফল প্রোটেকশন আবশ্যক; দেরি ঝুঁকি দূর করে না।"},
+{t:"একজন কর্মী সক্রিয় ওভারহেড বিদ্যুৎ লাইনের কাছে কাজে অ্যালুমিনিয়াম মই ব্যবহার করছেন।",o:["কাজ বন্ধ করুন এবং অ-পরিবাহী ফাইবারগ্লাস মই দিয়ে বদলান","অনুমতি দিন কারণ কাজ ছোট","শুধু একটু দূরে যেতে বলুন","দূরত্ব দেখে অনুমতি দিন"],a:0,e:"সক্রিয় লাইনের কাছে ধাতব/পরিবাহী মই কঠোরভাবে নিষিদ্ধ — শুধু অ-পরিবাহী ফাইবারগ্লাস বা ইনসুলেটেড মই ব্যবহার্য।"},
+{t:"MEWP বাস্কেটে কর্মী রেস্ট্রেইন্ট ল্যানইয়ার্ড বাঁধেননি, এবং বাতাস সীমার উপরে বাড়ছে।",o:["থামুন, প্ল্যাটফর্ম নামান, রেস্ট্রেইন্ট ল্যানইয়ার্ড বাঁধুন ও বাতাস পর্যবেক্ষণ করুন","চালিয়ে যান কারণ তিনি দক্ষ","শুধু রেলিং ধরতে বলুন","কাজ শেষ পর্যন্ত অনুমতি দিন"],a:0,e:"বাস্কেটের ভেতরে ছোট রেস্ট্রেইন্ট ল্যানইয়ার্ড বাঁধা আবশ্যক, এবং বাতাস ১২.৫ মি/সে অতিক্রম করলে পরিচালনা বন্ধ করা উচিত।"},
+{t:"একজন টেকনিশিয়ান সিঙ্গেল ল্যানইয়ার্ড নিয়ে ট্রান্সমিশন টাওয়ারে উঠছেন, বলছেন উপরে গিয়ে দ্বিতীয়টি বাঁধবেন।",o:["অবিলম্বে থামান — ওঠার সময় ১০০% টাই-অফের জন্য ডাবল ল্যানইয়ার্ড বাধ্যতামূলক","উপরে বাঁধলে অনুমতি দিন","নিচ থেকে পর্যবেক্ষণ করুন","৫ মিটারের কম হলে অনুমতি দিন"],a:0,e:"উচ্চতায় কাজে সর্বদা ১০০% টাই-অফ বাধ্যতামূলক; টাওয়ারে সিঙ্গেল ল্যানইয়ার্ড স্পষ্ট লঙ্ঘন।"},
+{t:"একটি দল সাইটে উদ্ধার পরিকল্পনা বা প্রস্তুত উদ্ধার দল ছাড়াই উচ্চতায় কাজের প্রস্তুতি নিচ্ছে।",o:["কাজ বন্ধ করুন যতক্ষণ না দ্রুত উদ্ধার পরিকল্পনা ও ৫ মিনিটে সাড়া দেওয়ার মতো দল থাকে","শুরু করুন এবং প্রয়োজনে সিভিল ডিফেন্সের উপর নির্ভর করুন","শুধু প্রাথমিক চিকিৎসাই যথেষ্ট","শুরু করুন এবং পরে উদ্ধারের ব্যবস্থা করুন"],a:0,e:"উদ্ধার পদ্ধতি ঝুঁকির সমানুপাতিক হতে হবে এবং বাহ্যিক সেবার উপর নির্ভর নয়, সাসপেনশন ট্রমা এড়াতে অভ্যন্তরীণ সাড়া ৫ মিনিটে।"}],
+bank:[
+{q:"কোন উচ্চতা থেকে কাজ «উচ্চতায় কাজ» গণ্য হয়?",o:["১.৮ মিটার বা বেশি","১ মিটার বা বেশি","৩ মিটার বা বেশি","৫ মিটার বা বেশি"],a:0,e:"১.৮ মিটার বা বেশি, বা খোলা কিনারা থেকে ২ মিটারের মধ্যে কাজ উচ্চতায় কাজ।"},
+{q:"প্রতি ব্যক্তির জন্য অ্যাংকরের ন্যূনতম শক্তি?",o:["২২.২ kN (৫০০০ পাউন্ড)","১০০০ পাউন্ড","২৫০০ পাউন্ড","৫০০ কেজি"],a:0,e:"অ্যাংকর প্রতি সংযুক্ত ব্যক্তির জন্য কমপক্ষে ২২.২ kN সহ্য করবে ও স্বাধীন হবে।"},
+{q:"উচ্চতায় কাজের জন্য সর্বোচ্চ বাতাসের গতি?",o:["১২.৫ মি/সে (৪৫ কিমি/ঘ)","৮ মি/সে","২০ মি/সে","৩০ মি/সে"],a:0,e:"সর্বোচ্চ ১২.৫ মি/সে (প্রায় ৪৫ কিমি/ঘ), এর বেশি হলে কাজ বন্ধ হয়।"},
+{q:"নিয়ন্ত্রণ ক্রমে শেষ উপায় কী?",o:["ব্যক্তিগত ফল অ্যারেস্ট সিস্টেম","উচ্চতায় কাজ এড়ানো","রেলিং","কিনারা সুরক্ষা"],a:0,e:"ব্যক্তিগত ফল অ্যারেস্ট শেষ উপায় কারণ এটি পতন রোধ করে না, শুধু পরিণতি কমায়।"},
+{q:"সক্রিয় বিদ্যুৎ লাইনের কাছে কোন মই অনুমোদিত?",o:["অ-পরিবাহী ফাইবারগ্লাস","অ্যালুমিনিয়াম","ধাতব","যেকোনো"],a:0,e:"পরিবাহী মই নিষিদ্ধ; শুধু অ-পরিবাহী ফাইবারগ্লাস বা ইনসুলেটেড মই।"},
+{q:"অভ্যন্তরীণ উদ্ধার দলকে কত মিনিটে সাড়া দিতে হবে?",o:["৫ মিনিট","৩ মিনিট","১০ মিনিট","১৫ মিনিট"],a:0,e:"অভ্যন্তরীণ উদ্ধার ৫ মিনিটে সম্ভব না হলে দমকল ও অ্যাম্বুলেন্স ডাকা হয়।"},
+{q:"পরিদর্শন কোডে লাল ট্যাগের অর্থ কী?",o:["সেবার বাইরে","সেবায়","সংরক্ষণে","নতুন"],a:0,e:"লাল মানে সেবার বাইরে (মেরামত/ক্যালিব্রেশন) এবং সরঞ্জাম অবিলম্বে সরানো হয়।"},
+{q:"MEWP-তে ন্যূনতম কতজন?",o:["দুইজন","একজন","তিনজন","চারজন"],a:0,e:"ন্যূনতম দুইজন, সর্বোচ্চ প্রস্তুতকারকের নির্দেশ অনুযায়ী।"},
+{q:"পতনের পর সাসপেনশন ট্রমা কী কমায়?",o:["সাসপেনশন ট্রমা রিলিফ স্ট্র্যাপ","অতিরিক্ত হেলমেট","প্যাডেড গ্লাভস","ইনসুলেটেড জুতা"],a:0,e:"সাসপেনশন ট্রমা স্ট্র্যাপ ঝুলন্ত কর্মীকে পা রাখার জায়গা দেয় ও পায়ে রক্ত জমা কমায়।"},
+{q:"উপরের রেলিংয়ের ন্যূনতম উচ্চতা?",o:["৯০০মিমি","৬০০মিমি","৭৫০মিমি","১২০০মিমি"],a:0,e:"উপরের রেল কমপক্ষে ৯০০মিমি, ১৫০মিমি টো বোর্ড ও মধ্য রেলের ফাঁক ≤ ৪৫০মিমি।"},
+{q:"পারমিটে স্বাক্ষর, উদ্ধার প্রস্তুতি নিশ্চিত ও টুলবক্স টক কে করেন?",o:["পারমিট গ্রহীতা","এরিয়া অথরিটি","পারমিট ইস্যুকারী","মহাব্যবস্থাপক"],a:0,e:"পারমিট গ্রহীতা (PR) শুরুর আগে স্বাক্ষর, উদ্ধার সরঞ্জাম/দল নিশ্চিত ও টুলবক্স টক করেন।"},
+{q:"মইয়ে কতটি সংস্পর্শ বিন্দু রাখতে হবে?",o:["তিনটি বিন্দু","একটি বিন্দু","দুটি বিন্দু","চারটি বিন্দু"],a:0,e:"তিনটি সংস্পর্শ বিন্দু (দুই হাত এক পা বা দুই পা এক হাত), এবং মইয়ে শুধু একজন।"},
+{q:"খোলা কিনারা থেকে কত মিটারের মধ্যে কাজ «উচ্চতায় কাজ»?",o:["২ মিটার বা কম","৫ মিটার","১০ মিটার","কিনারার সাথে সম্পর্ক নেই"],a:0,e:"খোলা কিনারা থেকে ২ মিটার বা কম মধ্যে ১.৮মি+ পতন সম্ভাবনাসহ কাজ উচ্চতায় কাজ।"},
+{q:"অনিরাপদ কাজ বন্ধ করার ক্ষমতা (SWA) কার আছে?",o:["সকল কর্মচারী ও ঠিকাদার","শুধু সুপারভাইজার","শুধু নিরাপত্তা কর্মকর্তা","শুধু ব্যবস্থাপনা"],a:0,e:"প্রত্যেক ব্যক্তির ভয় ছাড়াই অনিরাপদ কাজ অবিলম্বে বন্ধ করার অধিকার ও দায়িত্ব রয়েছে।"}]};
+</script>
+<script>
+Object.keys(I18N).forEach(k=>{const u=I18N[k].ui;u.progLbl=u.progT;u.quizHint=u.quizLocked;});
+const st={read:new Set(),scenDone:false,swaDone:false,quizDone:false};
+function T(){return I18N[LANG];}
+const RULE_COUNT=11;
+function learnDone(){return st.read.size>=RULE_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.swaDone;}
+function updateProgress(){
+  let p=(st.read.size/RULE_COUNT)*40;
+  if(st.scenDone)p+=20; if(st.swaDone)p+=15; if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%"; $("#prog-pct").textContent=num(p)+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-swa").classList.toggle("done",st.swaDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=num(st.read.size)+"/"+num(RULE_COUNT);
+}
+function applyLang(l){
+  LANG=l;const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.body.setAttribute("data-lang",l);
+  $("#lang-cur").textContent=t.name;
+  document.querySelectorAll(".lang-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t.ui[k]==="string")el.textContent=t.ui[k];});
+  buildRules();buildSWA();
+  if(currentUser)$("#w-id").textContent=t.ui.empNo+": "+currentUser.id;
+  if(!$("#scr-quiz").classList.contains("hidden"))renderQ(true);
+  if(!$("#scr-scen").classList.contains("hidden"))renderScen(true);
+  if(!$("#scr-result").classList.contains("hidden"))renderResultTexts();
+  if(!$("#scr-admin").classList.contains("hidden"))renderAdmin();
+  updateProgress();
+  try{localStorage.setItem("wah_lang",l);}catch(e){}
+}
+$("#lang-btn").addEventListener("click",e=>{e.stopPropagation();$("#lang-menu").classList.toggle("open");});
+document.addEventListener("click",()=>$("#lang-menu").classList.remove("open"));
+document.querySelectorAll(".lang-item").forEach(b=>b.addEventListener("click",()=>{applyLang(b.dataset.lang);$("#lang-menu").classList.remove("open");}));
+function buildRules(){
+  const t=T(),wrap=$("#rules-list");let h="";
+  const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  t.rules.forEach((r,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="rule${rd?" read":""}"><div class="rule-head" data-rule>
+      <div class="rule-num">${rd?"✓":num(i+1)}</div><div class="rule-ico">${ICONS[i]}</div>
+      <div class="rule-ttl">${r.t}</div>
+      <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="rule-body"><div class="rule-inner">
+      <div class="stmt">${r.s}</div>
+      <div class="lst-ttl req">${t.ui.reqT}</div><ul class="tick req">${r.req.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lst-ttl vio">${t.ui.vioT}</div><ul class="tick vio">${r.vio.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${CHK}${rd?t.ui.markedRead:t.ui.markRead}</button>
+    </div></div></div>`;
+  });
+  const si=10,srd=st.read.has(si);
+  h+=`<div class="rule${srd?" read":""}"><div class="rule-head" data-rule>
+    <div class="rule-num" style="${srd?'':'background:var(--orange)'}">${srd?"✓":"!"}</div>
+    <div class="rule-ico" style="background:#fdf0e3;color:var(--orange)">${ICO_STOP}</div>
+    <div class="rule-ttl">${t.swa.t}</div>
+    <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div><div class="rule-body"><div class="rule-inner">
+    <div class="stmt" style="border-color:var(--orange);background:#fff7ec;color:#8a5a14">${t.swa.s}</div>
+    <div class="lst-ttl req" style="color:var(--navy)">${t.ui.swaStepsT}</div>
+    <ul class="tick req">${t.swa.steps.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <button class="read-btn${srd?" done":""}" data-read="${si}">${CHK}${srd?t.ui.markedRead:t.ui.markRead}</button>
+  </div></div></div>`;
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-rule]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".rule.open").forEach(o=>{o.classList.remove("open");o.querySelector(".rule-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildRules();updateProgress();
+    if(finished){toast(T().ui.tLearnDone);burst();}
+  }));
+}
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(keep){
+  const t=T(),item=t.scen[sc.i];
+  if(!keep)sc.answered=false;
+  $("#scen-mini").textContent=t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-bar").style.width=((sc.i+1)/t.scen.length*100)+"%";
+  $("#scen-ico").innerHTML=`<span style="font-size:26px">${SCEN_ICO[sc.i%SCEN_ICO.length]}</span>`;
+  document.querySelector(".scen-img").style.background=SCEN_BG[sc.i%SCEN_BG.length];
+  $("#scen-tag").textContent=t.ui.scenT+" "+t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-title").textContent=t.rules[[0,3,7,0,8][sc.i]].t;
+  $("#scen-q").textContent=item.t+" — "+t.ui.scenQ;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===t.scen.length-1?t.ui.finish:t.ui.next;
+}
+function pickScen(pos){
+  if(sc.answered)return;sc.answered=true;
+  const t=T(),item=t.scen[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+t.ui.wrongT}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  const t=T();
+  if(sc.i<t.scen.length-1){sc.i++;renderScen();}
+  else{ if(!st.scenDone){st.scenDone=true;updateProgress();toast(t.ui.tScenDone);burst();} setTimeout(()=>show("home"),600); }
+});
+let swaOrder=[];
+function buildSWA(){
+  const t=T();
+  $("#swa-intro").textContent=t.ui.swaIntro;
+  if(swaOrder.length!==t.swa.steps.length){ do{swaOrder=shuffle([0,1,2,3,4,5]);}while(swaOrder.every((v,i)=>v===i)); }
+  renderSWA();
+}
+function renderSWA(marks){
+  const t=T(),list=$("#order-list");if(!list)return;list.innerHTML="";
+  const UP='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  swaOrder.forEach((si,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(si===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${num(pos+1)}</span><span style="flex:1">${t.swa.steps[si]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>${UP}</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===swaOrder.length-1?"disabled":""}>${DN}</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[swaOrder[i-1],swaOrder[i]]=[swaOrder[i],swaOrder[i-1]];renderSWA();$("#swa-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[swaOrder[i+1],swaOrder[i]]=[swaOrder[i],swaOrder[i+1]];renderSWA();$("#swa-exp").className="explain";}));
+}
+$("#swa-check").addEventListener("click",()=>{
+  const t=T(),ok=swaOrder.every((v,i)=>v===i);
+  renderSWA(true);
+  const e=$("#swa-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.swaOk:"✕ "+t.ui.swaNo}</b>`;
+  if(ok&&!st.swaDone){st.swaDone=true;updateProgress();toast(t.ui.tSwaDone);burst();setTimeout(()=>show("home"),1700);}
+});
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const bank=T().bank;
+  const idxs=shuffle(bank.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,bank.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(bank[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(keep){
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi];
+  if(!keep){quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;}
+  $("#qcount").textContent=t.ui.qOf(quiz.idx+1,quiz.set.length);
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").textContent=src.q;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?t.ui.showRes:t.ui.nextQ;
+  const e=$("#q-exp");
+  if(quiz.answered){
+    mark(quiz.picked);
+    const ok=quiz.picked===it.cp;
+    e.className="explain show "+(ok?"ok":"no");
+    e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(quiz.picked===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+    $("#btn-next").classList.remove("hidden");
+    clearInterval(quiz.timer);$("#tnum").textContent=num(Math.max(quiz.left,0));
+  }else{
+    e.className="explain";e.innerHTML="";
+    $("#btn-next").classList.add("hidden");
+    startTimer(keep);
+  }
+}
+function startTimer(resume){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  if(!resume)quiz.left=SEC_PER_Q;
+  tEl.classList.toggle("warn",quiz.left<=10);nEl.textContent=num(quiz.left);
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=num(Math.max(quiz.left,0));
+    if(quiz.left<=10)tEl.classList.add("warn");
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(p===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{ if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz(); });
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+  saveParticipant({name:currentUser.name,id:currentUser.id,score:pct,correct:quiz.correct,total,passed,date:ds,ts:Date.now()});
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  $("#r-pct").textContent=num(r.pct)+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=num(r.correct);
+  $("#r-wrong").textContent=num(r.wrong);
+  $("#r-total").textContent=num(r.total);
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?t.ui.pass:t.ui.fail;
+  $("#r-sub").textContent=r.passed?t.ui.passSub(PASS_MARK):t.ui.failSub(PASS_MARK);
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=t.ui.certMeta(currentUser.id,r.pct,r.date);
+  const cs=$("#ct-sign");if(cs)cs.textContent=t.ui.certSign;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+const KEY="wah_rsed:";let mem={};
+const hasStore=(typeof window!=="undefined"&&window.storage&&typeof window.storage.set==="function");
+async function saveParticipant(rec){
+  const k=KEY+rec.id;
+  try{if(hasStore)await window.storage.set(k,JSON.stringify(rec),true);else mem[k]=rec;}catch(e){mem[k]=rec;}
+}
+async function loadParticipants(){
+  let l=[];
+  try{
+    if(hasStore){
+      const res=await window.storage.list(KEY,true);const keys=(res&&res.keys)||[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)l.push(JSON.parse(r.value));}catch(e){}}
+    }else l=Object.values(mem);
+  }catch(e){l=Object.values(mem);}
+  l.sort((a,b)=>(b.ts||0)-(a.ts||0));return l;
+}
+async function renderAdmin(){
+  const t=T(),list=await loadParticipants(),tb=$("#tbody");tb.innerHTML="";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const pass=list.filter(r=>r.passed).length;
+  const avg=list.length?Math.round(list.reduce((s,r)=>s+(r.score||0),0)/list.length):0;
+  $("#a-total").textContent=num(list.length);$("#a-pass").textContent=num(pass);$("#a-avg").textContent=num(avg)+"%";
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${num(r.score)}%</td><td class="${r.passed?'pass':'fail'}">${r.passed?t.ui.stPass:t.ui.stFail}</td><td>${esc(r.date||'')}</td>`;
+    tb.appendChild(tr);
+  });
+  const rows=list.map(r=>[r.name,r.id,r.score,r.correct,r.total,r.passed?t.ui.stPass:t.ui.stFail,r.date]);
+  const csv=[t.ui.csvHead,...rows].map(row=>row.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const out=$("#csv-out");if(out)out.value=list.length?csv:"";
+  window._csv=csv;window._cnt=list.length;
+  const nt=$("#store-note");if(nt)nt.textContent=hasStore?t.ui.noteStore:t.ui.noteMem;
+}
+function dlCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{
+    const b=new Blob(["﻿"+window._csv],{type:"text/csv;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="WAH_RSED_trainees.csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDl);
+  }catch(e){toast(t.ui.tNoData);}
+}
+async function cpCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{await navigator.clipboard.writeText(window._csv);toast(t.ui.tCopied);}
+  catch(e){const ta=$("#csv-out");if(ta){ta.select();document.execCommand("copy");}toast(t.ui.tCopied);}
+}
+function dlResult(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  const txt=`${t.ui.certK} — ${t.ui.certT}\n${t.ui.ftOrg}\nHSSEBL_001_CO_015\n\n${t.ui.fName}: ${currentUser.name}\n${t.ui.empNo}: ${currentUser.id}\n${t.ui.resLbl}: ${r.pct}%\n${t.ui.stCorrect}: ${r.correct}/${r.total}\n${r.passed?t.ui.stPass:t.ui.stFail}\n${r.date}\n\n${t.ui.ftSig}`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`WAH_result_${currentUser.id}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDlRes);
+  }catch(e){try{navigator.clipboard.writeText(txt);toast(t.ui.tCopied);}catch(_){}}
+}
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim(),id=$("#f-id").value.trim();
+  let ok=true;
+  $("#e-name").classList.toggle("show",!nm);if(!nm)ok=false;
+  $("#e-id").classList.toggle("show",!id);if(!id)ok=false;
+  if(!ok)return;
+  currentUser={name:nm,id};
+  $("#w-name").textContent=nm;
+  $("#w-id").textContent=T().ui.empNo+": "+id;
+  $("#ava").textContent=nm[0]||"?";
+  updateProgress();show("home");
+});
+["f-name","f-id"].forEach(i=>$("#"+i).addEventListener("input",()=>$("#e-"+i.split("-")[1]).classList.remove("show")));
+$("#f-id").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-swa").addEventListener("click",()=>{buildSWA();$("#swa-exp").className="explain";show("swa");});
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast(T().ui.tLocked);return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+$("#open-admin").addEventListener("click",()=>{$("#f-code").value="";$("#e-code").classList.remove("show");show("admin-gate");});
+$("#btn-unlock").addEventListener("click",()=>{ if($("#f-code").value.trim()===ADMIN_CODE){show("admin");renderAdmin();} else $("#e-code").classList.add("show"); });
+$("#f-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-unlock").click();});
+$("#admin-back").addEventListener("click",()=>show(currentUser?"home":"reg"));
+$("#btn-csv").addEventListener("click",dlCSV);
+const bc=$("#btn-copy");if(bc)bc.addEventListener("click",cpCSV);
+$("#btn-refresh").addEventListener("click",()=>{renderAdmin();toast(T().ui.tRefresh);});
+let sl="ar";try{sl=localStorage.getItem("wah_lang")||"ar";}catch(e){}
+applyLang(I18N[sl]?sl:"ar");
+show("reg");
+</script>
+</body>
+</html>
