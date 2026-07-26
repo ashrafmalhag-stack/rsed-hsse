@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>المناولة اليدوية — إدارة كهرباء ضواحي الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --amber:#d99100;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px;
+    --f-body:'Tajawal',system-ui,sans-serif;
+    --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  body[data-lang="en"]{--f-body:'Noto Sans',system-ui,sans-serif;--f-head:'Noto Sans',sans-serif}
+  body[data-lang="ur"]{--f-body:'Noto Nastaliq Urdu','Tajawal',serif;--f-head:'Noto Nastaliq Urdu','Cairo',serif;line-height:2}
+  body[data-lang="hi"]{--f-body:'Noto Sans Devanagari',sans-serif;--f-head:'Noto Sans Devanagari',sans-serif}
+  body[data-lang="bn"]{--f-body:'Noto Sans Bengali',sans-serif;--f-head:'Noto Sans Bengali',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo svg{display:block}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:16px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+  .lang-wrap{position:relative;flex:0 0 auto}
+  .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-family:var(--f-body);font-size:13px;font-weight:700}
+  .lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;display:none;z-index:50}
+  .lang-menu.open{display:block;animation:fade .2s ease}
+  .lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:start}
+  .lang-item:hover{background:#f1f6fd}
+  .lang-item .flag{font-size:17px}
+  .lang-item .chk{margin-inline-start:auto;color:var(--blue);opacity:0}
+  .lang-item.active .chk{opacity:1}
+  .lang-item.active{background:#eaf3ff;font-weight:700}
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:22px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn-green{background:linear-gradient(135deg,#178a52,#26a866);color:#fff;box-shadow:0 6px 18px rgba(30,142,90,.28)}
+  .btn-sm{padding:11px 14px;font-size:14px;width:auto}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track > i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.swa{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  .menu-card:disabled .chev{display:none}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .rule.read{border-color:#bfe5cf}
+  .rule-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .rule-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto;position:relative}
+  .rule.read .rule-num{background:var(--green)}
+  .rule-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+  .rule-ttl{flex:1;font-weight:800;font-size:15px;color:var(--ink);line-height:1.35;font-family:var(--f-head)}
+  .rule-tog{color:#9fb1c9;transition:.25s}
+  .rule.open .rule-tog{transform:rotate(180deg);color:var(--blue)}
+  .rule-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .rule-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:14px}
+  .lst-ttl{font-weight:800;font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .lst-ttl.req{color:var(--green)} .lst-ttl.vio{color:var(--red)}
+  ul.tick{list-style:none;margin:0 0 14px;padding:0}
+  ul.tick li{position:relative;padding-inline-start:22px;font-size:13.5px;margin-bottom:7px;color:#33425a}
+  ul.tick li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%}
+  ul.tick.req li::before{background:var(--green)}
+  ul.tick.vio li::before{background:var(--red)}
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .qcount{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px}
+  .timer{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)}
+  .timer.warn{border-color:var(--red);color:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{50%{background:#fdeceb}}
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+  .qtext{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.6}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13.5px;margin:2px 0 14px;line-height:1.6;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:14px;line-height:1.6}
+  .swa-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
+  .order-item:hover{border-color:#bcd4f6}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.picked{border-color:var(--blue);background:#f3f8ff}
+  .order-item.picked .oi-n{background:var(--blue);color:#fff}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:18px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+  .lock-box{text-align:center;padding:8px}
+  .lock-ico{width:64px;height:64px;border-radius:18px;background:#fdf0e3;color:var(--orange);display:grid;place-items:center;margin:6px auto 14px}
+  .admin-stats{display:flex;gap:10px;margin-bottom:14px}
+  .ad-stat{flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:13px 10px;text-align:center}
+  .ad-stat .n{font-family:var(--f-head);font-weight:800;font-size:22px}
+  .ad-stat .k{font-size:11px;opacity:.85}
+  .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:440px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-family:var(--f-head);position:sticky;top:0}
+  td.pass{color:var(--green);font-weight:700} td.fail{color:var(--red);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13.5px}
+  .csv-out{width:100%;height:110px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-family:monospace;font-size:11.5px;background:#f9fbfe;resize:vertical;direction:ltr;text-align:left}
+  .note{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+  .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9fb1c9;font-size:11.5px;background:none;border:none;cursor:pointer;font-family:inherit}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:0;z-index:60;pointer-events:none;border-radius:2px}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="ar">
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#fff" opacity=".10"/>
+          <path d="M11 25c-2-7 4-13 11-12 4 .6 6 3 6 3" stroke="#0B7EF1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 15c2 7-4 13-11 12-4-.6-6-3-6-3" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28.5" cy="13.5" r="2.4" fill="#F58220"/>
+        </svg>
+      </div>
+      <div class="bar-titles">
+        <div class="t1" data-i="appTitle">المناولة اليدوية</div>
+        <div class="t2" data-i="appSub">إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-label="Language">
+          🌍 <span id="lang-cur">عربي</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-item" data-lang="ar"><span class="flag">🇸🇦</span> العربية <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="en"><span class="flag">🇬🇧</span> English <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="ur"><span class="flag">🇵🇰</span> اردو <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="hi"><span class="flag">🇮🇳</span> हिंदी <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="bn"><span class="flag">🇧🇩</span> বাংলা <span class="chk">✓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+  <main id="main">
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7-4.3-7-10a7 7 0 0114 0c0 5.7-7 10-7 10z" stroke="#fff" stroke-width="1.7"/>
+            <path d="M9 12l2 2 4-4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 data-i="regTitle">سجّل بياناتك للبدء</h2>
+        <p class="sub" data-i="regSub">برنامج التوعية بالمناولة اليدوية — HSSEBL_001_CO_032</p>
+        <div class="field">
+          <label for="f-name" data-i="fName">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name" data-i="eName">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <div class="field">
+          <label for="f-id" data-i="fId">الرقم الوظيفي</label>
+          <input type="text" id="f-id" inputmode="numeric" autocomplete="off">
+          <div class="err" id="e-id" data-i="eId">الرجاء إدخال الرقم الوظيفي</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span data-i="start">ابدأ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div>
+            <div class="nm" id="w-name">—</div>
+            <div class="id" id="w-id">—</div>
+          </div>
+        </div>
+        <div class="prog-label"><span data-i="progLbl">تقدّم التدريب</span><span id="prog-pct">٠٪</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 014 17.5v-12z" stroke="#fff" stroke-width="1.7"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5A1.5 1.5 0 0020 17.5v-12z" stroke="#fff" stroke-width="1.7"/></svg></div>
+          <div><div class="mc-t" data-i="learnT">تعلّم المتطلبات</div><div class="mc-s" data-i="learnS">عشرة مواضيع + تسلسل الرفع الآمن</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="scenT">مواقف تطبيقية</div><div class="mc-s" data-i="scenS">اتخذ القرار الآمن في مواقف واقعية</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-swa">
+          <div class="menu-ico swa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="swaT">ترتيب خطوات الرفع</div><div class="mc-s" data-i="swaS">رتّب خطوات تقنية الرفع الآمن</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div><div class="mc-t" data-i="quizT">الاختبار النهائي</div><div class="mc-s" data-i="quizS">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="lock-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden" data-i="quizHint">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="rulesTitle">مواضيع المناولة اليدوية</h2>
+        <span class="mini-prog" id="learn-mini">٠/١١</span>
+      </div>
+      <div id="rules-list"></div>
+    </section>
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="scenTitle">مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">١/٥</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:20%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico"></div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">—</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q">—</div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-swa" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="swaTitle">ترتيب خطوات الرفع</h2>
+      </div>
+      <div class="swa-intro" id="swa-intro">—</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="swa-check"><span data-i="swaCheck">تحقّق من الترتيب</span></button>
+      <div class="explain" id="swa-exp" style="margin-top:12px"></div>
+    </section>
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">—</span>
+        <span class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="qtext" id="qtext">—</h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl" data-i="resLbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k" data-i="stCorrect">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k" data-i="stWrong">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k" data-i="stTotal">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k" data-i="certK">شهادة إتمام</div>
+        <div class="ct-t" data-i="certT">المناولة اليدوية</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign" id="ct-sign">—</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnDl">تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRetake">أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span data-i="btnHome">الرئيسية</span></button>
+      </div>
+    </section>
+    <section id="scr-admin-gate" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminTitle">لوحة المشرف</h2>
+      </div>
+      <div class="card pad lock-box">
+        <div class="lock-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3 style="margin:0 0 4px;color:var(--navy)" data-i="adminH">سحب بيانات المتدربين</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 18px" data-i="adminP">أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس</p>
+        <div class="field" style="text-align:start">
+          <label for="f-code" data-i="fCode">رمز المشرف</label>
+          <input type="text" id="f-code" placeholder="••••••••" autocomplete="off">
+          <div class="err" id="e-code" data-i="eCode">الرمز غير صحيح</div>
+        </div>
+        <button class="btn btn-primary" id="btn-unlock"><span data-i="btnUnlock">دخول</span></button>
+      </div>
+    </section>
+    <section id="scr-admin" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="admin-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminData">بيانات المتدربين</h2>
+      </div>
+      <div class="admin-stats">
+        <div class="ad-stat"><div class="n" id="a-total">0</div><div class="k" data-i="aTotal">إجمالي المتدربين</div></div>
+        <div class="ad-stat"><div class="n" id="a-pass">0</div><div class="k" data-i="aPass">اجتازوا</div></div>
+        <div class="ad-stat"><div class="n" id="a-avg">0%</div><div class="k" data-i="aAvg">متوسط النتيجة</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-i="thName">الاسم</th><th data-i="thId">الرقم الوظيفي</th>
+            <th data-i="thScore">النتيجة</th><th data-i="thStatus">الحالة</th><th data-i="thDate">التاريخ</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty" data-i="emptyMsg">لا يوجد متدربون مسجّلون حتى الآن.</div>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" id="btn-csv" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnCsv">تنزيل Excel/CSV</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRefresh">تحديث</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-copy" style="width:100%;margin-top:10px"><span data-i="btnCopy">نسخ البيانات (CSV)</span></button>
+      <textarea class="csv-out" id="csv-out" readonly></textarea>
+      <div class="note" id="store-note"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="sig" data-i="ftSig">إعداد: أشرف الحاج</div>
+    <div class="org" data-i="ftOrg">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">HSSEBL_001_CO_032 — v1.0</div>
+    <button class="admin-link" id="open-admin">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i="ftAdmin">لوحة المشرف</span>
+    </button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30, ADMIN_CODE="RSED-2026";
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","swa","quiz","result","admin-gate","admin"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let LANG="ar", currentUser=null;
+const DIG={ar:"٠١٢٣٤٥٦٧٨٩",ur:"۰۱۲۳۴۵۶۷۸۹",hi:"0123456789",bn:"0123456789",en:"0123456789"};
+const num=n=>String(n).replace(/[0-9]/g,d=>DIG[LANG][d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sv(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const ICONS=[
+ sv('<circle cx="12" cy="5" r="2"/><path d="M12 7v6l-3 6M12 13l3 6M8 10h8"/>'),
+ sv('<circle cx="9" cy="8" r="3"/><path d="M4 20a5 5 0 0110 0"/><circle cx="17" cy="9" r="2"/><path d="M14.5 20a4 4 0 016.5-3"/>'),
+ sv('<path d="M4 6h16M7 12h10M10 18h4"/>'),
+ sv('<path d="M12 3a9 9 0 100 18M12 3v9l6 4"/><path d="M9 9l3-3 3 3"/>'),
+ sv('<path d="M9 3h6v4H9z"/><path d="M4 21V9h16v12z"/><path d="M9 13h6"/>'),
+ sv('<circle cx="12" cy="4" r="2"/><path d="M8 8h8v5H8z"/><path d="M9 13l-2 8M15 13l2 8"/>'),
+ sv('<path d="M12 3v18M6 9l6-6 6 6"/>'),
+ sv('<path d="M4 12h12M12 8l4 4-4 4"/><path d="M20 4v16"/>'),
+ sv('<circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><path d="M4 20a3 3 0 016 0M14 20a3 3 0 016 0M7 9v4M17 9v4M10 12h4"/>'),
+ sv('<path d="M4 5h16v14H4z"/><path d="M4 9h16M8 13h8M8 16h5"/>')
+];
+const ICO_STOP=sv('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>');
+const SCEN_ICO=['🧍','📦','🔄','👥','➡️'];
+const SCEN_BG=['linear-gradient(135deg,#c8362e,#e8695f)','linear-gradient(135deg,#0b7ef1,#4aa8ff)','linear-gradient(135deg,#e8731a,#f5a14e)','linear-gradient(135deg,#7c4dff,#a37bff)','linear-gradient(135deg,#1e8e5a,#48c088)'];
+const I18N={};
+I18N.ar={dir:"rtl",name:"عربي",optLbl:["أ","ب","ج","د"],
+ui:{appTitle:"المناولة اليدوية",appSub:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",
+regTitle:"سجّل بياناتك للبدء",regSub:"برنامج التوعية بالمناولة اليدوية — HSSEBL_001_CO_032",
+fName:"الاسم الكامل",fId:"الرقم الوظيفي",eName:"الرجاء إدخال الاسم الكامل",eId:"الرجاء إدخال الرقم الوظيفي",start:"ابدأ",empNo:"الرقم الوظيفي",
+progT:"تقدّمك في البرنامج",bdLearn:"التعلّم",bdScen:"المواقف",bdSwa:"تقنية الرفع",bdQuiz:"الاختبار",
+learnT:"تعلّم المتطلبات",learnS:"عشرة مواضيع + تسلسل الرفع الآمن",
+scenT:"المواقف التطبيقية",scenS:"اتخذ القرار الآمن في الميدان",
+swaT:"ترتيب خطوات الرفع",swaS:"رتّب خطوات تقنية الرفع الآمن",
+quizT:"الاختبار النهائي",quizS:"١٠ أسئلة — ٣٠ ثانية لكل سؤال",quizLocked:"أكمل التعلّم أولاً لفتح الاختبار",
+rulesTitle:"مواضيع المناولة اليدوية",reqT:"✓ المتطلبات الأساسية",vioT:"✕ أمثلة على المخالفات",swaStepsT:"خطوات تقنية الرفع الآمن",
+markRead:"وضع علامة: تمّت القراءة",markedRead:"تمّت القراءة ✓",
+scenTitle:"المواقف التطبيقية",scenQ:"ما التصرّف الصحيح؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"التالي",finish:"إنهاء",
+swaTitle:"ترتيب خطوات الرفع",swaIntro:"رتّب خطوات تقنية الرفع اليدوي الآمن الست بالترتيب الصحيح من تقييم الحمل حتى الضبط باستخدام أسهم التحريك.",
+swaCheck:"تحقّق من الترتيب",swaOk:"ممتاز! الترتيب صحيح تماماً.",swaNo:"الترتيب غير صحيح — الخطوات الخضراء في مكانها الصحيح. أعد المحاولة.",swaRetry:"أعد المحاولة",
+correctT:"إجابة صحيحة",wrongT:"إجابة خاطئة",timeUp:"انتهى الوقت",
+qOf:(a,b)=>`السؤال ${num(a)} من ${num(b)}`,nextQ:"السؤال التالي",showRes:"عرض النتيجة",
+resLbl:"النتيجة",pass:"ناجح ✓",fail:"لم يجتز",
+passSub:p=>`أحسنت! اجتزت الاختبار (حد النجاح ${num(p)}٪)`,failSub:p=>`حد النجاح ${num(p)}٪ — يُرجى إعادة المحاولة`,
+stCorrect:"إجابة صحيحة",stWrong:"إجابة خاطئة",stTotal:"إجمالي الأسئلة",
+certK:"شهادة إتمام",certT:"المناولة اليدوية",certMeta:(id,p,d)=>`الرقم الوظيفي: ${id} — النتيجة: ${num(p)}٪ — ${d}`,
+certSign:"إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض",
+btnDl:"تحميل النتيجة",btnRetake:"أعد الاختبار",btnHome:"الرئيسية",
+adminTitle:"لوحة المشرف",adminH:"سحب بيانات المتدربين",adminP:"أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس",
+fCode:"رمز المشرف",eCode:"الرمز غير صحيح",btnUnlock:"دخول",
+adminData:"بيانات المتدربين",aTotal:"المتدربون",aPass:"اجتازوا",aAvg:"المتوسط",
+thName:"الاسم",thId:"الرقم الوظيفي",thScore:"النتيجة",thStatus:"الحالة",thDate:"التاريخ",
+stPass:"اجتاز",stFail:"لم يجتز",emptyMsg:"لا يوجد متدربون مسجّلون حتى الآن.",
+btnCsv:"تنزيل Excel/CSV",btnRefresh:"تحديث",btnCopy:"نسخ البيانات (CSV)",
+noteStore:"ℹ️ البيانات محفوظة بشكل دائم ومشتركة بين جميع مستخدمي التطبيق.",
+noteMem:"⚠️ التخزين الدائم غير متاح هنا — البيانات لهذه الجلسة فقط.",
+ftSig:"إعداد: أشرف الحاج",ftOrg:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",ftAdmin:"لوحة المشرف",
+tNoData:"لا توجد بيانات",tCopied:"تم نسخ البيانات",tDl:"تم تنزيل الملف",tDlRes:"تم تحميل النتيجة",tRefresh:"تم التحديث",
+tLearnDone:"🎉 أكملت وحدة التعلّم!",tScenDone:"🎯 أكملت المواقف التطبيقية!",tSwaDone:"💪 أتقنت تقنية الرفع الآمن!",tLocked:"أكمل وحدة التعلّم أولاً",
+csvHead:["الاسم","الرقم الوظيفي","النسبة %","صحيحة","إجمالي","الحالة","التاريخ"]},
+rules:[
+{t:"ما هي المناولة اليدوية؟",s:"تشمل رفع أو إنزال أو دفع أو سحب أو نقل أو حمل الأحمال، وقد تتضمن حركات متكررة ووضعيات حرجة.",req:["تتأثر بمواصفات الحمل وقدرة الفرد ولياقته وظروف العمل","ثلاثة أنواع: بمساعدة الميكنة، يدوياً، ومناولة جماعية","تُقيَّم كل مهمة قبل البدء لتحديد الوسيلة المناسبة","الهدف: منع الإصابات العضلية الهيكلية (MSD)"],vio:["أداء المناولة دون تقييم مسبق","تجاهل قدرة الفرد ولياقته","حمل أوزان تفوق القدرة"]},
+{t:"الأدوار والمسؤوليات",s:"أدوار محددة تضمن تطبيق ممارسات المناولة الآمنة.",req:["الإدارة توفّر الموارد والوسائل الميكانيكية وبرامج التدريب","المشرفون يراقبون تطبيق الممارسات الآمنة واستخدام الوسائل","فريق متابعة HSE يجري تقييم المخاطر والتدقيق والتدريب","العامل يتّبع التقنيات الصحيحة ويبلّغ عن الأعراض والمخاطر"],vio:["عدم توفير الوسائل الميكانيكية اللازمة","عدم مراقبة الممارسات الآمنة","عدم الإبلاغ عن الأعراض أو المعدات المعطلة"]},
+{t:"تسلسل الضوابط",s:"تجنّب المناولة الخطرة، ثم قيّم المخاطر، ثم قلّلها لأدنى حد ممكن عملياً (ALARP).",req:["تجنّب المناولة اليدوية الخطرة قدر الإمكان (إعادة تصميم/توصيل مباشر)","الضوابط الهندسية والبديلة أولاً (ناقلات، روافع، رافعات شوكية)","الضوابط الإدارية (تقليل المهام، تدوير العمل، وسائل مساعدة)","معدات الوقاية الشخصية (PPE) كملاذ أخير فقط"],vio:["الاعتماد على PPE بدل الضوابط الأعلى","تجاهل خيارات تجنّب المناولة","عدم تقييم المهام التي لا يمكن تجنّبها"]},
+{t:"عوامل الخطر واضطرابات العضلات (MSD)",s:"تُحدَّد المهام الخطرة المسبّبة لاضطرابات الجهاز العضلي الهيكلي.",req:["المهمة متكررة أو تتطلب قوة مستمرة أو مفاجئة","الحركة المتكررة أو الوضعية السيئة المستمرة","التعرّض للاهتزاز","MSD يشمل: الالتواءات، إصابات الظهر، متلازمة النفق الرسغي"],vio:["تجاهل علامات الإجهاد أو الآلام العضلية","استمرار المهمة رغم الوضعية السيئة","عدم تنويع المهام لتقليل التكرار"]},
+{t:"تقييم المخاطر وعوامل (TILE)",s:"تُقيَّم كل مهمة عبر تحليل سلامة العمل (JSA) بمراعاة أربعة عوامل.",req:["المهمة (Task): التكرار والقوة والوضعية","الحمل (Load): الوزن والحجم والقبضة","البيئة (Environment): المساحة والأرضية والحرارة والإضاءة","قدرة الفرد (Individual): اللياقة والخبرة؛ وأدوات MAC وRAPP للتقييم"],vio:["بدء مهمة خطرة دون تقييم رسمي","إغفال أحد عوامل الخطر الأربعة","عدم توثيق ومراجعة التقييم"]},
+{t:"تقنية الرفع الأساسية",s:"يُخطَّط لكل رفع لتفادي التواء الظهر أثناء الرفع.",req:["قيّم الحمل وفكّر قبل المناولة","اتخذ وضعية ثابتة وأحكم القبضة","ارفع بالساقين وتجنّب التواء الظهر","تحرّك بسلاسة، ثم أنزل الحمل واضبطه"],vio:["الانحناء من الظهر بدل ثنِي الركبتين","التواء الظهر أثناء الرفع","الحركات المفاجئة أو المتشنجة"]},
+{t:"تقنية الإنزال الصحيحة",s:"الإنزال أفضل من الرفع، مع الحذر من إجهاد النفس.",req:["ثنِ الركبتين لتدعم عضلات الساق الوزن","أنزل الحمل ببطء ولا تُسقطه","تجنّب الحركات المفاجئة","أنزل الحمل في الوقت نفسه عند العمل مع شريك"],vio:["إسقاط الحمل بدل إنزاله","الإنزال بحركة مفاجئة","عدم التنسيق مع الشريك عند الإنزال"]},
+{t:"الدفع والسحب",s:"استخدم ميكانيكا الجسم الصحيحة عند دفع أو سحب الأحمال.",req:["شدّ عضلات البطن واثنِ الركبتين، والظهر والمعصمان مستقيمان","استخدم الساقين ووزن الجسم لتحريك الحمل","اليدان بين ارتفاع الركبة والكتف","ادفع أو اسحب للأمام والخلف لا للجانبين؛ والدفع أفضل من السحب"],vio:["السحب مع إمكانية الدفع","الدفع/السحب من الجانبين","تحريك الحمل بالظهر بدل الساقين"]},
+{t:"المناولة الجماعية",s:"يخطّط شخص واحد للعملية ويتولّى قيادتها.",req:["مساحة كافية لمناورة الفريق ووصول الجميع للحمل","توزيع الوزن؛ والأقوى يرفع الطرف الأثقل","مقابض كافية أو وسيلة مساعدة للحمل الصعب","تنسيق الحركة والتواصل قبل وأثناء الرفع"],vio:["رفع جماعي دون قائد أو تنسيق","توزيع غير متوازن للحمل","غياب التواصل بين أعضاء الفريق"]},
+{t:"الميكنة والتدريب والمراقبة",s:"تُفضَّل الميكنة، مع التدريب والمراجعة الدورية للضوابط.",req:["استخدام الناقلات والرافعات الشوكية والروافع لتجنّب المناولة","تدريب العاملين على التقنيات الآمنة واستخدام الوسائل","مراجعة الضوابط عند أي تغيير أو خطر جديد","الإبلاغ عن الأعراض والإصابات ومتابعة مؤشرات الأداء"],vio:["استخدام وسيلة ميكانيكية دون تدريب","عدم مراجعة الضوابط بعد التغيير","إهمال الإبلاغ عن الإصابات"]}],
+swa:{t:"تقنية الرفع اليدوي الآمن",s:"تمرّ كل عملية رفع يدوي بتسلسل منظّم من تقييم الحمل حتى الضبط لتفادي الإصابة.",
+steps:["قيّم الحمل — فكّر قبل المناولة والرفع","اتخذ وضعية ثابتة — قدمان متباعدتان وتوازن","أحكم القبضة — أمسك الحمل بثبات","ارفع بالساقين — وتجنّب التواء الظهر","تحرّك بسلاسة — وحافظ على الحمل قريباً من الجسم","أنزل ثم اضبط — أنزل الحمل ثم اضبط موضعه"]},
+scen:[
+{t:"عامل يريد رفع صندوق ثقيل من الأرض فينحني من ظهره ويبقي ساقيه مستقيمتين.",o:["إيقافه وتوجيهه لثنِي الركبتين وإبقاء الظهر مستقيماً والرفع بالساقين","السماح لأنه معتاد على ذلك","مساعدته في الرفع بنفس الطريقة","تركه يكمل بسرعة"],a:0,e:"يجب ثنِي الركبتين واستخدام عضلات الساق مع إبقاء الظهر مستقيماً وتجنّب الانحناء منه لتفادي إصابات الظهر."},
+{t:"حمل ثقيل يمكن نقله بعربة/رافعة شوكية، لكن العامل يصرّ على حمله يدوياً.",o:["استخدام الوسيلة الميكانيكية لتجنّب المناولة اليدوية الخطرة","حمله يدوياً لأنه أسرع","تقسيمه ليدين اثنتين فقط","حمله مع شخص آخر يدوياً"],a:0,e:"أول خيار في التسلسل هو تجنّب المناولة اليدوية باستخدام الميكنة والوسائل المساعدة كلما أمكن."},
+{t:"عامل يحمل حملاً ثم يلتفّ بجذعه (ظهره) لوضعه على طاولة جانبية.",o:["تجنّب الالتواء بتحريك القدمين لتغيير الاتجاه والحركة بسلاسة","الالتفاف بسرعة لإنهاء المهمة","الالتفاف من الخصر فقط","السماح لأنه حمل خفيف"],a:0,e:"يجب تفادي التواء الظهر أثناء الحمل؛ يُغيَّر الاتجاه بتحريك القدمين لا بلَيّ الجذع."},
+{t:"فريق يرفع حملاً كبيراً دون أن يخطّط أحد أو ينسّق، والوزن غير موزّع.",o:["أن يخطّط شخص واحد ويقود، وتوزيع الوزن مع رفع الأقوى للطرف الأثقل والتنسيق","الرفع فوراً لتوفير الوقت","ترك كل فرد يرفع كما يشاء","تقسيم الحمل عشوائياً"],a:0,e:"في المناولة الجماعية يخطّط شخص واحد ويقود العملية، مع توزيع الوزن والتنسيق والتواصل قبل وأثناء الرفع."},
+{t:"عامل يدفع حملاً من الجانب ويسحبه أحياناً رغم إمكانية دفعه للأمام.",o:["الدفع للأمام والخلف (لا من الجانب)، وتفضيل الدفع على السحب واليدان بين الركبة والكتف","المتابعة فالطريقة تعمل","السحب دائماً لأنه أسهل","الدفع من الجانب بقوة أكبر"],a:0,e:"يُفضَّل الدفع على السحب، ويكون في اتجاه الأمام والخلف لا من الجانبين، مع وضع اليدين بين ارتفاع الركبة والكتف."}],
+bank:[
+{q:"ما أول خيار في تسلسل ضوابط المناولة اليدوية؟",o:["تجنّب المناولة اليدوية الخطرة","استخدام PPE","تقليل عدد المهام","التدريب فقط"],a:0,e:"أول خطوة هي تجنّب المناولة اليدوية الخطرة قدر الإمكان، ثم التقييم، ثم التقليل."},
+{q:"متى تُستخدم معدات الوقاية الشخصية (PPE) في المناولة؟",o:["كملاذ أخير فقط","كخيار أول","دائماً بدل الضوابط","لا تُستخدم"],a:0,e:"تُستخدم PPE كملاذ أخير فقط عندما لا توفّر الضوابط الهندسية أو غيرها حماية كافية."},
+{q:"ماذا تعني MSD؟",o:["اضطرابات الجهاز العضلي الهيكلي","نظام إدارة السلامة","أداة تقييم الأحمال","معدات وقاية"],a:0,e:"MSD تعني اضطرابات الجهاز العضلي الهيكلي مثل الالتواءات وإصابات الظهر ومتلازمة النفق الرسغي."},
+{q:"ما العوامل الأربعة لتقييم مخاطر المناولة (TILE)؟",o:["المهمة، الحمل، البيئة، قدرة الفرد","الوقت، المكان، الأداة، الأجر","الوزن، اللون، الحجم، الشكل","السرعة، القوة، الطول، العرض"],a:0,e:"عوامل TILE: المهمة (Task)، الحمل (Load)، البيئة (Environment)، وقدرة الفرد (Individual)."},
+{q:"ما الذي يجب تجنّبه أثناء الرفع؟",o:["التواء الظهر","ثنِي الركبتين","القبضة المحكمة","الحركة السلسة"],a:0,e:"يجب تخطيط الرفع لتفادي أي التواء للظهر أثناء الرفع."},
+{q:"ما الطريقة الصحيحة لرفع حمل من الأرض؟",o:["ثنِ الركبتين والرفع بالساقين","الانحناء من الظهر","اللَّي من الخصر","الرفع بذراع واحدة"],a:0,e:"تُثنى الركبتان لتدعم عضلات الساق الوزن مع إبقاء الظهر مستقيماً."},
+{q:"عند تحريك حمل، أيّهما أفضل؟",o:["الدفع أفضل من السحب","السحب أفضل من الدفع","لا فرق","الحمل أفضل دائماً"],a:0,e:"يُفضَّل الدفع على السحب لأنه أقل إجهاداً للجسم إن أمكن."},
+{q:"في أي اتجاه يجب الدفع أو السحب؟",o:["للأمام والخلف لا من الجانبين","من الجانبين","للأعلى","بشكل دائري"],a:0,e:"يكون الدفع/السحب في اتجاه الأمام والخلف بالنسبة للجسم لا من الجانب للجانب."},
+{q:"في المناولة الجماعية، من يدير العملية؟",o:["شخص واحد يخطّط ويقود","كل فرد على حدة","المشرف عن بُعد","لا أحد"],a:0,e:"يجب أن يخطّط شخص واحد للعملية ويتولّى قيادتها لضمان التنسيق."},
+{q:"عند توزيع وزن غير متساوٍ في الرفع الجماعي، ماذا يجب؟",o:["الأقوى يرفع الطرف الأثقل","الأضعف يرفع الأثقل","تقسيم متساوٍ رغم الاختلاف","رفع طرف واحد فقط"],a:0,e:"إذا لم يكن الوزن موزّعاً بالتساوي، يرفع الأعضاء الأقوى الطرف الأثقل من الحمل."},
+{q:"ما الأفضل قبل اللجوء للرفع اليدوي؟",o:["استخدام الوسائل الميكانيكية كلما أمكن","الرفع بسرعة","طلب المساعدة فقط","تجاهل الوزن"],a:0,e:"يُفضَّل استخدام الوسائل الميكانيكية لرفع الأجسام الثقيلة كلما أمكن."},
+{q:"أيٌّ مما يلي يجعل المهمة اليدوية «خطرة»؟",o:["التكرار أو القوة العالية أو الوضعية السيئة أو الاهتزاز","خفّة الحمل","قصر المدة","توفّر وسيلة مساعدة"],a:0,e:"تُعدّ المهمة خطرة إذا كانت متكررة أو تتطلب قوة عالية/مفاجئة أو وضعية سيئة أو تعرّضاً للاهتزاز."},
+{q:"عند الدفع، ما ارتفاع اليدين المناسب؟",o:["بين ارتفاع الركبة والكتف","فوق الرأس","عند القدمين","لا يهم"],a:0,e:"تُطبَّق القوة واليدان بين ارتفاع الركبة (المفصل) والكتف عند الدفع والسحب."},
+{q:"ماذا يجب عند الشعور بآلام عضلية أو أعراض من المناولة؟",o:["الإبلاغ للمشرف فوراً","تجاهلها","الاستمرار حتى نهاية اليوم","أخذ مسكّن والمتابعة"],a:0,e:"يجب على العامل الإبلاغ فوراً عن أي أعراض أو آلام عضلية أو معدات معطلة أو ظروف غير آمنة لرئيسه المباشر."}]};
+</script>
+<script>
+I18N.en={dir:"ltr",name:"English",optLbl:["A","B","C","D"],
+ui:{appTitle:"Manual Handling",appSub:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",
+regTitle:"Register to Start",regSub:"Manual Handling Awareness Program — HSSEBL_001_CO_032",
+fName:"Full Name",fId:"Employee ID",eName:"Please enter your full name",eId:"Please enter your employee ID",start:"Start",empNo:"Employee ID",
+progT:"Your Progress",bdLearn:"Learn",bdScen:"Scenarios",bdSwa:"Lift Technique",bdQuiz:"Quiz",
+learnT:"Learn the Requirements",learnS:"10 topics + the safe lifting sequence",
+scenT:"Field Scenarios",scenS:"Make the safe decision on site",
+swaT:"Order the Lift Steps",swaS:"Put the safe lifting technique in order",
+quizT:"Final Quiz",quizS:"10 questions — 30 seconds each",quizLocked:"Complete the learning module to unlock",
+rulesTitle:"Manual Handling Topics",reqT:"✓ Key Requirements",vioT:"✕ Example Violations",swaStepsT:"Safe Lifting Technique",
+markRead:"Mark as read",markedRead:"Read ✓",
+scenTitle:"Field Scenarios",scenQ:"What is the correct action?",scenOf:(a,b)=>`${a}/${b}`,next:"Next",finish:"Finish",
+swaTitle:"Order the Lift Steps",swaIntro:"Arrange the six safe manual-lifting steps in the correct order — from assessing the load to adjusting — using the move arrows.",
+swaCheck:"Check the order",swaOk:"Excellent! The order is exactly right.",swaNo:"Not quite — the green steps are in the right place. Try again.",swaRetry:"Try again",
+correctT:"Correct",wrongT:"Incorrect",timeUp:"Time's up",
+qOf:(a,b)=>`Question ${a} of ${b}`,nextQ:"Next Question",showRes:"Show Result",
+resLbl:"Score",pass:"Passed ✓",fail:"Not Passed",
+passSub:p=>`Well done! You passed (pass mark ${p}%)`,failSub:p=>`Pass mark is ${p}% — please try again`,
+stCorrect:"Correct",stWrong:"Wrong",stTotal:"Total Questions",
+certK:"Certificate of Completion",certT:"Manual Handling",certMeta:(id,p,d)=>`Employee ID: ${id} — Score: ${p}% — ${d}`,
+certSign:"Prepared by: Ashraf Alhag — Riyadh Suburbs Electricity Dept.",
+btnDl:"Download Result",btnRetake:"Retake Quiz",btnHome:"Home",
+adminTitle:"Admin Panel",adminH:"Export Trainee Data",adminP:"Enter the admin code to view and export completed-course data",
+fCode:"Admin Code",eCode:"Incorrect code",btnUnlock:"Enter",
+adminData:"Trainee Records",aTotal:"Trainees",aPass:"Passed",aAvg:"Average",
+thName:"Name",thId:"Employee ID",thScore:"Score",thStatus:"Status",thDate:"Date",
+stPass:"Passed",stFail:"Failed",emptyMsg:"No trainees recorded yet.",
+btnCsv:"Download Excel/CSV",btnRefresh:"Refresh",btnCopy:"Copy Data (CSV)",
+noteStore:"ℹ️ Data is stored persistently and shared across all app users.",
+noteMem:"⚠️ Persistent storage unavailable here — data lasts this session only.",
+ftSig:"Prepared by: Ashraf Alhag",ftOrg:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",ftAdmin:"Admin Panel",
+tNoData:"No data available",tCopied:"Data copied",tDl:"File downloaded",tDlRes:"Result downloaded",tRefresh:"Refreshed",
+tLearnDone:"🎉 Learning module completed!",tScenDone:"🎯 Scenarios completed!",tSwaDone:"💪 Safe lifting technique mastered!",tLocked:"Complete the learning module first",
+csvHead:["Name","Employee ID","Score %","Correct","Total","Status","Date"]},
+rules:[
+{t:"What is Manual Handling?",s:"It includes lifting, lowering, pushing, pulling, moving or carrying a load, and may involve repetitive movements and critical positioning.",req:["Affected by the load, the person's capability and fitness, and the workplace","Three types: with mechanisation, handling manually, and team handling","Every task is assessed before starting to choose the right method","The aim: prevent musculoskeletal disorders (MSD)"],vio:["Performing handling without a prior assessment","Ignoring the person's capability and fitness","Handling weights beyond one's capacity"]},
+{t:"Roles & Responsibilities",s:"Defined roles ensure safe handling practices are applied.",req:["Management provides resources, mechanical aids and training programs","Supervisors monitor safe practices and the use of aids","The HSE follow-up team does risk assessment, auditing and training","The worker uses correct techniques and reports symptoms and hazards"],vio:["Not providing the needed mechanical aids","Not monitoring safe practices","Not reporting symptoms or faulty equipment"]},
+{t:"Hierarchy of Controls",s:"Avoid hazardous handling, then assess the risk, then reduce it as low as reasonably practicable (ALARP).",req:["Avoid hazardous manual handling where practicable (redesign / direct delivery)","Engineering & substitution first (conveyors, hoists, forklifts)","Administrative controls (fewer lifts, job rotation, aids)","Personal protective equipment (PPE) as a last resort only"],vio:["Relying on PPE instead of higher controls","Ignoring options to avoid handling","Not assessing tasks that cannot be avoided"]},
+{t:"Risk Factors & MSD",s:"Hazardous tasks that cause musculoskeletal disorders are identified.",req:["The task is repetitive or requires sustained/sudden force","Repetitive movement or a sustained awkward posture","Exposure to vibration","MSD includes: sprains/strains, back injuries, carpal tunnel syndrome"],vio:["Ignoring signs of strain or muscular aches","Continuing a task despite a poor posture","Not varying tasks to reduce repetition"]},
+{t:"Risk Assessment & TILE Factors",s:"Every task is assessed via a JSA considering four factors.",req:["Task: repetition, force and posture","Load: weight, size and grip","Environment: space, floor, heat and lighting","Individual: fitness and experience; MAC and RAPP tools for assessment"],vio:["Starting a hazardous task without a formal assessment","Overlooking one of the four risk factors","Not documenting and reviewing the assessment"]},
+{t:"Basic Lifting Technique",s:"Every lift is planned to avoid any twisting of the back during the lift.",req:["Assess the load and think before handling","Adopt a stable position and get a firm grip","Lift with the legs and avoid twisting the back","Move smoothly, then put down and adjust"],vio:["Bending from the back instead of the knees","Twisting the back during the lift","Sudden or jerky movements"]},
+{t:"Proper Lowering Technique",s:"Lowering is preferable to lifting, being careful not to over-exert.",req:["Bend the knees to let leg muscles support the weight","Lower slowly — do not drop the load","Avoid sudden movements","Lower at the same time when working with a partner"],vio:["Dropping the load instead of lowering it","Lowering with a sudden movement","Not coordinating with the partner when lowering"]},
+{t:"Pushing & Pulling",s:"Use good body mechanics when pushing or pulling loads.",req:["Tighten the stomach, bend the knees, keep back and wrists straight","Use your legs and body weight to move the load","Hands between knuckle and shoulder height","Push/pull forward and backward, not side to side; pushing is preferred to pulling"],vio:["Pulling when pushing is possible","Pushing/pulling from the side","Moving the load with the back instead of the legs"]},
+{t:"Team Handling",s:"One person plans and takes charge of the operation.",req:["Enough space to manoeuvre and all can reach the load","Distribute the weight; the stronger lift the heavier end","Sufficient handholds or an aid for an awkward load","Coordinate movement and communicate before and during the lift"],vio:["A team lift with no leader or coordination","Uneven distribution of the load","No communication between team members"]},
+{t:"Mechanisation, Training & Monitoring",s:"Mechanisation is preferred, with training and periodic review of controls.",req:["Use conveyors, forklifts and hoists to avoid manual handling","Train workers in safe techniques and the use of aids","Review controls on any change or new hazard","Report symptoms and injuries and monitor KPIs"],vio:["Using a mechanical aid without training","Not reviewing controls after a change","Neglecting to report injuries"]}],
+swa:{t:"The Safe Lifting Technique",s:"Every manual lift follows a structured sequence from assessing the load to adjusting, to avoid injury.",
+steps:["Assess the load — think before handling and lifting","Adopt a stable position — feet apart and balanced","Get a firm grip — hold the load securely","Lift with the legs — and avoid twisting the back","Move smoothly — keep the load close to the body","Put down then adjust — lower the load, then adjust its position"]},
+scen:[
+{t:"A worker is about to lift a heavy box from the ground by bending from the back with the legs kept straight.",o:["Stop and guide him to bend the knees, keep the back straight and lift with the legs","Allow it since he is used to it","Help him lift the same way","Let him finish quickly"],a:0,e:"The knees must be bent to use the leg muscles while keeping the back straight, avoiding bending from the back to prevent back injuries."},
+{t:"A heavy load could be moved by a trolley/forklift, but the worker insists on carrying it manually.",o:["Use the mechanical aid to avoid hazardous manual handling","Carry it manually because it is faster","Split it into two hands only","Carry it manually with another person"],a:0,e:"The first option in the hierarchy is to avoid manual handling by using mechanisation and aids whenever possible."},
+{t:"A worker carries a load then twists the trunk (back) to place it on a side table.",o:["Avoid twisting by moving the feet to change direction and move smoothly","Twist quickly to finish the task","Twist from the waist only","Allow it since the load is light"],a:0,e:"Twisting the back while carrying must be avoided; change direction by moving the feet, not by twisting the trunk."},
+{t:"A team lifts a large load with no one planning or coordinating, and the weight is not distributed.",o:["One person plans and leads, distribute the weight with the stronger lifting the heavier end, and coordinate","Lift immediately to save time","Let each person lift as they wish","Split the load randomly"],a:0,e:"In team handling one person plans and takes charge, with the weight distributed, coordination and communication before and during the lift."},
+{t:"A worker pushes a load from the side and sometimes pulls it, though it could be pushed forward.",o:["Push forward and backward (not from the side), prefer pushing to pulling, hands between knuckle and shoulder","Continue, the method works","Always pull as it is easier","Push harder from the side"],a:0,e:"Pushing is preferred to pulling, in a forward and backward direction not side to side, with the hands between knuckle and shoulder height."}],
+bank:[
+{q:"What is the first option in the manual-handling hierarchy of controls?",o:["Avoid hazardous manual handling","Use PPE","Reduce the number of tasks","Training only"],a:0,e:"The first step is to avoid hazardous manual handling where practicable, then assess, then reduce."},
+{q:"When is PPE used in manual handling?",o:["As a last resort only","As the first option","Always instead of controls","Never"],a:0,e:"PPE is used only as a last resort when engineering or other controls do not provide adequate protection."},
+{q:"What does MSD mean?",o:["Musculoskeletal disorders","A safety management system","A load-assessment tool","Protective equipment"],a:0,e:"MSD means musculoskeletal disorders such as sprains, back injuries and carpal tunnel syndrome."},
+{q:"What are the four manual-handling risk factors (TILE)?",o:["Task, Load, Environment, Individual","Time, Place, Tool, Pay","Weight, Colour, Size, Shape","Speed, Force, Length, Width"],a:0,e:"The TILE factors: Task, Load, Environment, and Individual capacity."},
+{q:"What must be avoided during a lift?",o:["Twisting the back","Bending the knees","A firm grip","Smooth movement"],a:0,e:"The lift is planned to avoid any twisting of the back during the lift."},
+{q:"What is the correct way to lift a load from the ground?",o:["Bend the knees and lift with the legs","Bend from the back","Twist from the waist","Lift with one arm"],a:0,e:"Bend the knees so the leg muscles support the weight while keeping the back straight."},
+{q:"When moving a load, which is preferable?",o:["Pushing is better than pulling","Pulling is better than pushing","No difference","Carrying is always best"],a:0,e:"Pushing is preferred to pulling because it puts less strain on the body when possible."},
+{q:"In which direction should you push or pull?",o:["Forward and backward, not side to side","From the side","Upward","In a circle"],a:0,e:"Push/pull in the forward and backward direction relative to the body, not side to side."},
+{q:"In team handling, who runs the operation?",o:["One person who plans and leads","Each person separately","The supervisor remotely","No one"],a:0,e:"One person should plan and take charge of the operation to ensure coordination."},
+{q:"With an uneven weight in a team lift, what should happen?",o:["The stronger lift the heavier end","The weaker lift the heavier end","Split it equally despite the difference","Lift only one end"],a:0,e:"If the weight is not evenly distributed, the stronger team members lift the heavier end of the load."},
+{q:"What is best before resorting to manual lifting?",o:["Use mechanical aids whenever possible","Lift quickly","Just ask for help","Ignore the weight"],a:0,e:"It is best to use mechanical means to lift heavy objects whenever possible."},
+{q:"Which of these makes a manual task 'hazardous'?",o:["Repetition, high force, awkward posture, or vibration","A light load","Short duration","An aid being available"],a:0,e:"A task is hazardous if it is repetitive, requires high/sudden force, an awkward posture, or exposure to vibration."},
+{q:"When pushing, what is the correct hand height?",o:["Between knuckle and shoulder height","Above the head","At the feet","Doesn't matter"],a:0,e:"The force is applied with the hands between knuckle and shoulder height when pushing and pulling."},
+{q:"What should you do when feeling muscular aches or symptoms from handling?",o:["Report to the supervisor immediately","Ignore them","Continue until end of day","Take a painkiller and continue"],a:0,e:"The worker must immediately report any symptoms, muscular aches, faulty equipment or unsafe conditions to their superior."}]};
+</script>
+<script>
+I18N.ur={dir:"rtl",name:"اردو",optLbl:["ا","ب","ج","د"],
+ui:{appTitle:"دستی ہینڈلنگ",appSub:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",
+regTitle:"شروع کرنے کے لیے رجسٹر کریں",regSub:"دستی ہینڈلنگ آگاہی پروگرام — HSSEBL_001_CO_032",
+fName:"مکمل نام",fId:"ملازمت نمبر",eName:"براہ کرم مکمل نام درج کریں",eId:"براہ کرم ملازمت نمبر درج کریں",start:"شروع کریں",empNo:"ملازمت نمبر",
+progT:"آپ کی پیش رفت",bdLearn:"سیکھیں",bdScen:"حالات",bdSwa:"اٹھانے کی تکنیک",bdQuiz:"امتحان",
+learnT:"متقاضے سیکھیں",learnS:"دس موضوعات + محفوظ اٹھانے کی ترتیب",
+scenT:"عملی حالات",scenS:"میدان میں محفوظ فیصلہ کریں",
+swaT:"اٹھانے کے مراحل ترتیب دیں",swaS:"محفوظ اٹھانے کی تکنیک ترتیب دیں",
+quizT:"حتمی امتحان",quizS:"۱۰ سوالات — ہر سوال ۳۰ سیکنڈ",quizLocked:"امتحان کھولنے کے لیے پہلے سیکھیں",
+rulesTitle:"دستی ہینڈلنگ کے موضوعات",reqT:"✓ بنیادی تقاضے",vioT:"✕ خلاف ورزیوں کی مثالیں",swaStepsT:"محفوظ اٹھانے کی تکنیک",
+markRead:"پڑھ لیا نشان لگائیں",markedRead:"پڑھ لیا ✓",
+scenTitle:"عملی حالات",scenQ:"درست اقدام کیا ہے؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"اگلا",finish:"مکمل",
+swaTitle:"اٹھانے کے مراحل ترتیب دیں",swaIntro:"محفوظ دستی اٹھانے کے چھ مراحل کو بوجھ کے جائزے سے ترتیب تک درست ترتیب میں تیر بٹنوں سے لگائیں۔",
+swaCheck:"ترتیب جانچیں",swaOk:"شاندار! ترتیب بالکل درست ہے۔",swaNo:"ترتیب درست نہیں — سبز مراحل اپنی درست جگہ پر ہیں۔ دوبارہ کوشش کریں۔",swaRetry:"دوبارہ کوشش",
+correctT:"درست جواب",wrongT:"غلط جواب",timeUp:"وقت ختم",
+qOf:(a,b)=>`سوال ${num(a)} از ${num(b)}`,nextQ:"اگلا سوال",showRes:"نتیجہ دیکھیں",
+resLbl:"نتیجہ",pass:"کامیاب ✓",fail:"ناکام",
+passSub:p=>`شاباش! آپ کامیاب ہوئے (کامیابی کی حد ${num(p)}٪)`,failSub:p=>`کامیابی کی حد ${num(p)}٪ — دوبارہ کوشش کریں`,
+stCorrect:"درست",stWrong:"غلط",stTotal:"کل سوالات",
+certK:"تکمیل کا سرٹیفکیٹ",certT:"دستی ہینڈلنگ",certMeta:(id,p,d)=>`ملازمت نمبر: ${id} — نتیجہ: ${num(p)}٪ — ${d}`,
+certSign:"تیار کردہ: اشرف الحاج — ریاض مضافات بجلی انتظامیہ",
+btnDl:"نتیجہ ڈاؤن لوڈ",btnRetake:"دوبارہ امتحان",btnHome:"مرکزی صفحہ",
+adminTitle:"ایڈمن پینل",adminH:"تربیت یافتہ افراد کا ڈیٹا",adminP:"ڈیٹا دیکھنے کے لیے ایڈمن کوڈ درج کریں",
+fCode:"ایڈمن کوڈ",eCode:"کوڈ غلط ہے",btnUnlock:"داخل ہوں",
+adminData:"تربیت یافتہ افراد",aTotal:"کل افراد",aPass:"کامیاب",aAvg:"اوسط",
+thName:"نام",thId:"ملازمت نمبر",thScore:"نتیجہ",thStatus:"حیثیت",thDate:"تاریخ",
+stPass:"کامیاب",stFail:"ناکام",emptyMsg:"ابھی تک کوئی فرد درج نہیں ہوا۔",
+btnCsv:"Excel/CSV ڈاؤن لوڈ",btnRefresh:"تازہ کریں",btnCopy:"ڈیٹا کاپی کریں (CSV)",
+noteStore:"ℹ️ ڈیٹا مستقل محفوظ ہے اور تمام صارفین میں مشترک ہے۔",
+noteMem:"⚠️ مستقل اسٹوریج دستیاب نہیں — ڈیٹا صرف اس سیشن کے لیے۔",
+ftSig:"تیار کردہ: اشرف الحاج",ftOrg:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",ftAdmin:"ایڈمن پینل",
+tNoData:"کوئی ڈیٹا نہیں",tCopied:"ڈیٹا کاپی ہو گیا",tDl:"فائل ڈاؤن لوڈ ہو گئی",tDlRes:"نتیجہ ڈاؤن لوڈ ہو گیا",tRefresh:"تازہ ہو گیا",
+tLearnDone:"🎉 سیکھنے کا مرحلہ مکمل!",tScenDone:"🎯 عملی حالات مکمل!",tSwaDone:"💪 محفوظ اٹھانے کی تکنیک پر عبور!",tLocked:"پہلے سیکھنے کا مرحلہ مکمل کریں",
+csvHead:["نام","ملازمت نمبر","نتیجہ %","درست","کل","حیثیت","تاریخ"]},
+rules:[
+{t:"دستی ہینڈلنگ کیا ہے؟",s:"اس میں بوجھ اٹھانا، نیچے رکھنا، دھکیلنا، کھینچنا، منتقل یا اٹھا کر لے جانا شامل ہے، اور اس میں بار بار حرکات و اہم پوزیشننگ ہو سکتی ہے۔",req:["بوجھ، فرد کی صلاحیت و فٹنس اور کام کی جگہ سے متاثر","تین اقسام: مشینی مدد سے، دستی، اور ٹیم ہینڈلنگ","درست طریقہ چننے کے لیے ہر کام کا آغاز سے پہلے جائزہ","مقصد: پٹھوں و ہڈیوں کے عوارض (MSD) روکنا"],vio:["پیشگی جائزے کے بغیر ہینڈلنگ","فرد کی صلاحیت و فٹنس نظرانداز","صلاحیت سے زائد وزن اٹھانا"]},
+{t:"کردار و ذمہ داریاں",s:"متعین کردار محفوظ ہینڈلنگ کے طریقے یقینی بناتے ہیں۔",req:["انتظامیہ وسائل، مشینی مدد اور تربیتی پروگرام فراہم کرے","سپروائزر محفوظ طریقوں اور مدد کے استعمال کی نگرانی کرے","HSE فالو اپ ٹیم خطرے کی تشخیص، آڈٹ اور تربیت کرے","کارکن درست تکنیک اپنائے اور علامات و خطرات رپورٹ کرے"],vio:["ضروری مشینی مدد فراہم نہ کرنا","محفوظ طریقوں کی نگرانی نہ کرنا","علامات یا خراب آلات رپورٹ نہ کرنا"]},
+{t:"کنٹرول کی ترتیب",s:"خطرناک ہینڈلنگ سے گریز، پھر خطرے کی تشخیص، پھر جتنا عملی طور پر ممکن ہو کم کریں (ALARP)۔",req:["ممکن ہو تو خطرناک دستی ہینڈلنگ سے گریز (دوبارہ ڈیزائن/براہ راست ترسیل)","انجینئرنگ و متبادل کنٹرول پہلے (کنویئر، ہوسٹ، فورک لفٹ)","انتظامی کنٹرول (کم لفٹ، جاب روٹیشن، معاون آلات)","ذاتی حفاظتی سامان (PPE) صرف آخری حربے کے طور پر"],vio:["اعلیٰ کنٹرول کے بجائے PPE پر انحصار","ہینڈلنگ سے گریز کے آپشن نظرانداز","ناقابل گریز کاموں کا جائزہ نہ لینا"]},
+{t:"خطرے کے عوامل اور MSD",s:"پٹھوں و ہڈیوں کے عوارض پیدا کرنے والے خطرناک کام شناخت کیے جاتے ہیں۔",req:["کام بار بار یا مسلسل/اچانک قوت کا متقاضی","بار بار حرکت یا مسلسل بھدی پوزیشن","کمپن (Vibration) کی نمائش","MSD میں: موچ/کھچاؤ، کمر کی چوٹیں، کارپل ٹنل سنڈروم"],vio:["کھچاؤ یا پٹھوں کے درد کی علامات نظرانداز","بھدی پوزیشن کے باوجود کام جاری","تکرار کم کرنے کے لیے کام میں تنوع نہ لانا"]},
+{t:"خطرے کی تشخیص اور (TILE) عوامل",s:"ہر کام کا JSA کے ذریعے چار عوامل کو مدنظر رکھتے ہوئے جائزہ لیا جاتا ہے۔",req:["کام (Task): تکرار، قوت اور پوزیشن","بوجھ (Load): وزن، حجم اور گرفت","ماحول (Environment): جگہ، فرش، حرارت اور روشنی","فرد (Individual): فٹنس اور تجربہ؛ MAC اور RAPP اوزار"],vio:["خطرناک کام باضابطہ جائزے کے بغیر شروع","چار خطرے عوامل میں سے کسی کو نظرانداز","جائزہ دستاویز و نظرثانی نہ کرنا"]},
+{t:"اٹھانے کی بنیادی تکنیک",s:"ہر لفٹ اس طرح منصوبہ بند ہو کہ اٹھانے کے دوران کمر کو مروڑا نہ جائے۔",req:["بوجھ کا جائزہ لیں اور ہینڈلنگ سے پہلے سوچیں","مستحکم پوزیشن اپنائیں اور مضبوط گرفت لیں","ٹانگوں سے اٹھائیں اور کمر کو مروڑنے سے بچیں","نرمی سے حرکت کریں، پھر رکھیں اور ترتیب دیں"],vio:["گھٹنے موڑنے کے بجائے کمر سے جھکنا","اٹھاتے وقت کمر مروڑنا","اچانک یا جھٹکے دار حرکات"]},
+{t:"درست نیچے رکھنے کی تکنیک",s:"اٹھانے سے نیچے رکھنا بہتر ہے، مگر خود کو زیادہ زور نہ دیں۔",req:["گھٹنے موڑیں تاکہ ٹانگ کے پٹھے وزن سنبھالیں","آہستہ نیچے رکھیں؛ بوجھ گرائیں نہیں","اچانک حرکات سے بچیں","ساتھی کے ساتھ کام میں ایک ہی وقت میں نیچے رکھیں"],vio:["بوجھ نیچے رکھنے کے بجائے گرانا","اچانک حرکت سے نیچے رکھنا","نیچے رکھتے وقت ساتھی سے ہم آہنگی نہ کرنا"]},
+{t:"دھکیلنا اور کھینچنا",s:"بوجھ دھکیلتے یا کھینچتے وقت جسم کی درست میکانکس استعمال کریں۔",req:["پیٹ کے پٹھے سخت، گھٹنے موڑیں، کمر و کلائیاں سیدھی","بوجھ ہلانے کے لیے ٹانگیں اور جسمانی وزن استعمال","ہاتھ گھٹنے اور کندھے کی اونچائی کے درمیان","آگے/پیچھے دھکیلیں یا کھینچیں، اطراف سے نہیں؛ دھکیلنا بہتر"],vio:["دھکیلنا ممکن ہو تو کھینچنا","اطراف سے دھکیلنا/کھینچنا","کمر سے بوجھ ہلانا نہ کہ ٹانگوں سے"]},
+{t:"ٹیم ہینڈلنگ",s:"ایک شخص عمل کی منصوبہ بندی اور قیادت کرے۔",req:["ٹیم کی حرکت اور سب کی بوجھ تک رسائی کے لیے کافی جگہ","وزن تقسیم؛ زیادہ طاقتور بھاری سرا اٹھائیں","مشکل بوجھ کے لیے کافی ہینڈ ہولڈ یا معاون آلہ","لفٹ سے پہلے اور دوران حرکت کی ہم آہنگی و رابطہ"],vio:["بغیر قائد یا ہم آہنگی کے ٹیم لفٹ","بوجھ کی غیر متوازن تقسیم","ٹیم اراکین کے درمیان رابطے کا فقدان"]},
+{t:"مشینائزیشن، تربیت و نگرانی",s:"مشینائزیشن کو ترجیح، تربیت اور کنٹرول کی دوری نظرثانی کے ساتھ۔",req:["دستی ہینڈلنگ سے گریز کے لیے کنویئر، فورک لفٹ اور ہوسٹ","کارکنوں کو محفوظ تکنیک اور آلات کے استعمال کی تربیت","کسی تبدیلی یا نئے خطرے پر کنٹرول کی نظرثانی","علامات و چوٹیں رپورٹ اور KPI کی نگرانی"],vio:["بغیر تربیت مشینی آلہ استعمال","تبدیلی کے بعد کنٹرول کی نظرثانی نہ کرنا","چوٹیں رپورٹ کرنے میں کوتاہی"]}],
+swa:{t:"محفوظ اٹھانے کی تکنیک",s:"ہر دستی لفٹ بوجھ کے جائزے سے ترتیب تک منظم ترتیب سے گزرتی ہے تاکہ چوٹ سے بچا جائے۔",
+steps:["بوجھ کا جائزہ — ہینڈلنگ و اٹھانے سے پہلے سوچیں","مستحکم پوزیشن — پاؤں کھلے اور توازن","مضبوط گرفت — بوجھ مضبوطی سے پکڑیں","ٹانگوں سے اٹھائیں — اور کمر مروڑنے سے بچیں","نرمی سے حرکت — بوجھ جسم کے قریب رکھیں","رکھیں پھر ترتیب دیں — بوجھ نیچے رکھ کر جگہ درست کریں"]},
+scen:[
+{t:"ایک کارکن زمین سے بھاری ڈبہ کمر سے جھک کر اور ٹانگیں سیدھی رکھ کر اٹھانا چاہتا ہے۔",o:["روکیں اور گھٹنے موڑنے، کمر سیدھی رکھنے اور ٹانگوں سے اٹھانے کی رہنمائی کریں","اجازت دیں کیونکہ عادت ہے","اسی طرح اٹھانے میں مدد کریں","جلدی مکمل کرنے دیں"],a:0,e:"گھٹنے موڑ کر ٹانگ کے پٹھے استعمال کریں اور کمر سیدھی رکھیں؛ کمر سے جھکنے سے بچیں تاکہ کمر کی چوٹ نہ ہو۔"},
+{t:"ایک بھاری بوجھ ٹرالی/فورک لفٹ سے منتقل ہو سکتا ہے مگر کارکن دستی اٹھانے پر مصر ہے۔",o:["خطرناک دستی ہینڈلنگ سے بچنے کے لیے مشینی آلہ استعمال کریں","دستی اٹھائیں کیونکہ تیز ہے","صرف دو ہاتھوں میں تقسیم کریں","دوسرے کے ساتھ دستی اٹھائیں"],a:0,e:"ترتیب میں پہلا آپشن ممکن ہو تو مشینائزیشن و معاون آلات سے دستی ہینڈلنگ سے گریز ہے۔"},
+{t:"ایک کارکن بوجھ اٹھا کر دھڑ (کمر) کو مروڑ کر ساتھ والی میز پر رکھتا ہے۔",o:["مروڑنے سے بچیں، سمت بدلنے کے لیے پاؤں ہلائیں اور نرمی سے حرکت کریں","جلدی مروڑ کر مکمل کریں","صرف کمر سے مروڑیں","اجازت دیں کیونکہ بوجھ ہلکا ہے"],a:0,e:"اٹھائے ہوئے بوجھ کے ساتھ کمر مروڑنے سے بچیں؛ سمت پاؤں ہلا کر بدلیں نہ کہ دھڑ مروڑ کر۔"},
+{t:"ایک ٹیم بڑا بوجھ اٹھاتی ہے، کوئی منصوبہ یا ہم آہنگی نہیں اور وزن غیر متوازن ہے۔",o:["ایک شخص منصوبہ بنا کر قیادت کرے، وزن تقسیم اور زیادہ طاقتور بھاری سرا اٹھائے، اور ہم آہنگی","وقت بچانے کے لیے فوراً اٹھائیں","ہر فرد اپنی مرضی سے اٹھائے","بوجھ بے ترتیب تقسیم کریں"],a:0,e:"ٹیم ہینڈلنگ میں ایک شخص منصوبہ بنا کر قیادت کرے، وزن تقسیم، ہم آہنگی اور لفٹ سے پہلے و دوران رابطہ لازم۔"},
+{t:"ایک کارکن بوجھ اطراف سے دھکیلتا اور کبھی کھینچتا ہے حالانکہ آگے دھکیلا جا سکتا ہے۔",o:["آگے/پیچھے دھکیلیں (اطراف سے نہیں)، دھکیلنے کو ترجیح، ہاتھ گھٹنے اور کندھے کے درمیان","جاری رکھیں طریقہ کام کر رہا ہے","ہمیشہ کھینچیں کیونکہ آسان ہے","اطراف سے زیادہ زور سے دھکیلیں"],a:0,e:"دھکیلنا کھینچنے سے بہتر، آگے/پیچھے کی سمت میں نہ کہ اطراف سے، اور ہاتھ گھٹنے و کندھے کی اونچائی کے درمیان۔"}],
+bank:[
+{q:"دستی ہینڈلنگ کنٹرول کی ترتیب میں پہلا آپشن؟",o:["خطرناک دستی ہینڈلنگ سے گریز","PPE استعمال","کاموں کی تعداد کم","صرف تربیت"],a:0,e:"پہلا قدم ممکن ہو تو خطرناک دستی ہینڈلنگ سے گریز، پھر تشخیص، پھر کمی ہے۔"},
+{q:"ہینڈلنگ میں PPE کب استعمال ہوتی ہے؟",o:["صرف آخری حربے کے طور پر","پہلے آپشن کے طور پر","ہمیشہ کنٹرول کے بجائے","کبھی نہیں"],a:0,e:"PPE صرف آخری حربے کے طور پر تب استعمال ہوتی ہے جب دیگر کنٹرول کافی حفاظت نہ دیں۔"},
+{q:"MSD کا مطلب؟",o:["پٹھوں و ہڈیوں کے عوارض","سیفٹی مینجمنٹ سسٹم","بوجھ جائزہ آلہ","حفاظتی سامان"],a:0,e:"MSD کا مطلب پٹھوں و ہڈیوں کے عوارض جیسے موچ، کمر کی چوٹیں اور کارپل ٹنل سنڈروم۔"},
+{q:"دستی ہینڈلنگ کے چار خطرے عوامل (TILE)؟",o:["کام، بوجھ، ماحول، فرد","وقت، جگہ، آلہ، تنخواہ","وزن، رنگ، حجم، شکل","رفتار، قوت، لمبائی، چوڑائی"],a:0,e:"TILE عوامل: کام (Task)، بوجھ (Load)، ماحول (Environment)، اور فرد کی صلاحیت (Individual)۔"},
+{q:"اٹھاتے وقت کس چیز سے بچنا چاہیے؟",o:["کمر مروڑنا","گھٹنے موڑنا","مضبوط گرفت","نرم حرکت"],a:0,e:"لفٹ اس طرح منصوبہ بند ہو کہ دوران اٹھانے کمر نہ مڑے۔"},
+{q:"زمین سے بوجھ اٹھانے کا درست طریقہ؟",o:["گھٹنے موڑ کر ٹانگوں سے اٹھانا","کمر سے جھکنا","کمر سے مروڑنا","ایک بازو سے اٹھانا"],a:0,e:"گھٹنے موڑیں تاکہ ٹانگ کے پٹھے وزن سنبھالیں اور کمر سیدھی رہے۔"},
+{q:"بوجھ ہلاتے وقت کون بہتر؟",o:["دھکیلنا کھینچنے سے بہتر","کھینچنا دھکیلنے سے بہتر","کوئی فرق نہیں","اٹھانا ہمیشہ بہتر"],a:0,e:"ممکن ہو تو دھکیلنا کھینچنے سے بہتر کیونکہ جسم پر کم زور پڑتا ہے۔"},
+{q:"دھکیلنے/کھینچنے کی درست سمت؟",o:["آگے اور پیچھے، اطراف سے نہیں","اطراف سے","اوپر کی طرف","دائرے میں"],a:0,e:"دھکیلنا/کھینچنا جسم کے آگے اور پیچھے کی سمت ہو نہ کہ اطراف سے۔"},
+{q:"ٹیم ہینڈلنگ میں عمل کون چلاتا ہے؟",o:["ایک شخص جو منصوبہ بنا کر قیادت کرے","ہر فرد الگ","سپروائزر دور سے","کوئی نہیں"],a:0,e:"ایک شخص عمل کی منصوبہ بندی و قیادت کرے تاکہ ہم آہنگی رہے۔"},
+{q:"ٹیم لفٹ میں غیر متوازن وزن پر کیا؟",o:["زیادہ طاقتور بھاری سرا اٹھائیں","کمزور بھاری اٹھائیں","اختلاف کے باوجود مساوی تقسیم","صرف ایک سرا اٹھائیں"],a:0,e:"وزن غیر متوازن ہو تو زیادہ طاقتور اراکین بوجھ کا بھاری سرا اٹھائیں۔"},
+{q:"دستی اٹھانے سے پہلے بہترین کیا؟",o:["ممکن ہو تو مشینی مدد استعمال","جلدی اٹھانا","صرف مدد مانگنا","وزن نظرانداز"],a:0,e:"ممکن ہو تو بھاری اشیاء اٹھانے کے لیے مشینی ذرائع استعمال بہتر ہے۔"},
+{q:"مندرجہ ذیل میں سے کون دستی کام کو «خطرناک» بناتا ہے؟",o:["تکرار، زیادہ قوت، بھدی پوزیشن، یا کمپن","ہلکا بوجھ","مختصر دورانیہ","معاون آلہ کی دستیابی"],a:0,e:"کام خطرناک ہے اگر بار بار ہو، زیادہ/اچانک قوت، بھدی پوزیشن، یا کمپن کی نمائش ہو۔"},
+{q:"دھکیلتے وقت ہاتھوں کی درست اونچائی؟",o:["گھٹنے اور کندھے کی اونچائی کے درمیان","سر سے اوپر","پاؤں پر","کوئی فرق نہیں"],a:0,e:"دھکیلتے و کھینچتے وقت قوت اور ہاتھ گھٹنے و کندھے کی اونچائی کے درمیان ہوں۔"},
+{q:"ہینڈلنگ سے پٹھوں کے درد یا علامات پر کیا کریں؟",o:["فوراً سپروائزر کو رپورٹ کریں","نظرانداز کریں","دن کے آخر تک جاری رکھیں","درد کش لے کر جاری رکھیں"],a:0,e:"کارکن کوئی بھی علامات، پٹھوں کے درد، خراب آلات یا غیر محفوظ حالات فوراً اپنے افسر کو رپورٹ کرے۔"}]};
+</script>
+<script>
+I18N.hi={dir:"ltr",name:"हिंदी",optLbl:["क","ख","ग","घ"],
+ui:{appTitle:"मैनुअल हैंडलिंग",appSub:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",
+regTitle:"शुरू करने के लिए पंजीकरण करें",regSub:"मैनुअल हैंडलिंग जागरूकता कार्यक्रम — HSSEBL_001_CO_032",
+fName:"पूरा नाम",fId:"कर्मचारी संख्या",eName:"कृपया पूरा नाम दर्ज करें",eId:"कृपया कर्मचारी संख्या दर्ज करें",start:"शुरू करें",empNo:"कर्मचारी संख्या",
+progT:"आपकी प्रगति",bdLearn:"अध्ययन",bdScen:"परिस्थितियाँ",bdSwa:"उठाने की तकनीक",bdQuiz:"परीक्षा",
+learnT:"आवश्यकताएँ सीखें",learnS:"10 विषय + सुरक्षित उठाने का क्रम",
+scenT:"क्षेत्रीय परिस्थितियाँ",scenS:"साइट पर सुरक्षित निर्णय लें",
+swaT:"उठाने के चरण क्रम में लगाएँ",swaS:"सुरक्षित उठाने की तकनीक क्रम में रखें",
+quizT:"अंतिम परीक्षा",quizS:"10 प्रश्न — प्रत्येक 30 सेकंड",quizLocked:"परीक्षा खोलने हेतु पहले अध्ययन पूरा करें",
+rulesTitle:"मैनुअल हैंडलिंग के विषय",reqT:"✓ मुख्य आवश्यकताएँ",vioT:"✕ उल्लंघन के उदाहरण",swaStepsT:"सुरक्षित उठाने की तकनीक",
+markRead:"पढ़ा हुआ चिह्नित करें",markedRead:"पढ़ लिया ✓",
+scenTitle:"क्षेत्रीय परिस्थितियाँ",scenQ:"सही कार्रवाई क्या है?",scenOf:(a,b)=>`${a}/${b}`,next:"अगला",finish:"समाप्त",
+swaTitle:"उठाने के चरण क्रम में लगाएँ",swaIntro:"तीर बटनों से सुरक्षित मैनुअल उठाने के छह चरणों को भार मूल्यांकन से समायोजन तक सही क्रम में लगाएँ।",
+swaCheck:"क्रम जाँचें",swaOk:"बहुत बढ़िया! क्रम बिल्कुल सही है।",swaNo:"क्रम सही नहीं — हरे चरण सही स्थान पर हैं। पुनः प्रयास करें।",swaRetry:"पुनः प्रयास",
+correctT:"सही उत्तर",wrongT:"गलत उत्तर",timeUp:"समय समाप्त",
+qOf:(a,b)=>`प्रश्न ${a} / ${b}`,nextQ:"अगला प्रश्न",showRes:"परिणाम देखें",
+resLbl:"परिणाम",pass:"उत्तीर्ण ✓",fail:"अनुत्तीर्ण",
+passSub:p=>`बधाई! आप उत्तीर्ण हुए (उत्तीर्ण अंक ${p}%)`,failSub:p=>`उत्तीर्ण अंक ${p}% — कृपया पुनः प्रयास करें`,
+stCorrect:"सही",stWrong:"गलत",stTotal:"कुल प्रश्न",
+certK:"पूर्णता प्रमाणपत्र",certT:"मैनुअल हैंडलिंग",certMeta:(id,p,d)=>`कर्मचारी संख्या: ${id} — परिणाम: ${p}% — ${d}`,
+certSign:"तैयारकर्ता: अशरफ अलहाज — रियाद उपनगर विद्युत विभाग",
+btnDl:"परिणाम डाउनलोड",btnRetake:"पुनः परीक्षा",btnHome:"मुख्य पृष्ठ",
+adminTitle:"एडमिन पैनल",adminH:"प्रशिक्षु डेटा निर्यात",adminP:"डेटा देखने हेतु एडमिन कोड दर्ज करें",
+fCode:"एडमिन कोड",eCode:"कोड गलत है",btnUnlock:"प्रवेश",
+adminData:"प्रशिक्षु रिकॉर्ड",aTotal:"प्रशिक्षु",aPass:"उत्तीर्ण",aAvg:"औसत",
+thName:"नाम",thId:"कर्मचारी संख्या",thScore:"परिणाम",thStatus:"स्थिति",thDate:"दिनांक",
+stPass:"उत्तीर्ण",stFail:"अनुत्तीर्ण",emptyMsg:"अभी तक कोई प्रशिक्षु दर्ज नहीं है।",
+btnCsv:"Excel/CSV डाउनलोड",btnRefresh:"रीफ़्रेश",btnCopy:"डेटा कॉपी करें (CSV)",
+noteStore:"ℹ️ डेटा स्थायी रूप से संग्रहीत और सभी उपयोगकर्ताओं में साझा है।",
+noteMem:"⚠️ स्थायी भंडारण उपलब्ध नहीं — डेटा केवल इस सत्र के लिए।",
+ftSig:"तैयारकर्ता: अशरफ अलहाज",ftOrg:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",ftAdmin:"एडमिन पैनल",
+tNoData:"कोई डेटा नहीं",tCopied:"डेटा कॉपी हुआ",tDl:"फ़ाइल डाउनलोड हुई",tDlRes:"परिणाम डाउनलोड हुआ",tRefresh:"रीफ़्रेश हुआ",
+tLearnDone:"🎉 अध्ययन मॉड्यूल पूर्ण!",tScenDone:"🎯 परिस्थितियाँ पूर्ण!",tSwaDone:"💪 सुरक्षित उठाने की तकनीक में महारत!",tLocked:"पहले अध्ययन मॉड्यूल पूरा करें",
+csvHead:["नाम","कर्मचारी संख्या","परिणाम %","सही","कुल","स्थिति","दिनांक"]},
+rules:[
+{t:"मैनुअल हैंडलिंग क्या है?",s:"इसमें भार उठाना, नीचे रखना, धकेलना, खींचना, हिलाना या ले जाना शामिल है, और इसमें बार-बार गति व महत्वपूर्ण पोज़िशनिंग हो सकती है।",req:["भार, व्यक्ति की क्षमता व फिटनेस और कार्यस्थल से प्रभावित","तीन प्रकार: यंत्रीकरण की मदद से, मैनुअल, व टीम हैंडलिंग","सही विधि चुनने हेतु हर कार्य का आरंभ से पहले मूल्यांकन","उद्देश्य: मस्कुलोस्केलेटल विकार (MSD) रोकना"],vio:["पूर्व मूल्यांकन बिना हैंडलिंग","व्यक्ति की क्षमता व फिटनेस अनदेखा","क्षमता से अधिक वज़न उठाना"]},
+{t:"भूमिकाएँ व ज़िम्मेदारियाँ",s:"निर्धारित भूमिकाएँ सुरक्षित हैंडलिंग सुनिश्चित करती हैं।",req:["प्रबंधन संसाधन, यांत्रिक सहायता व प्रशिक्षण प्रदान करे","पर्यवेक्षक सुरक्षित तरीकों व सहायता उपयोग की निगरानी करें","HSE फॉलो-अप टीम जोखिम मूल्यांकन, ऑडिट व प्रशिक्षण करे","कर्मचारी सही तकनीक अपनाए व लक्षण व खतरे रिपोर्ट करे"],vio:["आवश्यक यांत्रिक सहायता न देना","सुरक्षित तरीकों की निगरानी न करना","लक्षण या खराब उपकरण रिपोर्ट न करना"]},
+{t:"नियंत्रण क्रम",s:"खतरनाक हैंडलिंग से बचें, फिर जोखिम मूल्यांकन, फिर जितना व्यावहारिक हो घटाएँ (ALARP)।",req:["संभव हो तो खतरनाक मैनुअल हैंडलिंग से बचें (पुनर्रचना/सीधी आपूर्ति)","इंजीनियरिंग व प्रतिस्थापन पहले (कन्वेयर, होइस्ट, फोर्कलिफ्ट)","प्रशासनिक नियंत्रण (कम लिफ्ट, जॉब रोटेशन, सहायक उपकरण)","व्यक्तिगत सुरक्षा उपकरण (PPE) केवल अंतिम उपाय के रूप में"],vio:["उच्च नियंत्रण के बजाय PPE पर निर्भरता","हैंडलिंग से बचने के विकल्प अनदेखा","अपरिहार्य कार्यों का मूल्यांकन न करना"]},
+{t:"जोखिम कारक व MSD",s:"मस्कुलोस्केलेटल विकार उत्पन्न करने वाले खतरनाक कार्य पहचाने जाते हैं।",req:["कार्य बार-बार या निरंतर/अचानक बल का हो","बार-बार गति या निरंतर बेढंगी मुद्रा","कंपन (Vibration) के संपर्क में","MSD में: मोच/खिंचाव, पीठ चोट, कार्पल टनल सिंड्रोम"],vio:["खिंचाव या मांसपेशी दर्द के लक्षण अनदेखा","बेढंगी मुद्रा के बावजूद कार्य जारी","पुनरावृत्ति घटाने हेतु कार्य में विविधता न लाना"]},
+{t:"जोखिम मूल्यांकन व (TILE) कारक",s:"हर कार्य का JSA द्वारा चार कारकों को ध्यान में रखते हुए मूल्यांकन।",req:["कार्य (Task): पुनरावृत्ति, बल व मुद्रा","भार (Load): वज़न, आकार व पकड़","पर्यावरण (Environment): स्थान, फर्श, ताप व प्रकाश","व्यक्ति (Individual): फिटनेस व अनुभव; MAC व RAPP उपकरण"],vio:["खतरनाक कार्य औपचारिक मूल्यांकन बिना शुरू","चार जोखिम कारकों में से किसी को अनदेखा","मूल्यांकन दस्तावेज़ व समीक्षा न करना"]},
+{t:"बुनियादी उठाने की तकनीक",s:"हर लिफ्ट ऐसे नियोजित हो कि उठाते समय पीठ न मुड़े।",req:["भार का मूल्यांकन करें व हैंडलिंग से पहले सोचें","स्थिर मुद्रा अपनाएँ व मज़बूत पकड़ लें","टाँगों से उठाएँ व पीठ मोड़ने से बचें","सहजता से चलें, फिर रखें और समायोजित करें"],vio:["घुटने मोड़ने के बजाय पीठ से झुकना","उठाते समय पीठ मोड़ना","अचानक या झटकेदार गति"]},
+{t:"सही नीचे रखने की तकनीक",s:"उठाने से नीचे रखना बेहतर है, पर स्वयं को अधिक ज़ोर न दें।",req:["घुटने मोड़ें ताकि टाँग की मांसपेशियाँ वज़न सँभालें","धीरे नीचे रखें; भार गिराएँ नहीं","अचानक गति से बचें","साथी के साथ कार्य में एक ही समय नीचे रखें"],vio:["भार नीचे रखने के बजाय गिराना","अचानक गति से नीचे रखना","नीचे रखते समय साथी से समन्वय न करना"]},
+{t:"धकेलना व खींचना",s:"भार धकेलते या खींचते समय अच्छी शारीरिक यांत्रिकी का उपयोग करें।",req:["पेट कसें, घुटने मोड़ें, पीठ व कलाइयाँ सीधी","भार हिलाने हेतु टाँगें व शरीर का वज़न उपयोग","हाथ पोर व कंधे की ऊँचाई के बीच","आगे/पीछे धकेलें या खींचें, बगल से नहीं; धकेलना बेहतर"],vio:["धकेलना संभव हो तो खींचना","बगल से धकेलना/खींचना","पीठ से भार हिलाना न कि टाँगों से"]},
+{t:"टीम हैंडलिंग",s:"एक व्यक्ति संचालन की योजना व नेतृत्व करे।",req:["टीम की गति व सभी की भार तक पहुँच हेतु पर्याप्त स्थान","वज़न वितरण; अधिक बलवान भारी सिरा उठाएँ","कठिन भार हेतु पर्याप्त हैंडहोल्ड या सहायक उपकरण","लिफ्ट से पहले व दौरान गति समन्वय व संचार"],vio:["बिना नेता या समन्वय के टीम लिफ्ट","भार का असमान वितरण","टीम सदस्यों के बीच संचार का अभाव"]},
+{t:"यंत्रीकरण, प्रशिक्षण व निगरानी",s:"यंत्रीकरण को प्राथमिकता, प्रशिक्षण व नियंत्रणों की आवधिक समीक्षा सहित।",req:["मैनुअल हैंडलिंग से बचने हेतु कन्वेयर, फोर्कलिफ्ट व होइस्ट","कर्मचारियों को सुरक्षित तकनीक व उपकरण उपयोग का प्रशिक्षण","किसी बदलाव या नए खतरे पर नियंत्रण समीक्षा","लक्षण व चोटें रिपोर्ट व KPI निगरानी"],vio:["बिना प्रशिक्षण यांत्रिक उपकरण उपयोग","बदलाव के बाद नियंत्रण समीक्षा न करना","चोटें रिपोर्ट करने में लापरवाही"]}],
+swa:{t:"सुरक्षित उठाने की तकनीक",s:"हर मैनुअल लिफ्ट भार मूल्यांकन से समायोजन तक व्यवस्थित क्रम से गुज़रती है ताकि चोट से बचा जाए।",
+steps:["भार का मूल्यांकन — हैंडलिंग व उठाने से पहले सोचें","स्थिर मुद्रा — पैर अलग व संतुलित","मज़बूत पकड़ — भार को सुरक्षित पकड़ें","टाँगों से उठाएँ — और पीठ मोड़ने से बचें","सहजता से चलें — भार शरीर के पास रखें","रखें फिर समायोजित करें — भार नीचे रखकर स्थिति ठीक करें"]},
+scen:[
+{t:"एक कर्मचारी ज़मीन से भारी डिब्बा पीठ से झुककर व टाँगें सीधी रखकर उठाना चाहता है।",o:["रोकें व घुटने मोड़ने, पीठ सीधी रखने व टाँगों से उठाने का मार्गदर्शन करें","अनुमति दें क्योंकि आदत है","उसी तरह उठाने में मदद करें","जल्दी पूरा करने दें"],a:0,e:"घुटने मोड़कर टाँग की मांसपेशियाँ उपयोग करें व पीठ सीधी रखें; पीठ से झुकने से बचें ताकि पीठ की चोट न हो।"},
+{t:"एक भारी भार ट्रॉली/फोर्कलिफ्ट से हिलाया जा सकता है पर कर्मचारी मैनुअल उठाने पर अड़ा है।",o:["खतरनाक मैनुअल हैंडलिंग से बचने हेतु यांत्रिक उपकरण उपयोग करें","मैनुअल उठाएँ क्योंकि तेज़ है","केवल दो हाथों में बाँटें","दूसरे के साथ मैनुअल उठाएँ"],a:0,e:"क्रम में पहला विकल्प संभव हो तो यंत्रीकरण व सहायक उपकरणों से मैनुअल हैंडलिंग से बचना है।"},
+{t:"एक कर्मचारी भार उठाकर धड़ (पीठ) को मोड़कर बगल की मेज़ पर रखता है।",o:["मोड़ने से बचें, दिशा बदलने हेतु पैर हिलाएँ व सहजता से चलें","जल्दी मोड़कर पूरा करें","केवल कमर से मोड़ें","अनुमति दें क्योंकि भार हल्का है"],a:0,e:"उठाए भार के साथ पीठ मोड़ने से बचें; दिशा पैर हिलाकर बदलें, धड़ मोड़कर नहीं।"},
+{t:"एक टीम बड़ा भार उठाती है, कोई योजना या समन्वय नहीं और वज़न असमान है।",o:["एक व्यक्ति योजना बनाकर नेतृत्व करे, वज़न वितरण व अधिक बलवान भारी सिरा उठाए, और समन्वय","समय बचाने हेतु तुरंत उठाएँ","हर व्यक्ति अपनी मर्ज़ी से उठाए","भार यादृच्छिक बाँटें"],a:0,e:"टीम हैंडलिंग में एक व्यक्ति योजना बनाकर नेतृत्व करे, वज़न वितरण, समन्वय व लिफ्ट से पहले व दौरान संचार आवश्यक।"},
+{t:"एक कर्मचारी भार बगल से धकेलता व कभी खींचता है जबकि आगे धकेला जा सकता है।",o:["आगे/पीछे धकेलें (बगल से नहीं), धकेलने को प्राथमिकता, हाथ पोर व कंधे के बीच","जारी रखें, तरीका काम कर रहा है","हमेशा खींचें क्योंकि आसान है","बगल से अधिक ज़ोर से धकेलें"],a:0,e:"धकेलना खींचने से बेहतर, आगे/पीछे दिशा में न कि बगल से, व हाथ पोर व कंधे की ऊँचाई के बीच।"}],
+bank:[
+{q:"मैनुअल हैंडलिंग नियंत्रण क्रम में पहला विकल्प?",o:["खतरनाक मैनुअल हैंडलिंग से बचना","PPE उपयोग","कार्यों की संख्या घटाना","केवल प्रशिक्षण"],a:0,e:"पहला कदम संभव हो तो खतरनाक मैनुअल हैंडलिंग से बचना, फिर मूल्यांकन, फिर कमी है।"},
+{q:"हैंडलिंग में PPE कब उपयोग होती है?",o:["केवल अंतिम उपाय के रूप में","पहले विकल्प के रूप में","हमेशा नियंत्रण के बजाय","कभी नहीं"],a:0,e:"PPE केवल अंतिम उपाय के रूप में तब उपयोग होती है जब अन्य नियंत्रण पर्याप्त सुरक्षा न दें।"},
+{q:"MSD का अर्थ?",o:["मस्कुलोस्केलेटल विकार","सुरक्षा प्रबंधन प्रणाली","भार मूल्यांकन उपकरण","सुरक्षा उपकरण"],a:0,e:"MSD का अर्थ मस्कुलोस्केलेटल विकार जैसे मोच, पीठ चोट व कार्पल टनल सिंड्रोम।"},
+{q:"मैनुअल हैंडलिंग के चार जोखिम कारक (TILE)?",o:["कार्य, भार, पर्यावरण, व्यक्ति","समय, स्थान, उपकरण, वेतन","वज़न, रंग, आकार, आकृति","गति, बल, लंबाई, चौड़ाई"],a:0,e:"TILE कारक: कार्य (Task), भार (Load), पर्यावरण (Environment), व व्यक्ति क्षमता (Individual)।"},
+{q:"उठाते समय किससे बचना चाहिए?",o:["पीठ मोड़ना","घुटने मोड़ना","मज़बूत पकड़","सहज गति"],a:0,e:"लिफ्ट ऐसे नियोजित हो कि उठाते समय पीठ न मुड़े।"},
+{q:"ज़मीन से भार उठाने का सही तरीका?",o:["घुटने मोड़कर टाँगों से उठाना","पीठ से झुकना","कमर से मोड़ना","एक बाँह से उठाना"],a:0,e:"घुटने मोड़ें ताकि टाँग की मांसपेशियाँ वज़न सँभालें व पीठ सीधी रहे।"},
+{q:"भार हिलाते समय कौन बेहतर?",o:["धकेलना खींचने से बेहतर","खींचना धकेलने से बेहतर","कोई अंतर नहीं","ले जाना हमेशा बेहतर"],a:0,e:"संभव हो तो धकेलना खींचने से बेहतर क्योंकि शरीर पर कम ज़ोर पड़ता है।"},
+{q:"धकेलने/खींचने की सही दिशा?",o:["आगे व पीछे, बगल से नहीं","बगल से","ऊपर की ओर","गोल में"],a:0,e:"धकेलना/खींचना शरीर के आगे व पीछे की दिशा में हो न कि बगल से।"},
+{q:"टीम हैंडलिंग में संचालन कौन चलाता है?",o:["एक व्यक्ति जो योजना बनाकर नेतृत्व करे","हर व्यक्ति अलग","पर्यवेक्षक दूर से","कोई नहीं"],a:0,e:"एक व्यक्ति संचालन की योजना व नेतृत्व करे ताकि समन्वय रहे।"},
+{q:"टीम लिफ्ट में असमान वज़न पर क्या?",o:["अधिक बलवान भारी सिरा उठाएँ","कमज़ोर भारी उठाएँ","अंतर के बावजूद समान बाँटें","केवल एक सिरा उठाएँ"],a:0,e:"वज़न असमान हो तो अधिक बलवान सदस्य भार का भारी सिरा उठाएँ।"},
+{q:"मैनुअल उठाने से पहले सबसे अच्छा क्या?",o:["संभव हो तो यांत्रिक सहायता उपयोग","जल्दी उठाना","केवल मदद माँगना","वज़न अनदेखा"],a:0,e:"संभव हो तो भारी वस्तुएँ उठाने हेतु यांत्रिक साधन उपयोग बेहतर है।"},
+{q:"निम्न में से कौन मैनुअल कार्य को 'खतरनाक' बनाता है?",o:["पुनरावृत्ति, उच्च बल, बेढंगी मुद्रा, या कंपन","हल्का भार","अल्प अवधि","सहायक उपकरण उपलब्धता"],a:0,e:"कार्य खतरनाक है यदि बार-बार हो, उच्च/अचानक बल, बेढंगी मुद्रा, या कंपन का संपर्क हो।"},
+{q:"धकेलते समय हाथों की सही ऊँचाई?",o:["पोर व कंधे की ऊँचाई के बीच","सिर से ऊपर","पैरों पर","कोई फ़र्क नहीं"],a:0,e:"धकेलते व खींचते समय बल व हाथ पोर व कंधे की ऊँचाई के बीच हों।"},
+{q:"हैंडलिंग से मांसपेशी दर्द या लक्षण पर क्या करें?",o:["तुरंत पर्यवेक्षक को रिपोर्ट करें","अनदेखा करें","दिन के अंत तक जारी रखें","दर्दनिवारक लेकर जारी रखें"],a:0,e:"कर्मचारी कोई भी लक्षण, मांसपेशी दर्द, खराब उपकरण या असुरक्षित स्थिति तुरंत अपने अधिकारी को रिपोर्ट करे।"}]};
+</script>
+<script>
+I18N.bn={dir:"ltr",name:"বাংলা",optLbl:["ক","খ","গ","ঘ"],
+ui:{appTitle:"ম্যানুয়াল হ্যান্ডলিং",appSub:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",
+regTitle:"শুরু করতে নিবন্ধন করুন",regSub:"ম্যানুয়াল হ্যান্ডলিং সচেতনতা কর্মসূচি — HSSEBL_001_CO_032",
+fName:"পূর্ণ নাম",fId:"কর্মচারী নম্বর",eName:"অনুগ্রহ করে পূর্ণ নাম লিখুন",eId:"অনুগ্রহ করে কর্মচারী নম্বর লিখুন",start:"শুরু করুন",empNo:"কর্মচারী নম্বর",
+progT:"আপনার অগ্রগতি",bdLearn:"শেখা",bdScen:"পরিস্থিতি",bdSwa:"তোলার কৌশল",bdQuiz:"পরীক্ষা",
+learnT:"প্রয়োজনীয়তা শিখুন",learnS:"১০টি বিষয় + নিরাপদ তোলার ক্রম",
+scenT:"মাঠপর্যায়ের পরিস্থিতি",scenS:"সাইটে নিরাপদ সিদ্ধান্ত নিন",
+swaT:"তোলার ধাপ সাজান",swaS:"নিরাপদ তোলার কৌশল ক্রমে সাজান",
+quizT:"চূড়ান্ত পরীক্ষা",quizS:"১০টি প্রশ্ন — প্রতিটি ৩০ সেকেন্ড",quizLocked:"পরীক্ষা খুলতে আগে শেখা সম্পন্ন করুন",
+rulesTitle:"ম্যানুয়াল হ্যান্ডলিং বিষয়সমূহ",reqT:"✓ মূল প্রয়োজনীয়তা",vioT:"✕ লঙ্ঘনের উদাহরণ",swaStepsT:"নিরাপদ তোলার কৌশল",
+markRead:"পঠিত চিহ্নিত করুন",markedRead:"পঠিত ✓",
+scenTitle:"মাঠপর্যায়ের পরিস্থিতি",scenQ:"সঠিক পদক্ষেপ কোনটি?",scenOf:(a,b)=>`${a}/${b}`,next:"পরবর্তী",finish:"সমাপ্ত",
+swaTitle:"তোলার ধাপ সাজান",swaIntro:"তীর বোতাম ব্যবহার করে নিরাপদ ম্যানুয়াল তোলার ছয়টি ধাপ ভার মূল্যায়ন থেকে সমন্বয় পর্যন্ত সঠিক ক্রমে সাজান।",
+swaCheck:"ক্রম যাচাই করুন",swaOk:"চমৎকার! ক্রম একদম সঠিক।",swaNo:"ক্রম সঠিক নয় — সবুজ ধাপগুলো সঠিক স্থানে আছে। আবার চেষ্টা করুন।",swaRetry:"আবার চেষ্টা",
+correctT:"সঠিক উত্তর",wrongT:"ভুল উত্তর",timeUp:"সময় শেষ",
+qOf:(a,b)=>`প্রশ্ন ${a} / ${b}`,nextQ:"পরবর্তী প্রশ্ন",showRes:"ফলাফল দেখুন",
+resLbl:"ফলাফল",pass:"উত্তীর্ণ ✓",fail:"অনুত্তীর্ণ",
+passSub:p=>`অভিনন্দন! আপনি উত্তীর্ণ (পাস নম্বর ${p}%)`,failSub:p=>`পাস নম্বর ${p}% — আবার চেষ্টা করুন`,
+stCorrect:"সঠিক",stWrong:"ভুল",stTotal:"মোট প্রশ্ন",
+certK:"সমাপ্তি সনদ",certT:"ম্যানুয়াল হ্যান্ডলিং",certMeta:(id,p,d)=>`কর্মচারী নম্বর: ${id} — ফলাফল: ${p}% — ${d}`,
+certSign:"প্রস্তুতকারক: আশরাফ আলহাজ — রিয়াদ শহরতলি বিদ্যুৎ বিভাগ",
+btnDl:"ফলাফল ডাউনলোড",btnRetake:"পুনরায় পরীক্ষা",btnHome:"মূল পাতা",
+adminTitle:"অ্যাডমিন প্যানেল",adminH:"প্রশিক্ষণার্থীদের তথ্য",adminP:"তথ্য দেখতে অ্যাডমিন কোড লিখুন",
+fCode:"অ্যাডমিন কোড",eCode:"কোড সঠিক নয়",btnUnlock:"প্রবেশ",
+adminData:"প্রশিক্ষণার্থীদের রেকর্ড",aTotal:"প্রশিক্ষণার্থী",aPass:"উত্তীর্ণ",aAvg:"গড়",
+thName:"নাম",thId:"কর্মচারী নম্বর",thScore:"ফলাফল",thStatus:"অবস্থা",thDate:"তারিখ",
+stPass:"উত্তীর্ণ",stFail:"অনুত্তীর্ণ",emptyMsg:"এখনো কোনো প্রশিক্ষণার্থী নিবন্ধিত হয়নি।",
+btnCsv:"Excel/CSV ডাউনলোড",btnRefresh:"রিফ্রেশ",btnCopy:"ডেটা কপি করুন (CSV)",
+noteStore:"ℹ️ ডেটা স্থায়ীভাবে সংরক্ষিত ও সকল ব্যবহারকারীর মধ্যে ভাগ করা।",
+noteMem:"⚠️ স্থায়ী সংরক্ষণ সম্ভব নয় — ডেটা শুধু এই সেশনের জন্য।",
+ftSig:"প্রস্তুতকারক: আশরাফ আলহাজ",ftOrg:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",ftAdmin:"অ্যাডমিন প্যানেল",
+tNoData:"কোনো ডেটা নেই",tCopied:"ডেটা কপি হয়েছে",tDl:"ফাইল ডাউনলোড হয়েছে",tDlRes:"ফলাফল ডাউনলোড হয়েছে",tRefresh:"রিফ্রেশ হয়েছে",
+tLearnDone:"🎉 শেখার ধাপ সম্পন্ন!",tScenDone:"🎯 পরিস্থিতি সম্পন্ন!",tSwaDone:"💪 নিরাপদ তোলার কৌশলে দক্ষতা অর্জন!",tLocked:"আগে শেখার ধাপ সম্পন্ন করুন",
+csvHead:["নাম","কর্মচারী নম্বর","ফলাফল %","সঠিক","মোট","অবস্থা","তারিখ"]},
+rules:[
+{t:"ম্যানুয়াল হ্যান্ডলিং কী?",s:"এতে ভার তোলা, নামানো, ঠেলা, টানা, সরানো বা বহন করা অন্তর্ভুক্ত, এবং এতে পুনরাবৃত্ত নড়াচড়া ও গুরুত্বপূর্ণ অবস্থান থাকতে পারে।",req:["ভার, ব্যক্তির সক্ষমতা ও ফিটনেস এবং কর্মস্থল দ্বারা প্রভাবিত","তিন ধরন: যন্ত্রায়ণের সাহায্যে, ম্যানুয়াল, ও দলগত হ্যান্ডলিং","সঠিক পদ্ধতি বাছাইয়ে প্রতিটি কাজ শুরুর আগে মূল্যায়ন","লক্ষ্য: পেশি-অস্থি ব্যাধি (MSD) প্রতিরোধ"],vio:["পূর্ব মূল্যায়ন ছাড়া হ্যান্ডলিং","ব্যক্তির সক্ষমতা ও ফিটনেস উপেক্ষা","সক্ষমতার বেশি ওজন তোলা"]},
+{t:"ভূমিকা ও দায়িত্ব",s:"নির্দিষ্ট ভূমিকা নিরাপদ হ্যান্ডলিং নিশ্চিত করে।",req:["ব্যবস্থাপনা সম্পদ, যান্ত্রিক সহায়তা ও প্রশিক্ষণ প্রদান করে","সুপারভাইজার নিরাপদ পদ্ধতি ও সহায়তা ব্যবহার তদারকি করে","HSE ফলো-আপ দল ঝুঁকি মূল্যায়ন, অডিট ও প্রশিক্ষণ করে","কর্মী সঠিক কৌশল প্রয়োগ ও লক্ষণ ও ঝুঁকি রিপোর্ট করে"],vio:["প্রয়োজনীয় যান্ত্রিক সহায়তা না দেওয়া","নিরাপদ পদ্ধতি তদারকি না করা","লক্ষণ বা ত্রুটিপূর্ণ সরঞ্জাম রিপোর্ট না করা"]},
+{t:"নিয়ন্ত্রণ ক্রম",s:"বিপজ্জনক হ্যান্ডলিং এড়ান, তারপর ঝুঁকি মূল্যায়ন, তারপর যতটা বাস্তবসম্মত কমান (ALARP)।",req:["সম্ভব হলে বিপজ্জনক ম্যানুয়াল হ্যান্ডলিং এড়ান (পুনঃনকশা/সরাসরি সরবরাহ)","প্রকৌশল ও প্রতিস্থাপন প্রথমে (কনভেয়র, হোইস্ট, ফর্কলিফট)","প্রশাসনিক নিয়ন্ত্রণ (কম লিফট, জব রোটেশন, সহায়ক)","ব্যক্তিগত সুরক্ষা সরঞ্জাম (PPE) শুধু শেষ উপায় হিসেবে"],vio:["উচ্চ নিয়ন্ত্রণের বদলে PPE-তে নির্ভরতা","হ্যান্ডলিং এড়ানোর বিকল্প উপেক্ষা","অনিবার্য কাজ মূল্যায়ন না করা"]},
+{t:"ঝুঁকি কারক ও MSD",s:"পেশি-অস্থি ব্যাধি সৃষ্টিকারী বিপজ্জনক কাজ শনাক্ত করা হয়।",req:["কাজ পুনরাবৃত্ত বা ধারাবাহিক/আকস্মিক বলের","পুনরাবৃত্ত নড়াচড়া বা ধারাবাহিক বেঢপ ভঙ্গি","কম্পনের (Vibration) সংস্পর্শ","MSD-তে: মচকানো/টান, পিঠের আঘাত, কার্পাল টানেল সিনড্রোম"],vio:["টান বা পেশি ব্যথার লক্ষণ উপেক্ষা","বেঢপ ভঙ্গি সত্ত্বেও কাজ চালানো","পুনরাবৃত্তি কমাতে কাজে বৈচিত্র্য না আনা"]},
+{t:"ঝুঁকি মূল্যায়ন ও (TILE) কারক",s:"প্রতিটি কাজ JSA-র মাধ্যমে চারটি কারক বিবেচনায় মূল্যায়িত হয়।",req:["কাজ (Task): পুনরাবৃত্তি, বল ও ভঙ্গি","ভার (Load): ওজন, আকার ও গ্রিপ","পরিবেশ (Environment): স্থান, মেঝে, তাপ ও আলো","ব্যক্তি (Individual): ফিটনেস ও অভিজ্ঞতা; MAC ও RAPP সরঞ্জাম"],vio:["বিপজ্জনক কাজ আনুষ্ঠানিক মূল্যায়ন ছাড়া শুরু","চার ঝুঁকি কারকের একটি উপেক্ষা","মূল্যায়ন নথিভুক্ত ও পর্যালোচনা না করা"]},
+{t:"মৌলিক তোলার কৌশল",s:"প্রতিটি লিফট এমনভাবে পরিকল্পিত যেন তোলার সময় পিঠ না মোচড়ায়।",req:["ভার মূল্যায়ন করুন ও হ্যান্ডলিংয়ের আগে ভাবুন","স্থিতিশীল অবস্থান নিন ও দৃঢ় গ্রিপ নিন","পা দিয়ে তুলুন ও পিঠ মোচড়ানো এড়ান","মসৃণভাবে চলুন, তারপর রাখুন ও সমন্বয় করুন"],vio:["হাঁটু ভাঁজের বদলে পিঠ থেকে ঝোঁকা","তোলার সময় পিঠ মোচড়ানো","আকস্মিক বা ঝাঁকুনি নড়াচড়া"]},
+{t:"সঠিক নামানোর কৌশল",s:"তোলার চেয়ে নামানো ভালো, তবে অতিরিক্ত চাপ দেবেন না।",req:["হাঁটু ভাঁজ করুন যাতে পায়ের পেশি ওজন বহন করে","ধীরে নামান; ভার ফেলবেন না","আকস্মিক নড়াচড়া এড়ান","সঙ্গীর সাথে কাজে একই সময়ে নামান"],vio:["ভার নামানোর বদলে ফেলা","আকস্মিক নড়াচড়ায় নামানো","নামানোর সময় সঙ্গীর সাথে সমন্বয় না করা"]},
+{t:"ঠেলা ও টানা",s:"ভার ঠেলা বা টানার সময় ভালো দেহ-যান্ত্রিকতা ব্যবহার করুন।",req:["পেট শক্ত করুন, হাঁটু ভাঁজ করুন, পিঠ ও কব্জি সোজা","ভার সরাতে পা ও দেহের ওজন ব্যবহার","হাত আঙুলের গাঁট ও কাঁধের উচ্চতার মাঝে","সামনে/পিছনে ঠেলুন বা টানুন, পাশ থেকে নয়; ঠেলা ভালো"],vio:["ঠেলা সম্ভব হলে টানা","পাশ থেকে ঠেলা/টানা","পিঠ দিয়ে ভার সরানো, পা দিয়ে নয়"]},
+{t:"দলগত হ্যান্ডলিং",s:"একজন ব্যক্তি অপারেশন পরিকল্পনা ও নেতৃত্ব দেয়।",req:["দলের নড়াচড়া ও সবার ভার পর্যন্ত পৌঁছাতে যথেষ্ট স্থান","ওজন বণ্টন; শক্তিশালীরা ভারী প্রান্ত তোলে","কঠিন ভারের জন্য যথেষ্ট হ্যান্ডহোল্ড বা সহায়ক","লিফটের আগে ও চলাকালে নড়াচড়া সমন্বয় ও যোগাযোগ"],vio:["নেতা বা সমন্বয় ছাড়া দলগত লিফট","ভারের অসম বণ্টন","দল সদস্যদের মধ্যে যোগাযোগের অভাব"]},
+{t:"যন্ত্রায়ণ, প্রশিক্ষণ ও পর্যবেক্ষণ",s:"যন্ত্রায়ণকে অগ্রাধিকার, প্রশিক্ষণ ও নিয়ন্ত্রণের পর্যায়ক্রমিক পর্যালোচনাসহ।",req:["ম্যানুয়াল হ্যান্ডলিং এড়াতে কনভেয়র, ফর্কলিফট ও হোইস্ট","কর্মীদের নিরাপদ কৌশল ও সরঞ্জাম ব্যবহারের প্রশিক্ষণ","যেকোনো পরিবর্তন বা নতুন ঝুঁকিতে নিয়ন্ত্রণ পর্যালোচনা","লক্ষণ ও আঘাত রিপোর্ট ও KPI পর্যবেক্ষণ"],vio:["প্রশিক্ষণ ছাড়া যান্ত্রিক সরঞ্জাম ব্যবহার","পরিবর্তনের পর নিয়ন্ত্রণ পর্যালোচনা না করা","আঘাত রিপোর্টে অবহেলা"]}],
+swa:{t:"নিরাপদ তোলার কৌশল",s:"প্রতিটি ম্যানুয়াল লিফট ভার মূল্যায়ন থেকে সমন্বয় পর্যন্ত সুসংগঠিত ক্রমে যায় যাতে আঘাত এড়ানো যায়।",
+steps:["ভার মূল্যায়ন — হ্যান্ডলিং ও তোলার আগে ভাবুন","স্থিতিশীল অবস্থান — পা আলাদা ও ভারসাম্য","দৃঢ় গ্রিপ — ভার নিরাপদে ধরুন","পা দিয়ে তুলুন — এবং পিঠ মোচড়ানো এড়ান","মসৃণভাবে চলুন — ভার দেহের কাছে রাখুন","রাখুন তারপর সমন্বয় — ভার নামিয়ে অবস্থান ঠিক করুন"]},
+scen:[
+{t:"একজন কর্মী মাটি থেকে ভারী বাক্স পিঠ থেকে ঝুঁকে ও পা সোজা রেখে তুলতে চান।",o:["থামান ও হাঁটু ভাঁজ, পিঠ সোজা রাখা ও পা দিয়ে তোলার নির্দেশ দিন","অনুমতি দিন কারণ অভ্যাস","একইভাবে তুলতে সাহায্য করুন","দ্রুত শেষ করতে দিন"],a:0,e:"হাঁটু ভাঁজ করে পায়ের পেশি ব্যবহার করুন ও পিঠ সোজা রাখুন; পিঠ থেকে ঝোঁকা এড়ান যাতে পিঠের আঘাত না হয়।"},
+{t:"একটি ভারী ভার ট্রলি/ফর্কলিফটে সরানো যায় কিন্তু কর্মী ম্যানুয়াল তোলায় অনড়।",o:["বিপজ্জনক ম্যানুয়াল হ্যান্ডলিং এড়াতে যান্ত্রিক সরঞ্জাম ব্যবহার করুন","ম্যানুয়াল তুলুন কারণ দ্রুত","শুধু দুই হাতে ভাগ করুন","অন্যের সাথে ম্যানুয়াল তুলুন"],a:0,e:"ক্রমে প্রথম বিকল্প সম্ভব হলে যন্ত্রায়ণ ও সহায়ক দিয়ে ম্যানুয়াল হ্যান্ডলিং এড়ানো।"},
+{t:"একজন কর্মী ভার তুলে ধড় (পিঠ) মোচড়ে পাশের টেবিলে রাখেন।",o:["মোচড়ানো এড়ান, দিক বদলাতে পা সরান ও মসৃণভাবে চলুন","দ্রুত মোচড়ে শেষ করুন","শুধু কোমর থেকে মোচড়ান","অনুমতি দিন কারণ ভার হালকা"],a:0,e:"তোলা ভারসহ পিঠ মোচড়ানো এড়ান; দিক পা সরিয়ে বদলান, ধড় মোচড়ে নয়।"},
+{t:"একটি দল বড় ভার তোলে, কেউ পরিকল্পনা বা সমন্বয় করছে না এবং ওজন অসম।",o:["একজন পরিকল্পনা করে নেতৃত্ব দিক, ওজন বণ্টন ও শক্তিশালীরা ভারী প্রান্ত তুলুক, ও সমন্বয়","সময় বাঁচাতে সঙ্গে সঙ্গে তুলুন","প্রত্যেকে ইচ্ছেমতো তুলুক","ভার এলোমেলো ভাগ করুন"],a:0,e:"দলগত হ্যান্ডলিংয়ে একজন পরিকল্পনা করে নেতৃত্ব দেয়, ওজন বণ্টন, সমন্বয় ও লিফটের আগে ও চলাকালে যোগাযোগ আবশ্যক।"},
+{t:"একজন কর্মী ভার পাশ থেকে ঠেলেন ও মাঝে মাঝে টানেন যদিও সামনে ঠেলা যায়।",o:["সামনে/পিছনে ঠেলুন (পাশ থেকে নয়), ঠেলাকে অগ্রাধিকার, হাত আঙুলের গাঁট ও কাঁধের মাঝে","চালিয়ে যান, পদ্ধতি কাজ করছে","সর্বদা টানুন কারণ সহজ","পাশ থেকে জোরে ঠেলুন"],a:0,e:"ঠেলা টানার চেয়ে ভালো, সামনে/পিছনে দিকে পাশ থেকে নয়, এবং হাত আঙুলের গাঁট ও কাঁধের উচ্চতার মাঝে।"}],
+bank:[
+{q:"ম্যানুয়াল হ্যান্ডলিং নিয়ন্ত্রণ ক্রমে প্রথম বিকল্প?",o:["বিপজ্জনক ম্যানুয়াল হ্যান্ডলিং এড়ানো","PPE ব্যবহার","কাজের সংখ্যা কমানো","শুধু প্রশিক্ষণ"],a:0,e:"প্রথম ধাপ সম্ভব হলে বিপজ্জনক ম্যানুয়াল হ্যান্ডলিং এড়ানো, তারপর মূল্যায়ন, তারপর হ্রাস।"},
+{q:"হ্যান্ডলিংয়ে PPE কখন ব্যবহৃত হয়?",o:["শুধু শেষ উপায় হিসেবে","প্রথম বিকল্প হিসেবে","সর্বদা নিয়ন্ত্রণের বদলে","কখনো নয়"],a:0,e:"PPE শুধু শেষ উপায় হিসেবে তখন ব্যবহৃত হয় যখন অন্য নিয়ন্ত্রণ পর্যাপ্ত সুরক্ষা দেয় না।"},
+{q:"MSD-এর অর্থ কী?",o:["পেশি-অস্থি ব্যাধি","নিরাপত্তা ব্যবস্থাপনা ব্যবস্থা","ভার মূল্যায়ন সরঞ্জাম","সুরক্ষা সরঞ্জাম"],a:0,e:"MSD মানে পেশি-অস্থি ব্যাধি যেমন মচকানো, পিঠের আঘাত ও কার্পাল টানেল সিনড্রোম।"},
+{q:"ম্যানুয়াল হ্যান্ডলিংয়ের চার ঝুঁকি কারক (TILE)?",o:["কাজ, ভার, পরিবেশ, ব্যক্তি","সময়, স্থান, সরঞ্জাম, বেতন","ওজন, রং, আকার, আকৃতি","গতি, বল, দৈর্ঘ্য, প্রস্থ"],a:0,e:"TILE কারক: কাজ (Task), ভার (Load), পরিবেশ (Environment), ও ব্যক্তি সক্ষমতা (Individual)।"},
+{q:"তোলার সময় কী এড়াতে হবে?",o:["পিঠ মোচড়ানো","হাঁটু ভাঁজ","দৃঢ় গ্রিপ","মসৃণ নড়াচড়া"],a:0,e:"লিফট এমনভাবে পরিকল্পিত যেন তোলার সময় পিঠ না মোচড়ায়।"},
+{q:"মাটি থেকে ভার তোলার সঠিক উপায়?",o:["হাঁটু ভাঁজ করে পা দিয়ে তোলা","পিঠ থেকে ঝোঁকা","কোমর থেকে মোচড়ানো","এক হাতে তোলা"],a:0,e:"হাঁটু ভাঁজ করুন যাতে পায়ের পেশি ওজন বহন করে ও পিঠ সোজা থাকে।"},
+{q:"ভার সরানোর সময় কোনটি ভালো?",o:["ঠেলা টানার চেয়ে ভালো","টানা ঠেলার চেয়ে ভালো","কোনো পার্থক্য নেই","বহন সর্বদা ভালো"],a:0,e:"সম্ভব হলে ঠেলা টানার চেয়ে ভালো কারণ দেহে কম চাপ পড়ে।"},
+{q:"ঠেলা/টানার সঠিক দিক?",o:["সামনে ও পিছনে, পাশ থেকে নয়","পাশ থেকে","উপরের দিকে","বৃত্তাকারে"],a:0,e:"ঠেলা/টানা দেহের সামনে ও পিছনে দিকে হবে, পাশ থেকে নয়।"},
+{q:"দলগত হ্যান্ডলিংয়ে অপারেশন কে চালায়?",o:["একজন যিনি পরিকল্পনা করে নেতৃত্ব দেন","প্রত্যেকে আলাদা","সুপারভাইজার দূর থেকে","কেউ নয়"],a:0,e:"একজন ব্যক্তি অপারেশন পরিকল্পনা ও নেতৃত্ব দেবেন যাতে সমন্বয় থাকে।"},
+{q:"দলগত লিফটে অসম ওজনে কী করবেন?",o:["শক্তিশালীরা ভারী প্রান্ত তুলবে","দুর্বলরা ভারী তুলবে","পার্থক্য সত্ত্বেও সমান ভাগ","শুধু এক প্রান্ত তুলবে"],a:0,e:"ওজন অসম হলে শক্তিশালী সদস্যরা ভারের ভারী প্রান্ত তুলবে।"},
+{q:"ম্যানুয়াল তোলার আগে সবচেয়ে ভালো কী?",o:["সম্ভব হলে যান্ত্রিক সহায়তা ব্যবহার","দ্রুত তোলা","শুধু সাহায্য চাওয়া","ওজন উপেক্ষা"],a:0,e:"সম্ভব হলে ভারী বস্তু তুলতে যান্ত্রিক উপায় ব্যবহার ভালো।"},
+{q:"নিচের কোনটি ম্যানুয়াল কাজকে 'বিপজ্জনক' করে?",o:["পুনরাবৃত্তি, উচ্চ বল, বেঢপ ভঙ্গি, বা কম্পন","হালকা ভার","স্বল্প সময়","সহায়ক সরঞ্জাম উপলব্ধতা"],a:0,e:"কাজ বিপজ্জনক যদি পুনরাবৃত্ত হয়, উচ্চ/আকস্মিক বল, বেঢপ ভঙ্গি, বা কম্পনের সংস্পর্শ থাকে।"},
+{q:"ঠেলার সময় হাতের সঠিক উচ্চতা?",o:["আঙুলের গাঁট ও কাঁধের উচ্চতার মাঝে","মাথার উপরে","পায়ে","কোনো পার্থক্য নেই"],a:0,e:"ঠেলা ও টানার সময় বল ও হাত আঙুলের গাঁট ও কাঁধের উচ্চতার মাঝে থাকবে।"},
+{q:"হ্যান্ডলিং থেকে পেশি ব্যথা বা লক্ষণে কী করবেন?",o:["সঙ্গে সঙ্গে সুপারভাইজারকে রিপোর্ট করুন","উপেক্ষা করুন","দিন শেষ পর্যন্ত চালিয়ে যান","ব্যথানাশক নিয়ে চালিয়ে যান"],a:0,e:"কর্মী যেকোনো লক্ষণ, পেশি ব্যথা, ত্রুটিপূর্ণ সরঞ্জাম বা অনিরাপদ অবস্থা সঙ্গে সঙ্গে তার ঊর্ধ্বতনকে রিপোর্ট করবে।"}]};
+</script>
+<script>
+Object.keys(I18N).forEach(k=>{const u=I18N[k].ui;u.progLbl=u.progT;u.quizHint=u.quizLocked;});
+const st={read:new Set(),scenDone:false,swaDone:false,quizDone:false};
+function T(){return I18N[LANG];}
+const RULE_COUNT=11;
+function learnDone(){return st.read.size>=RULE_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.swaDone;}
+function updateProgress(){
+  let p=(st.read.size/RULE_COUNT)*40;
+  if(st.scenDone)p+=20; if(st.swaDone)p+=15; if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%"; $("#prog-pct").textContent=num(p)+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-swa").classList.toggle("done",st.swaDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=num(st.read.size)+"/"+num(RULE_COUNT);
+}
+function applyLang(l){
+  LANG=l;const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.body.setAttribute("data-lang",l);
+  $("#lang-cur").textContent=t.name;
+  document.querySelectorAll(".lang-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t.ui[k]==="string")el.textContent=t.ui[k];});
+  buildRules();buildSWA();
+  if(currentUser)$("#w-id").textContent=t.ui.empNo+": "+currentUser.id;
+  if(!$("#scr-quiz").classList.contains("hidden"))renderQ(true);
+  if(!$("#scr-scen").classList.contains("hidden"))renderScen(true);
+  if(!$("#scr-result").classList.contains("hidden"))renderResultTexts();
+  if(!$("#scr-admin").classList.contains("hidden"))renderAdmin();
+  updateProgress();
+  try{localStorage.setItem("mh_lang",l);}catch(e){}
+}
+$("#lang-btn").addEventListener("click",e=>{e.stopPropagation();$("#lang-menu").classList.toggle("open");});
+document.addEventListener("click",()=>$("#lang-menu").classList.remove("open"));
+document.querySelectorAll(".lang-item").forEach(b=>b.addEventListener("click",()=>{applyLang(b.dataset.lang);$("#lang-menu").classList.remove("open");}));
+function buildRules(){
+  const t=T(),wrap=$("#rules-list");let h="";
+  const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  t.rules.forEach((r,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="rule${rd?" read":""}"><div class="rule-head" data-rule>
+      <div class="rule-num">${rd?"✓":num(i+1)}</div><div class="rule-ico">${ICONS[i]}</div>
+      <div class="rule-ttl">${r.t}</div>
+      <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="rule-body"><div class="rule-inner">
+      <div class="stmt">${r.s}</div>
+      <div class="lst-ttl req">${t.ui.reqT}</div><ul class="tick req">${r.req.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lst-ttl vio">${t.ui.vioT}</div><ul class="tick vio">${r.vio.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${CHK}${rd?t.ui.markedRead:t.ui.markRead}</button>
+    </div></div></div>`;
+  });
+  const si=10,srd=st.read.has(si);
+  h+=`<div class="rule${srd?" read":""}"><div class="rule-head" data-rule>
+    <div class="rule-num" style="${srd?'':'background:var(--orange)'}">${srd?"✓":"!"}</div>
+    <div class="rule-ico" style="background:#fdf0e3;color:var(--orange)">${ICO_STOP}</div>
+    <div class="rule-ttl">${t.swa.t}</div>
+    <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div><div class="rule-body"><div class="rule-inner">
+    <div class="stmt" style="border-color:var(--orange);background:#fff7ec;color:#8a5a14">${t.swa.s}</div>
+    <div class="lst-ttl req" style="color:var(--navy)">${t.ui.swaStepsT}</div>
+    <ul class="tick req">${t.swa.steps.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <button class="read-btn${srd?" done":""}" data-read="${si}">${CHK}${srd?t.ui.markedRead:t.ui.markRead}</button>
+  </div></div></div>`;
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-rule]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".rule.open").forEach(o=>{o.classList.remove("open");o.querySelector(".rule-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildRules();updateProgress();
+    if(finished){toast(T().ui.tLearnDone);burst();}
+  }));
+}
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(keep){
+  const t=T(),item=t.scen[sc.i];
+  if(!keep)sc.answered=false;
+  $("#scen-mini").textContent=t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-bar").style.width=((sc.i+1)/t.scen.length*100)+"%";
+  $("#scen-ico").innerHTML=`<span style="font-size:26px">${SCEN_ICO[sc.i%SCEN_ICO.length]}</span>`;
+  document.querySelector(".scen-img").style.background=SCEN_BG[sc.i%SCEN_BG.length];
+  $("#scen-tag").textContent=t.ui.scenT+" "+t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-title").textContent=t.rules[[5,9,5,8,7][sc.i]].t;
+  $("#scen-q").textContent=item.t+" — "+t.ui.scenQ;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===t.scen.length-1?t.ui.finish:t.ui.next;
+}
+function pickScen(pos){
+  if(sc.answered)return;sc.answered=true;
+  const t=T(),item=t.scen[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+t.ui.wrongT}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  const t=T();
+  if(sc.i<t.scen.length-1){sc.i++;renderScen();}
+  else{ if(!st.scenDone){st.scenDone=true;updateProgress();toast(t.ui.tScenDone);burst();} setTimeout(()=>show("home"),600); }
+});
+let swaOrder=[];
+function buildSWA(){
+  const t=T();
+  $("#swa-intro").textContent=t.ui.swaIntro;
+  if(swaOrder.length!==t.swa.steps.length){ do{swaOrder=shuffle([0,1,2,3,4,5]);}while(swaOrder.every((v,i)=>v===i)); }
+  renderSWA();
+}
+function renderSWA(marks){
+  const t=T(),list=$("#order-list");if(!list)return;list.innerHTML="";
+  const UP='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  swaOrder.forEach((si,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(si===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${num(pos+1)}</span><span style="flex:1">${t.swa.steps[si]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>${UP}</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===swaOrder.length-1?"disabled":""}>${DN}</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[swaOrder[i-1],swaOrder[i]]=[swaOrder[i],swaOrder[i-1]];renderSWA();$("#swa-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[swaOrder[i+1],swaOrder[i]]=[swaOrder[i],swaOrder[i+1]];renderSWA();$("#swa-exp").className="explain";}));
+}
+$("#swa-check").addEventListener("click",()=>{
+  const t=T(),ok=swaOrder.every((v,i)=>v===i);
+  renderSWA(true);
+  const e=$("#swa-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.swaOk:"✕ "+t.ui.swaNo}</b>`;
+  if(ok&&!st.swaDone){st.swaDone=true;updateProgress();toast(t.ui.tSwaDone);burst();setTimeout(()=>show("home"),1700);}
+});
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const bank=T().bank;
+  const idxs=shuffle(bank.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,bank.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(bank[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(keep){
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi];
+  if(!keep){quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;}
+  $("#qcount").textContent=t.ui.qOf(quiz.idx+1,quiz.set.length);
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").textContent=src.q;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?t.ui.showRes:t.ui.nextQ;
+  const e=$("#q-exp");
+  if(quiz.answered){
+    mark(quiz.picked);
+    const ok=quiz.picked===it.cp;
+    e.className="explain show "+(ok?"ok":"no");
+    e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(quiz.picked===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+    $("#btn-next").classList.remove("hidden");
+    clearInterval(quiz.timer);$("#tnum").textContent=num(Math.max(quiz.left,0));
+  }else{
+    e.className="explain";e.innerHTML="";
+    $("#btn-next").classList.add("hidden");
+    startTimer(keep);
+  }
+}
+function startTimer(resume){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  if(!resume)quiz.left=SEC_PER_Q;
+  tEl.classList.toggle("warn",quiz.left<=10);nEl.textContent=num(quiz.left);
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=num(Math.max(quiz.left,0));
+    if(quiz.left<=10)tEl.classList.add("warn");
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(p===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{ if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz(); });
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+  saveParticipant({name:currentUser.name,id:currentUser.id,score:pct,correct:quiz.correct,total,passed,date:ds,ts:Date.now()});
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  $("#r-pct").textContent=num(r.pct)+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=num(r.correct);
+  $("#r-wrong").textContent=num(r.wrong);
+  $("#r-total").textContent=num(r.total);
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?t.ui.pass:t.ui.fail;
+  $("#r-sub").textContent=r.passed?t.ui.passSub(PASS_MARK):t.ui.failSub(PASS_MARK);
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=t.ui.certMeta(currentUser.id,r.pct,r.date);
+  const cs=$("#ct-sign");if(cs)cs.textContent=t.ui.certSign;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+const KEY="mh_rsed:";let mem={};
+const hasStore=(typeof window!=="undefined"&&window.storage&&typeof window.storage.set==="function");
+async function saveParticipant(rec){
+  const k=KEY+rec.id;
+  try{if(hasStore)await window.storage.set(k,JSON.stringify(rec),true);else mem[k]=rec;}catch(e){mem[k]=rec;}
+}
+async function loadParticipants(){
+  let l=[];
+  try{
+    if(hasStore){
+      const res=await window.storage.list(KEY,true);const keys=(res&&res.keys)||[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)l.push(JSON.parse(r.value));}catch(e){}}
+    }else l=Object.values(mem);
+  }catch(e){l=Object.values(mem);}
+  l.sort((a,b)=>(b.ts||0)-(a.ts||0));return l;
+}
+async function renderAdmin(){
+  const t=T(),list=await loadParticipants(),tb=$("#tbody");tb.innerHTML="";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const pass=list.filter(r=>r.passed).length;
+  const avg=list.length?Math.round(list.reduce((s,r)=>s+(r.score||0),0)/list.length):0;
+  $("#a-total").textContent=num(list.length);$("#a-pass").textContent=num(pass);$("#a-avg").textContent=num(avg)+"%";
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${num(r.score)}%</td><td class="${r.passed?'pass':'fail'}">${r.passed?t.ui.stPass:t.ui.stFail}</td><td>${esc(r.date||'')}</td>`;
+    tb.appendChild(tr);
+  });
+  const rows=list.map(r=>[r.name,r.id,r.score,r.correct,r.total,r.passed?t.ui.stPass:t.ui.stFail,r.date]);
+  const csv=[t.ui.csvHead,...rows].map(row=>row.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const out=$("#csv-out");if(out)out.value=list.length?csv:"";
+  window._csv=csv;window._cnt=list.length;
+  const nt=$("#store-note");if(nt)nt.textContent=hasStore?t.ui.noteStore:t.ui.noteMem;
+}
+function dlCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{
+    const b=new Blob(["﻿"+window._csv],{type:"text/csv;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="MH_RSED_trainees.csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDl);
+  }catch(e){toast(t.ui.tNoData);}
+}
+async function cpCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{await navigator.clipboard.writeText(window._csv);toast(t.ui.tCopied);}
+  catch(e){const ta=$("#csv-out");if(ta){ta.select();document.execCommand("copy");}toast(t.ui.tCopied);}
+}
+function dlResult(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  const txt=`${t.ui.certK} — ${t.ui.certT}\n${t.ui.ftOrg}\nHSSEBL_001_CO_032\n\n${t.ui.fName}: ${currentUser.name}\n${t.ui.empNo}: ${currentUser.id}\n${t.ui.resLbl}: ${r.pct}%\n${t.ui.stCorrect}: ${r.correct}/${r.total}\n${r.passed?t.ui.stPass:t.ui.stFail}\n${r.date}\n\n${t.ui.ftSig}`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`MH_result_${currentUser.id}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDlRes);
+  }catch(e){try{navigator.clipboard.writeText(txt);toast(t.ui.tCopied);}catch(_){}}
+}
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim(),id=$("#f-id").value.trim();
+  let ok=true;
+  $("#e-name").classList.toggle("show",!nm);if(!nm)ok=false;
+  $("#e-id").classList.toggle("show",!id);if(!id)ok=false;
+  if(!ok)return;
+  currentUser={name:nm,id};
+  $("#w-name").textContent=nm;
+  $("#w-id").textContent=T().ui.empNo+": "+id;
+  $("#ava").textContent=nm[0]||"?";
+  updateProgress();show("home");
+});
+["f-name","f-id"].forEach(i=>$("#"+i).addEventListener("input",()=>$("#e-"+i.split("-")[1]).classList.remove("show")));
+$("#f-id").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-swa").addEventListener("click",()=>{buildSWA();$("#swa-exp").className="explain";show("swa");});
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast(T().ui.tLocked);return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+$("#open-admin").addEventListener("click",()=>{$("#f-code").value="";$("#e-code").classList.remove("show");show("admin-gate");});
+$("#btn-unlock").addEventListener("click",()=>{ if($("#f-code").value.trim()===ADMIN_CODE){show("admin");renderAdmin();} else $("#e-code").classList.add("show"); });
+$("#f-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-unlock").click();});
+$("#admin-back").addEventListener("click",()=>show(currentUser?"home":"reg"));
+$("#btn-csv").addEventListener("click",dlCSV);
+const bc=$("#btn-copy");if(bc)bc.addEventListener("click",cpCSV);
+$("#btn-refresh").addEventListener("click",()=>{renderAdmin();toast(T().ui.tRefresh);});
+let sl="ar";try{sl=localStorage.getItem("mh_lang")||"ar";}catch(e){}
+applyLang(I18N[sl]?sl:"ar");
+show("reg");
+</script>
+</body>
+</html>

@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>القص واللحام — إدارة كهرباء ضواحي الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --amber:#d99100;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px;
+    --f-body:'Tajawal',system-ui,sans-serif;
+    --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  body[data-lang="en"]{--f-body:'Noto Sans',system-ui,sans-serif;--f-head:'Noto Sans',sans-serif}
+  body[data-lang="ur"]{--f-body:'Noto Nastaliq Urdu','Tajawal',serif;--f-head:'Noto Nastaliq Urdu','Cairo',serif;line-height:2}
+  body[data-lang="hi"]{--f-body:'Noto Sans Devanagari',sans-serif;--f-head:'Noto Sans Devanagari',sans-serif}
+  body[data-lang="bn"]{--f-body:'Noto Sans Bengali',sans-serif;--f-head:'Noto Sans Bengali',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo svg{display:block}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:16px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+  .lang-wrap{position:relative;flex:0 0 auto}
+  .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-family:var(--f-body);font-size:13px;font-weight:700}
+  .lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;display:none;z-index:50}
+  .lang-menu.open{display:block;animation:fade .2s ease}
+  .lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:start}
+  .lang-item:hover{background:#f1f6fd}
+  .lang-item .flag{font-size:17px}
+  .lang-item .chk{margin-inline-start:auto;color:var(--blue);opacity:0}
+  .lang-item.active .chk{opacity:1}
+  .lang-item.active{background:#eaf3ff;font-weight:700}
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:22px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn-green{background:linear-gradient(135deg,#178a52,#26a866);color:#fff;box-shadow:0 6px 18px rgba(30,142,90,.28)}
+  .btn-sm{padding:11px 14px;font-size:14px;width:auto}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track > i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.swa{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  .menu-card:disabled .chev{display:none}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .rule.read{border-color:#bfe5cf}
+  .rule-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .rule-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto;position:relative}
+  .rule.read .rule-num{background:var(--green)}
+  .rule-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+  .rule-ttl{flex:1;font-weight:800;font-size:15px;color:var(--ink);line-height:1.35;font-family:var(--f-head)}
+  .rule-tog{color:#9fb1c9;transition:.25s}
+  .rule.open .rule-tog{transform:rotate(180deg);color:var(--blue)}
+  .rule-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .rule-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:14px}
+  .lst-ttl{font-weight:800;font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .lst-ttl.req{color:var(--green)} .lst-ttl.vio{color:var(--red)}
+  ul.tick{list-style:none;margin:0 0 14px;padding:0}
+  ul.tick li{position:relative;padding-inline-start:22px;font-size:13.5px;margin-bottom:7px;color:#33425a}
+  ul.tick li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%}
+  ul.tick.req li::before{background:var(--green)}
+  ul.tick.vio li::before{background:var(--red)}
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .qcount{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px}
+  .timer{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)}
+  .timer.warn{border-color:var(--red);color:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{50%{background:#fdeceb}}
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+  .qtext{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.6}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13.5px;margin:2px 0 14px;line-height:1.6;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:14px;line-height:1.6}
+  .swa-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
+  .order-item:hover{border-color:#bcd4f6}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.picked{border-color:var(--blue);background:#f3f8ff}
+  .order-item.picked .oi-n{background:var(--blue);color:#fff}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:18px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+  .lock-box{text-align:center;padding:8px}
+  .lock-ico{width:64px;height:64px;border-radius:18px;background:#fdf0e3;color:var(--orange);display:grid;place-items:center;margin:6px auto 14px}
+  .admin-stats{display:flex;gap:10px;margin-bottom:14px}
+  .ad-stat{flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:13px 10px;text-align:center}
+  .ad-stat .n{font-family:var(--f-head);font-weight:800;font-size:22px}
+  .ad-stat .k{font-size:11px;opacity:.85}
+  .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:440px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-family:var(--f-head);position:sticky;top:0}
+  td.pass{color:var(--green);font-weight:700} td.fail{color:var(--red);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13.5px}
+  .csv-out{width:100%;height:110px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-family:monospace;font-size:11.5px;background:#f9fbfe;resize:vertical;direction:ltr;text-align:left}
+  .note{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+  .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9fb1c9;font-size:11.5px;background:none;border:none;cursor:pointer;font-family:inherit}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:0;z-index:60;pointer-events:none;border-radius:2px}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="ar">
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#fff" opacity=".10"/>
+          <path d="M11 25c-2-7 4-13 11-12 4 .6 6 3 6 3" stroke="#0B7EF1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 15c2 7-4 13-11 12-4-.6-6-3-6-3" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28.5" cy="13.5" r="2.4" fill="#F58220"/>
+        </svg>
+      </div>
+      <div class="bar-titles">
+        <div class="t1" data-i="appTitle">القص واللحام</div>
+        <div class="t2" data-i="appSub">إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-label="Language">
+          🌍 <span id="lang-cur">عربي</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-item" data-lang="ar"><span class="flag">🇸🇦</span> العربية <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="en"><span class="flag">🇬🇧</span> English <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="ur"><span class="flag">🇵🇰</span> اردو <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="hi"><span class="flag">🇮🇳</span> हिंदी <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="bn"><span class="flag">🇧🇩</span> বাংলা <span class="chk">✓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+  <main id="main">
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7-4.3-7-10a7 7 0 0114 0c0 5.7-7 10-7 10z" stroke="#fff" stroke-width="1.7"/>
+            <path d="M9 12l2 2 4-4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 data-i="regTitle">سجّل بياناتك للبدء</h2>
+        <p class="sub" data-i="regSub">برنامج التوعية بالقص واللحام — HSSEBL_001_CO_026</p>
+        <div class="field">
+          <label for="f-name" data-i="fName">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name" data-i="eName">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <div class="field">
+          <label for="f-id" data-i="fId">الرقم الوظيفي</label>
+          <input type="text" id="f-id" inputmode="numeric" autocomplete="off">
+          <div class="err" id="e-id" data-i="eId">الرجاء إدخال الرقم الوظيفي</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span data-i="start">ابدأ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div>
+            <div class="nm" id="w-name">—</div>
+            <div class="id" id="w-id">—</div>
+          </div>
+        </div>
+        <div class="prog-label"><span data-i="progLbl">تقدّم التدريب</span><span id="prog-pct">٠٪</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 014 17.5v-12z" stroke="#fff" stroke-width="1.7"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5A1.5 1.5 0 0020 17.5v-12z" stroke="#fff" stroke-width="1.7"/></svg></div>
+          <div><div class="mc-t" data-i="learnT">تعلّم المتطلبات</div><div class="mc-s" data-i="learnS">عشرة مواضيع + تسلسل العمل الساخن</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="scenT">مواقف تطبيقية</div><div class="mc-s" data-i="scenS">اتخذ القرار الآمن في مواقف واقعية</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-swa">
+          <div class="menu-ico swa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="swaT">ترتيب تسلسل العمل الساخن</div><div class="mc-s" data-i="swaS">رتّب خطوات العمل الساخن الآمن</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div><div class="mc-t" data-i="quizT">الاختبار النهائي</div><div class="mc-s" data-i="quizS">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="lock-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden" data-i="quizHint">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="rulesTitle">مواضيع القص واللحام</h2>
+        <span class="mini-prog" id="learn-mini">٠/١١</span>
+      </div>
+      <div id="rules-list"></div>
+    </section>
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="scenTitle">مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">١/٥</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:20%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico"></div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">—</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q">—</div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-swa" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="swaTitle">ترتيب تسلسل العمل الساخن</h2>
+      </div>
+      <div class="swa-intro" id="swa-intro">—</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="swa-check"><span data-i="swaCheck">تحقّق من الترتيب</span></button>
+      <div class="explain" id="swa-exp" style="margin-top:12px"></div>
+    </section>
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">—</span>
+        <span class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="qtext" id="qtext">—</h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl" data-i="resLbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k" data-i="stCorrect">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k" data-i="stWrong">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k" data-i="stTotal">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k" data-i="certK">شهادة إتمام</div>
+        <div class="ct-t" data-i="certT">القص واللحام</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign" id="ct-sign">—</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnDl">تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRetake">أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span data-i="btnHome">الرئيسية</span></button>
+      </div>
+    </section>
+    <section id="scr-admin-gate" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminTitle">لوحة المشرف</h2>
+      </div>
+      <div class="card pad lock-box">
+        <div class="lock-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3 style="margin:0 0 4px;color:var(--navy)" data-i="adminH">سحب بيانات المتدربين</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 18px" data-i="adminP">أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس</p>
+        <div class="field" style="text-align:start">
+          <label for="f-code" data-i="fCode">رمز المشرف</label>
+          <input type="text" id="f-code" placeholder="••••••••" autocomplete="off">
+          <div class="err" id="e-code" data-i="eCode">الرمز غير صحيح</div>
+        </div>
+        <button class="btn btn-primary" id="btn-unlock"><span data-i="btnUnlock">دخول</span></button>
+      </div>
+    </section>
+    <section id="scr-admin" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="admin-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminData">بيانات المتدربين</h2>
+      </div>
+      <div class="admin-stats">
+        <div class="ad-stat"><div class="n" id="a-total">0</div><div class="k" data-i="aTotal">إجمالي المتدربين</div></div>
+        <div class="ad-stat"><div class="n" id="a-pass">0</div><div class="k" data-i="aPass">اجتازوا</div></div>
+        <div class="ad-stat"><div class="n" id="a-avg">0%</div><div class="k" data-i="aAvg">متوسط النتيجة</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-i="thName">الاسم</th><th data-i="thId">الرقم الوظيفي</th>
+            <th data-i="thScore">النتيجة</th><th data-i="thStatus">الحالة</th><th data-i="thDate">التاريخ</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty" data-i="emptyMsg">لا يوجد متدربون مسجّلون حتى الآن.</div>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" id="btn-csv" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnCsv">تنزيل Excel/CSV</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRefresh">تحديث</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-copy" style="width:100%;margin-top:10px"><span data-i="btnCopy">نسخ البيانات (CSV)</span></button>
+      <textarea class="csv-out" id="csv-out" readonly></textarea>
+      <div class="note" id="store-note"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="sig" data-i="ftSig">إعداد: أشرف الحاج</div>
+    <div class="org" data-i="ftOrg">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">HSSEBL_001_CO_026 — v1.0</div>
+    <button class="admin-link" id="open-admin">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i="ftAdmin">لوحة المشرف</span>
+    </button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30, ADMIN_CODE="RSED-2026";
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","swa","quiz","result","admin-gate","admin"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let LANG="ar", currentUser=null;
+const DIG={ar:"٠١٢٣٤٥٦٧٨٩",ur:"۰۱۲۳۴۵۶۷۸۹",hi:"0123456789",bn:"0123456789",en:"0123456789"};
+const num=n=>String(n).replace(/[0-9]/g,d=>DIG[LANG][d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sv(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const ICONS=[
+ sv('<path d="M12 3c1 3 4 4 4 8a4 4 0 01-8 0c0-2 1-3 2-4 .5 1.5 1.5 2 2 1 0-2-1-4 0-5z"/><path d="M12 15v6"/>'),
+ sv('<circle cx="9" cy="8" r="3"/><path d="M4 20a5 5 0 0110 0"/><circle cx="17" cy="9" r="2"/><path d="M14.5 20a4 4 0 016.5-3"/>'),
+ sv('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),
+ sv('<path d="M12 2c1 4 5 5 5 9a5 5 0 01-10 0c0-2 1-3 2-4 .5 1.5 1.5 2 2 1 0-2-1-4 1-6z"/>'),
+ sv('<path d="M12 3c1 3 4 4 4 8a4 4 0 01-8 0c0-2 1-3 2-4 .5 1.5 1.5 2 2 1z"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/>'),
+ sv('<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'),
+ sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'),
+ sv('<path d="M4 12c2-4 6-4 8 0s6 4 8 0M4 18c2-4 6-4 8 0s6 4 8 0M4 6c2-4 6-4 8 0s6 4 8 0"/>'),
+ sv('<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M11 3V1h2v2M12 7v4"/>'),
+ sv('<path d="M4 5h16v14H4z"/><path d="M4 9h16M8 13h8M8 16h5"/>')
+];
+const ICO_STOP=sv('<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>');
+const SCEN_ICO=['🔥','🚒','🌬️','🛢️','⚡'];
+const SCEN_BG=['linear-gradient(135deg,#c8362e,#e8695f)','linear-gradient(135deg,#e8731a,#f5a14e)','linear-gradient(135deg,#0b7ef1,#4aa8ff)','linear-gradient(135deg,#16294f,#3b5687)','linear-gradient(135deg,#8a5a14,#c58a3a)'];
+const I18N={};
+I18N.ar={dir:"rtl",name:"عربي",optLbl:["أ","ب","ج","د"],
+ui:{appTitle:"القص واللحام",appSub:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",
+regTitle:"سجّل بياناتك للبدء",regSub:"برنامج التوعية بالقص واللحام — HSSEBL_001_CO_026",
+fName:"الاسم الكامل",fId:"الرقم الوظيفي",eName:"الرجاء إدخال الاسم الكامل",eId:"الرجاء إدخال الرقم الوظيفي",start:"ابدأ",empNo:"الرقم الوظيفي",
+progT:"تقدّمك في البرنامج",bdLearn:"التعلّم",bdScen:"المواقف",bdSwa:"العمل الساخن",bdQuiz:"الاختبار",
+learnT:"تعلّم المتطلبات",learnS:"عشرة مواضيع + تسلسل العمل الساخن",
+scenT:"المواقف التطبيقية",scenS:"اتخذ القرار الآمن في الميدان",
+swaT:"ترتيب تسلسل العمل الساخن",swaS:"رتّب خطوات العمل الساخن الآمن",
+quizT:"الاختبار النهائي",quizS:"١٠ أسئلة — ٣٠ ثانية لكل سؤال",quizLocked:"أكمل التعلّم أولاً لفتح الاختبار",
+rulesTitle:"مواضيع القص واللحام",reqT:"✓ المتطلبات الأساسية",vioT:"✕ أمثلة على المخالفات",swaStepsT:"خطوات العمل الساخن الآمن",
+markRead:"وضع علامة: تمّت القراءة",markedRead:"تمّت القراءة ✓",
+scenTitle:"المواقف التطبيقية",scenQ:"ما التصرّف الصحيح؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"التالي",finish:"إنهاء",
+swaTitle:"ترتيب تسلسل العمل الساخن",swaIntro:"رتّب خطوات العمل الساخن الآمن الست بالترتيب الصحيح من تحديد النطاق حتى الإغلاق باستخدام أسهم التحريك.",
+swaCheck:"تحقّق من الترتيب",swaOk:"ممتاز! الترتيب صحيح تماماً.",swaNo:"الترتيب غير صحيح — الخطوات الخضراء في مكانها الصحيح. أعد المحاولة.",swaRetry:"أعد المحاولة",
+correctT:"إجابة صحيحة",wrongT:"إجابة خاطئة",timeUp:"انتهى الوقت",
+qOf:(a,b)=>`السؤال ${num(a)} من ${num(b)}`,nextQ:"السؤال التالي",showRes:"عرض النتيجة",
+resLbl:"النتيجة",pass:"ناجح ✓",fail:"لم يجتز",
+passSub:p=>`أحسنت! اجتزت الاختبار (حد النجاح ${num(p)}٪)`,failSub:p=>`حد النجاح ${num(p)}٪ — يُرجى إعادة المحاولة`,
+stCorrect:"إجابة صحيحة",stWrong:"إجابة خاطئة",stTotal:"إجمالي الأسئلة",
+certK:"شهادة إتمام",certT:"القص واللحام",certMeta:(id,p,d)=>`الرقم الوظيفي: ${id} — النتيجة: ${num(p)}٪ — ${d}`,
+certSign:"إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض",
+btnDl:"تحميل النتيجة",btnRetake:"أعد الاختبار",btnHome:"الرئيسية",
+adminTitle:"لوحة المشرف",adminH:"سحب بيانات المتدربين",adminP:"أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس",
+fCode:"رمز المشرف",eCode:"الرمز غير صحيح",btnUnlock:"دخول",
+adminData:"بيانات المتدربين",aTotal:"المتدربون",aPass:"اجتازوا",aAvg:"المتوسط",
+thName:"الاسم",thId:"الرقم الوظيفي",thScore:"النتيجة",thStatus:"الحالة",thDate:"التاريخ",
+stPass:"اجتاز",stFail:"لم يجتز",emptyMsg:"لا يوجد متدربون مسجّلون حتى الآن.",
+btnCsv:"تنزيل Excel/CSV",btnRefresh:"تحديث",btnCopy:"نسخ البيانات (CSV)",
+noteStore:"ℹ️ البيانات محفوظة بشكل دائم ومشتركة بين جميع مستخدمي التطبيق.",
+noteMem:"⚠️ التخزين الدائم غير متاح هنا — البيانات لهذه الجلسة فقط.",
+ftSig:"إعداد: أشرف الحاج",ftOrg:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",ftAdmin:"لوحة المشرف",
+tNoData:"لا توجد بيانات",tCopied:"تم نسخ البيانات",tDl:"تم تنزيل الملف",tDlRes:"تم تحميل النتيجة",tRefresh:"تم التحديث",
+tLearnDone:"🎉 أكملت وحدة التعلّم!",tScenDone:"🎯 أكملت المواقف التطبيقية!",tSwaDone:"🔥 أتقنت تسلسل العمل الساخن الآمن!",tLocked:"أكمل وحدة التعلّم أولاً",
+csvHead:["الاسم","الرقم الوظيفي","النسبة %","صحيحة","إجمالي","الحالة","التاريخ"]},
+rules:[
+{t:"تحديد أعمال القص واللحام (العمل الساخن)",s:"القص واللحام أعمال «ساخنة» تنتج حرارة وشرراً، وتُنفَّذ فقط بعد استكشاف البدائل الممكنة.",req:["تُنفَّذ في منطقة مخصصة أو منطقة تتطلب تصريحاً","القص: أكسجين (أوكسي-أسيتيلين)، قوس كهربائي، جلخ، بلازما","اللحام: SMAW، TIG، MIG، FCAW، SAW","تحديد نطاق العمل بدقة قبل البدء"],vio:["البدء دون استكشاف بدائل أكثر أماناً","العمل الساخن خارج منطقة مخصصة دون تصريح","عدم تحديد نطاق العمل"]},
+{t:"الأدوار والمسؤوليات",s:"أدوار حرجة للسلامة تضمن تنفيذ العمل الساخن بأمان.",req:["سلطة المنطقة تتحقق من تصريح العمل الساخن وتحدد مدته","مُصدر التصريح يفحص الموقع ويعزل الطاقة ويختبر الأجواء","مستلم التصريح يعبّئ قائمة الفحص ويوقف عند الخطر","اللحّامون والقطّاعون معتمدون، ومراقب الحريق حاضر"],vio:["إسناد اللحام لأفراد غير معتمدين","بدء العمل دون فحص مشترك للموقع","غياب مراقب الحريق"]},
+{t:"تصريح العمل الساخن وتقييم المخاطر",s:"يُصدَر تصريح عمل ساخن مع تقييم مخاطر واختبار للأجواء.",req:["تصريح عمل ساخن (Hot Work Permit) + JSA + قائمة فحص","اختبار الغازات القابلة للاشتعال والسامة (SF6، H2S، الهيدروكربونات)","لا عمل في بيئة غنية بالأكسجين (تركيز > ٢٣.٥٪)","لا عمل في أجواء أكسجينها أقل من ١٩.٥٪"],vio:["العمل دون تصريح عمل ساخن","العمل في بيئة غنية بالأكسجين","تجاهل اختبار الأجواء"]},
+{t:"مخاطر الحريق والانفجار",s:"تنشأ من الشرر والحرارة والمواد القابلة للاشتعال ونظام الغاز.",req:["عزل مصادر الوقود عن مصادر الاشتعال","تهوية جيدة لمنع تراكم الأبخرة القابلة للاشتعال","مراقبة مستمرة للحد الأدنى للاشتعال (LEL)","أسطوانات الغاز المضغوط بعيدة عن منطقة اللحام"],vio:["اللحام قرب مواد قابلة للاشتعال دون إزالتها","خراطيم غاز تالفة أو صمامات مفتوحة","تراكم الأبخرة دون تهوية"]},
+{t:"الوقاية من الحريق ومراقب الحريق",s:"تُهيَّأ المنطقة وتُراقَب أثناء العمل وبعده.",req:["كنس المواد القابلة للاشتعال ضمن نصف قطر ٣٥ قدم (١٠.٧م)","حواجز/بطانيات مقاومة للحريق لحماية المواد التي يتعذّر إزالتها","مراقب حريق حاضر باستمرار ومعدات إطفاء جاهزة","المراقبة ٣٠ دقيقة بعد انتهاء العمل لمنع الاشتعال البطيء"],vio:["البدء دون كنس/حماية المواد القابلة للاشتعال","مغادرة مراقب الحريق فور انتهاء العمل","غياب معدات الإطفاء"]},
+{t:"المخاطر الكهربائية",s:"تنشأ من ملامسة القطب أو الأجزاء الحية أو المعدات غير المؤرّضة.",req:["حامل قطب معزول بالكامل وقفازات لحام جافة","توصيل ماكينة اللحام بدائرة محمية بقاطع تسرّب (RCD) وتأريض سليم","فحص المعدات قبل الاستخدام (مفاتيح، كابلات، عزل)","تجنّب العمل في الأماكن الرطبة أو المبتلّة"],vio:["استخدام حامل قطب تالف أو غير معزول","العمل في بيئة رطبة أو الاتّكاء على المعدن","ماكينة دون تأريض أو حماية تسرّب"]},
+{t:"الإشعاع والأبخرة والغازات",s:"يصدر عن القوس إشعاع، ويصدر عن اللحام أبخرة وغازات خطرة.",req:["حواجز وشاشات غير قابلة للاشتعال ولافتات تحذير من الإشعاع","مرشحات (Filter shades) للعين وحماية الجلد المكشوف","الوعي بأبخرة اللحام: قد تسبب حمى أبخرة المعادن","معالجة الكروم السداسي (مسرطن) بتهوية وحماية إضافية"],vio:["اللحام دون حماية من إشعاع القوس (عين القوس)","استنشاق الأبخرة دون تهوية أو حماية تنفسية","العمل على أسطح مطلية بالرصاص دون احتياطات"]},
+{t:"التهوية والأماكن المحصورة",s:"تُوفَّر تهوية كافية لإبقاء الأبخرة والأكسجين ضمن الحدود الآمنة.",req:["تهوية ميكانيكية عند مساحة < ٢٨٣م³ لكل لحّام أو ارتفاع < ١٦ قدم أو مكان محصور","معدل تهوية نحو ٢٠٠٠ قدم³/دقيقة لكل لحّام","شفط موضعي (LEV) قرب مصدر الأبخرة","أجهزة تنفس بالهواء عند لحام الرصاص والكادميوم والبريليوم في مكان مغلق"],vio:["اللحام في مكان محصور دون تهوية أو حماية تنفسية","إعادة تدوير الأبخرة المسحوبة إلى مناطق العمل","انخفاض الأكسجين تحت ١٩.٥٪"]},
+{t:"أسطوانات الغاز",s:"تُخزَّن وتُنقَل وتُشغَّل الأسطوانات بأمان.",req:["تخزين قائم في أماكن مهواة بعيداً عن الحرارة والمواد القابلة للاشتعال","إغلاق الصمامات وتركيب أغطية الحماية عند عدم الاستخدام","النقل بعربة مخصصة؛ ولا تُدحرَج أو تُسقَط أو تُجرّ","تركيب مانعات ارتداد اللهب (Flashback) على مخارج المنظّمات ومداخل الشعلة"],vio:["دحرجة أو جرّ الأسطوانة أو تخزينها على جانبها","وضع الأسطوانات قرب مصدر حرارة أو اللحام","غياب مانعات الارتداد أو صمامات منع الرجوع"]},
+{t:"معدات الوقاية والتدريب",s:"معدات وقاية مناسبة ولحّامون معتمدون ومدرّبون.",req:["خوذة لحام بمرشّح مناسب لحماية العين من الإشعاع","قفازات لحام وملابس تغطي الجلد المكشوف وأحذية معزولة","حماية سمع عند تجاوز ٨٥ ديسيبل (لنوبة ٨ ساعات)","لحّامون معتمدون من الشركة أو طرف ثالث معتمد"],vio:["اللحام دون خوذة أو بمرشّح غير مناسب","عدم حماية السمع في البيئة الصاخبة","إسناد العمل لغير المعتمدين"]}],
+swa:{t:"تسلسل العمل الساخن الآمن",s:"يمرّ كل عمل ساخن بتسلسل منظّم من تحديد النطاق حتى الإغلاق لضمان الأمان.",
+steps:["تحديد النطاق — تحديد العمل واستكشاف البدائل الممكنة","تقييم المخاطر — إجراء JSA وإصدار تصريح العمل الساخن","تجهيز المنطقة — إزالة القابل للاشتعال ووضع الحواجز والتهوية","التأمين — اختبار الغازات وتعيين مراقب الحريق ومعدات الإطفاء","التنفيذ — القص/اللحام بمعدات الوقاية المناسبة","الإغلاق — المراقبة ٣٠ دقيقة بعد العمل وإغلاق التصريح"]},
+scen:[
+{t:"لحّام على وشك بدء عمل ساخن قرب مواد قابلة للاشتعال دون إزالتها أو حمايتها.",o:["إيقاف العمل وإزالة القابل للاشتعال أو حمايته ضمن نصف قطر ٣٥ قدم قبل البدء","السماح لأن العمل قصير","رشّ المنطقة بالماء فقط","المتابعة مع مراقبة الشرر"],a:0,e:"يجب كنس المواد القابلة للاشتعال ضمن ٣٥ قدم (١٠.٧م)، وحماية ما يتعذّر إزالته بحواجز/بطانيات مقاومة للحريق قبل بدء العمل الساخن."},
+{t:"انتهى اللحام ويريد الفريق مغادرة الموقع فوراً دون بقاء مراقب الحريق.",o:["بقاء مراقب الحريق ومراقبة الموقع ٣٠ دقيقة بعد انتهاء العمل","المغادرة لأن اللهب انطفأ","الاكتفاء بإغلاق الأسطوانات","العودة للفحص بعد ساعة"],a:0,e:"يجب أن يبقى مراقب الحريق ويراقب المنطقة حتى ٣٠ دقيقة بعد انتهاء العمل لضمان عدم وجود اشتعال بطيء (Smouldering)."},
+{t:"لحّام يعمل داخل مكان مغلق دون تهوية أو حماية تنفسية والأبخرة تتراكم.",o:["إيقاف العمل وتوفير شفط موضعي أو جهاز تنفس بالهواء واختبار الأجواء","المتابعة وفتح الباب فقط","العمل بسرعة لتقليل التعرّض","الاكتفاء بمروحة عادية"],a:0,e:"في الأماكن المحصورة يجب استخدام شفط موضعي أو أجهزة تنفس بالهواء واختبار الأجواء (أكسجين ≥ ١٩.٥٪) لتفادي الاختناق والأبخرة الخطرة."},
+{t:"عامل يدحرج أسطوانة غاز على الأرض ويخزّنها على جانبها قرب مصدر حرارة.",o:["استخدام عربة النقل، وتخزينها قائمة في مكان مهوى بعيداً عن الحرارة","دحرجتها فهي أسرع","تخزينها على الجانب لتوفير المساحة","تركها قرب الحرارة مؤقتاً"],a:0,e:"تُنقَل الأسطوانات بعربة مخصصة ولا تُدحرَج أو تُجرّ، وتُخزَّن قائمة بصمامات مغلقة وأغطية بعيداً عن الحرارة والمواد القابلة للاشتعال."},
+{t:"لحّام يستخدم حامل قطب تالف في منطقة رطبة دون قفازات لحام.",o:["إيقاف العمل واستخدام حامل معزول وقفازات جافة وقاطع تسرّب (RCD) وتجنّب الرطوبة","المتابعة بحذر","تجفيف اليدين فقط","لفّ الحامل بشريط لاصق"],a:0,e:"يجب استخدام حامل قطب معزول بالكامل وقفازات لحام جافة، وتوصيل الماكينة بقاطع تسرّب وتأريض، وتجنّب العمل في الأماكن الرطبة لتفادي الصعق."}],
+bank:[
+{q:"ما الحد الأقصى لتركيز الأكسجين المسموح لأعمال القص واللحام؟",o:["٢٣.٥٪","٣٠٪","٤٠٪","١٠٠٪"],a:0,e:"لا تُنفَّذ أعمال القص واللحام في بيئة غنية بالأكسجين (تركيز أكبر من ٢٣.٥٪)."},
+{q:"ما الحد الأدنى لنسبة الأكسجين للعمل بأمان؟",o:["١٩.٥٪","١٥٪","١٠٪","٢٥٪"],a:0,e:"يجب ألا يقل الأكسجين عن ١٩.٥٪ لتفادي الاختناق."},
+{q:"ما نصف قطر كنس المواد القابلة للاشتعال حول منطقة العمل الساخن؟",o:["٣٥ قدم (١٠.٧م)","٥ أقدام","٥٠ متراً","١ متر"],a:0,e:"تُكنَس المواد القابلة للاشتعال ضمن نصف قطر ٣٥ قدم (١٠.٧م) من منطقة العمل."},
+{q:"كم مدة مراقبة مراقب الحريق بعد انتهاء العمل؟",o:["٣٠ دقيقة","٥ دقائق","ساعتان","لا حاجة"],a:0,e:"يراقب مراقب الحريق الموقع حتى ٣٠ دقيقة بعد انتهاء العمل لضمان عدم الاشتعال البطيء."},
+{q:"ما الذي يمنع ارتداد اللهب في أنظمة الغاز؟",o:["مانعات ارتداد اللهب (Flashback arrestors)","صمام الأمان فقط","المنظّم","الخرطوم"],a:0,e:"تُركَّب مانعات ارتداد اللهب على مخارج المنظّمات و/أو مداخل الشعلة لمنع ارتداد اللهب."},
+{q:"أبخرة اللحام قد تسبب أي من التالي؟",o:["حمى أبخرة المعادن","تحسّن التنفس","زيادة الأكسجين","لا شيء"],a:0,e:"قد يسبب التعرّض الحاد لأبخرة اللحام حمى أبخرة المعادن، والتعرّض المزمن أمراضاً رئوية."},
+{q:"الكروم السداسي (Cr6+) الناتج عن اللحام يُعدّ؟",o:["مادة مسرطنة","غير ضار","مضاداً للأكسدة","غازاً خاملاً"],a:0,e:"الكروم السداسي مادة مسرطنة، ويتطلب تهوية وحماية إضافية عند التعامل معه."},
+{q:"إشعاع القوس الكهربائي قد يسبب أي حالة للعين؟",o:["عين القوس (التهاب القرنية)","تحسّن النظر","جفاف بسيط لا يُذكر","لا شيء"],a:0,e:"إشعاع القوس فوق البنفسجي يسبب «عين القوس» (Photokeratitis)، والتعرّض المزمن قد يسبب إعتام العدسة."},
+{q:"عند أي مستوى ضوضاء تلزم حماية السمع؟",o:["٨٥ ديسيبل (لنوبة ٨ ساعات)","٤٠ ديسيبل","١٢٠ ديسيبل فقط","لا يلزم"],a:0,e:"تُستخدم حماية السمع المناسبة عند بلوغ حد التعرّض ٨٥ ديسيبل لنوبة عمل ٨ ساعات."},
+{q:"متى تلزم التهوية الميكانيكية في اللحام؟",o:["مساحة < ٢٨٣م³/لحّام أو مكان محصور أو ارتفاع < ١٦ قدم","في الهواء الطلق فقط","لا تلزم أبداً","عند السرعات العالية"],a:0,e:"تلزم التهوية الميكانيكية عند وجود أقل من ٢٨٣م³ لكل لحّام، أو ارتفاع سقف أقل من ١٦ قدم، أو مكان محصور."},
+{q:"كيف يجب أن يكون حامل القطب (Electrode holder)؟",o:["معزولاً بالكامل","معدنياً مكشوفاً","مبتلاً للتبريد","دون أهمية"],a:0,e:"يجب استخدام حامل قطب معزول بالكامل مع قفازات لحام جافة لتفادي الصعق."},
+{q:"كيف تُخزَّن أسطوانات الغاز عند عدم الاستخدام؟",o:["قائمة بصمامات مغلقة وأغطية حماية","مستلقية قرب الحرارة","مفتوحة الصمام","دون تثبيت"],a:0,e:"تُخزَّن قائمة في مكان مهوى بعيداً عن الحرارة، بصمامات مغلقة وأغطية حماية للصمام."},
+{q:"ما التصريح المطلوب لأعمال القص واللحام؟",o:["تصريح عمل ساخن (Hot Work Permit) + JSA + قائمة فحص","تصريح شفهي فقط","لا يلزم تصريح","إذن المشرف فقط"],a:0,e:"يتطلب العمل الساخن تصريح عمل ساخن مع تقييم مخاطر/JSA وقائمة فحص القص واللحام قبل البدء."},
+{q:"من يبقى بالموقع لمراقبة الحريق أثناء العمل والإطفاء عند الحاجة؟",o:["مراقب الحريق (Fire Watch)","السائق","مدير الإدارة","أي عامل"],a:0,e:"مراقب الحريق يبقى باستمرار، ويكون لديه معدات إطفاء جاهزة، ويطلق الإنذار عند الحاجة."}]};
+</script>
+<script>
+I18N.en={dir:"ltr",name:"English",optLbl:["A","B","C","D"],
+ui:{appTitle:"Cutting & Welding",appSub:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",
+regTitle:"Register to Start",regSub:"Cutting & Welding Awareness Program — HSSEBL_001_CO_026",
+fName:"Full Name",fId:"Employee ID",eName:"Please enter your full name",eId:"Please enter your employee ID",start:"Start",empNo:"Employee ID",
+progT:"Your Progress",bdLearn:"Learn",bdScen:"Scenarios",bdSwa:"Hot Work",bdQuiz:"Quiz",
+learnT:"Learn the Requirements",learnS:"10 topics + the safe hot-work sequence",
+scenT:"Field Scenarios",scenS:"Make the safe decision on site",
+swaT:"Order the Hot-Work Sequence",swaS:"Put the safe hot-work steps in order",
+quizT:"Final Quiz",quizS:"10 questions — 30 seconds each",quizLocked:"Complete the learning module to unlock",
+rulesTitle:"Cutting & Welding Topics",reqT:"✓ Key Requirements",vioT:"✕ Example Violations",swaStepsT:"Safe Hot-Work Sequence",
+markRead:"Mark as read",markedRead:"Read ✓",
+scenTitle:"Field Scenarios",scenQ:"What is the correct action?",scenOf:(a,b)=>`${a}/${b}`,next:"Next",finish:"Finish",
+swaTitle:"Order the Hot-Work Sequence",swaIntro:"Arrange the six safe hot-work steps in the correct order — from defining the scope to close-out — using the move arrows.",
+swaCheck:"Check the order",swaOk:"Excellent! The order is exactly right.",swaNo:"Not quite — the green steps are in the right place. Try again.",swaRetry:"Try again",
+correctT:"Correct",wrongT:"Incorrect",timeUp:"Time's up",
+qOf:(a,b)=>`Question ${a} of ${b}`,nextQ:"Next Question",showRes:"Show Result",
+resLbl:"Score",pass:"Passed ✓",fail:"Not Passed",
+passSub:p=>`Well done! You passed (pass mark ${p}%)`,failSub:p=>`Pass mark is ${p}% — please try again`,
+stCorrect:"Correct",stWrong:"Wrong",stTotal:"Total Questions",
+certK:"Certificate of Completion",certT:"Cutting & Welding",certMeta:(id,p,d)=>`Employee ID: ${id} — Score: ${p}% — ${d}`,
+certSign:"Prepared by: Ashraf Alhag — Riyadh Suburbs Electricity Dept.",
+btnDl:"Download Result",btnRetake:"Retake Quiz",btnHome:"Home",
+adminTitle:"Admin Panel",adminH:"Export Trainee Data",adminP:"Enter the admin code to view and export completed-course data",
+fCode:"Admin Code",eCode:"Incorrect code",btnUnlock:"Enter",
+adminData:"Trainee Records",aTotal:"Trainees",aPass:"Passed",aAvg:"Average",
+thName:"Name",thId:"Employee ID",thScore:"Score",thStatus:"Status",thDate:"Date",
+stPass:"Passed",stFail:"Failed",emptyMsg:"No trainees recorded yet.",
+btnCsv:"Download Excel/CSV",btnRefresh:"Refresh",btnCopy:"Copy Data (CSV)",
+noteStore:"ℹ️ Data is stored persistently and shared across all app users.",
+noteMem:"⚠️ Persistent storage unavailable here — data lasts this session only.",
+ftSig:"Prepared by: Ashraf Alhag",ftOrg:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",ftAdmin:"Admin Panel",
+tNoData:"No data available",tCopied:"Data copied",tDl:"File downloaded",tDlRes:"Result downloaded",tRefresh:"Refreshed",
+tLearnDone:"🎉 Learning module completed!",tScenDone:"🎯 Scenarios completed!",tSwaDone:"🔥 Safe hot-work sequence mastered!",tLocked:"Complete the learning module first",
+csvHead:["Name","Employee ID","Score %","Correct","Total","Status","Date"]},
+rules:[
+{t:"Identifying Cutting & Welding (Hot Work)",s:"Cutting and welding are 'hot work' producing heat and sparks, carried out only after exploring feasible alternatives.",req:["Done in a designated area or a permit-required area","Cutting: oxygen (oxy-acetylene), arc, grinding, plasma","Welding: SMAW, TIG, MIG, FCAW, SAW","Define the scope of work precisely before starting"],vio:["Starting without exploring safer alternatives","Hot work outside a designated area with no permit","Not defining the scope of work"]},
+{t:"Roles & Responsibilities",s:"HSSE-critical roles ensure hot work is done safely.",req:["The Area Authority verifies the hot work permit and sets its duration","The Permit Issuer inspects the site, isolates energy and gas-tests the atmosphere","The Permit Receiver fills the checklist and stops at danger","Welders and cutters are certified, and a fire watch is present"],vio:["Assigning welding to uncertified people","Starting work without a joint site inspection","No fire watch present"]},
+{t:"Hot Work Permit & Risk Assessment",s:"A hot work permit is issued with a risk assessment and atmospheric testing.",req:["A hot work permit + JSA + checklist","Test for flammable and toxic gases (SF6, H2S, hydrocarbons)","No work in an oxygen-enriched atmosphere (concentration > 23.5%)","No work where oxygen is below 19.5%"],vio:["Working without a hot work permit","Working in an oxygen-enriched atmosphere","Ignoring atmospheric testing"]},
+{t:"Fire & Explosion Hazards",s:"Arise from sparks, heat, flammable materials and the gas system.",req:["Isolate fuel sources from ignition sources","Good ventilation to prevent accumulation of flammable vapours","Continuous LEL monitoring during the activity","Compressed gas cylinders kept away from the welding area"],vio:["Welding near flammable materials without removing them","Damaged gas hoses or open valves","Accumulation of vapours without ventilation"]},
+{t:"Fire Prevention & Fire Watch",s:"The area is prepared and monitored during and after the work.",req:["Sweep combustibles within a 35 ft (10.7 m) radius","Fire-resistant barriers/blankets for materials that cannot be removed","A fire watch present continuously with fire extinguishers ready","Monitor for 30 minutes after work to prevent smouldering"],vio:["Starting without clearing/shielding combustibles","The fire watch leaving right after the work","No firefighting equipment available"]},
+{t:"Electrical Hazards",s:"Arise from touching the electrode, live parts or ungrounded equipment.",req:["A fully insulated electrode holder and dry welding gloves","Welding machine on a circuit protected by an RCD with proper grounding","Inspect equipment before use (switches, cables, insulation)","Avoid working in damp or wet areas"],vio:["Using a damaged or non-insulated electrode holder","Working in a wet area or leaning on the metal","A machine with no grounding or RCD"]},
+{t:"Radiation, Fumes & Gases",s:"The arc emits radiation, and welding emits hazardous fumes and gases.",req:["Non-flammable screens/partitions and radiation warning signs","Filter shades for the eyes and cover exposed skin","Awareness of welding fumes: may cause metal fume fever","Handle hexavalent chromium (carcinogen) with extra ventilation and protection"],vio:["Welding without protection from arc radiation (arc eye)","Inhaling fumes without ventilation or respiratory protection","Working on lead-painted surfaces without precautions"]},
+{t:"Ventilation & Confined Spaces",s:"Adequate ventilation keeps fumes and oxygen within safe limits.",req:["Mechanical ventilation when space < 283 m³ per welder, ceiling < 16 ft, or a confined space","A ventilation rate of about 2,000 CFM per welder","Local exhaust ventilation (LEV) near the fume source","Airline respirators when welding lead, cadmium or beryllium in an enclosed space"],vio:["Welding in a confined space without ventilation or a respirator","Recirculating extracted fumes into work areas","Oxygen dropping below 19.5%"]},
+{t:"Gas Cylinders",s:"Cylinders are stored, moved and operated safely.",req:["Stored upright in a ventilated area, away from heat and flammables","Valves closed and protection caps in place when not in use","Moved on a proper trolley; never rolled, dropped or dragged","Flashback arrestors on the regulator outlets and torch inlets"],vio:["Rolling, dragging or storing a cylinder on its side","Placing cylinders near a heat source or the welding","No flashback arrestors or back-flow preventers"]},
+{t:"PPE & Training",s:"Suitable PPE and certified, trained welders.",req:["A welding helmet with a suitable filter shade to protect the eyes from radiation","Welding gloves, clothing covering exposed skin, and insulated shoes","Hearing protection above 85 dBA (for an 8-hour shift)","Welders certified by SEC or an approved third party"],vio:["Welding without a helmet or with the wrong shade","No hearing protection in a noisy environment","Assigning the work to uncertified people"]}],
+swa:{t:"The Safe Hot-Work Sequence",s:"Every hot work follows a structured sequence from defining the scope to close-out to ensure safety.",
+steps:["Define scope — define the work and explore feasible alternatives","Assess risk — do a JSA and issue the hot work permit","Prepare the area — remove combustibles, set barriers and ventilation","Secure — gas-test, assign the fire watch and firefighting equipment","Execute — cut/weld with the proper PPE","Close-out — monitor for 30 minutes after work and close the permit"]},
+scen:[
+{t:"A welder is about to start hot work near flammable materials without removing or shielding them.",o:["Stop and remove or shield the combustibles within a 35 ft radius before starting","Allow it since the work is short","Just wet the area with water","Continue while watching the sparks"],a:0,e:"Combustibles must be swept within 35 ft (10.7 m), and anything that cannot be removed must be shielded with fire-resistant barriers/blankets before starting hot work."},
+{t:"Welding has finished and the team wants to leave the site immediately with no fire watch remaining.",o:["The fire watch stays and monitors the site for 30 minutes after the work","Leave since the flame is out","Just close the cylinders","Come back to check in an hour"],a:0,e:"The fire watch must stay and monitor the area for up to 30 minutes after the work to ensure there is no smouldering."},
+{t:"A welder is working inside an enclosed space with no ventilation or respiratory protection and fumes are building up.",o:["Stop, provide local exhaust or an airline respirator and test the atmosphere","Continue and just open a door","Work fast to reduce exposure","A normal fan is enough"],a:0,e:"In confined spaces, local exhaust ventilation or airline respirators must be used with atmospheric testing (oxygen ≥ 19.5%) to prevent asphyxiation and hazardous fumes."},
+{t:"A worker rolls a gas cylinder on the ground and stores it on its side near a heat source.",o:["Use the trolley, and store it upright in a ventilated area away from heat","Roll it, it is faster","Store it on its side to save space","Leave it near the heat temporarily"],a:0,e:"Cylinders are moved on a proper trolley and never rolled or dragged, and stored upright with valves closed and caps on, away from heat and flammables."},
+{t:"A welder uses a damaged electrode holder in a wet area without welding gloves.",o:["Stop, use an insulated holder and dry gloves, an RCD, and avoid the damp","Continue carefully","Just dry the hands","Wrap the holder in tape"],a:0,e:"A fully insulated electrode holder and dry gloves must be used, with the machine on an RCD and proper grounding, avoiding wet areas to prevent electrocution."}],
+bank:[
+{q:"What is the maximum oxygen concentration allowed for cutting and welding?",o:["23.5%","30%","40%","100%"],a:0,e:"Cutting and welding shall not be performed in an oxygen-enriched atmosphere (concentration greater than 23.5%)."},
+{q:"What is the minimum oxygen level to work safely?",o:["19.5%","15%","10%","25%"],a:0,e:"Oxygen must not drop below 19.5% to avoid asphyxiation."},
+{q:"What is the sweep radius for combustibles around the hot-work area?",o:["35 ft (10.7 m)","5 ft","50 m","1 m"],a:0,e:"Combustibles are swept within a 35 ft (10.7 m) radius of the work area."},
+{q:"For how long does the fire watch monitor after the work is finished?",o:["30 minutes","5 minutes","2 hours","Not needed"],a:0,e:"The fire watch monitors the site for up to 30 minutes after the work to ensure there is no smouldering."},
+{q:"What prevents flashback in gas systems?",o:["Flashback arrestors","The safety valve only","The regulator","The hose"],a:0,e:"Flashback arrestors are installed on the regulator outlets and/or torch inlets to prevent flame flashback."},
+{q:"Welding fumes may cause which of the following?",o:["Metal fume fever","Improved breathing","More oxygen","Nothing"],a:0,e:"Acute exposure to welding fumes can cause metal fume fever, and chronic exposure can cause lung disease."},
+{q:"Hexavalent chromium (Cr6+) produced in welding is?",o:["A carcinogen","Harmless","An antioxidant","An inert gas"],a:0,e:"Hexavalent chromium is a carcinogen and requires extra ventilation and protection when handled."},
+{q:"Arc radiation can cause which eye condition?",o:["Arc eye (photokeratitis)","Improved vision","Negligible dryness","Nothing"],a:0,e:"UV arc radiation causes 'arc eye' (photokeratitis), and chronic exposure can cause cataracts."},
+{q:"At what noise level is hearing protection required?",o:["85 dBA (for an 8-hour shift)","40 dBA","120 dBA only","Not required"],a:0,e:"Suitable hearing protection is used at the 85 dBA exposure limit for an 8-hour work shift."},
+{q:"When is mechanical ventilation required in welding?",o:["Space < 283 m³/welder, a confined space, or ceiling < 16 ft","Outdoors only","Never","At high speeds"],a:0,e:"Mechanical ventilation is required when there is less than 283 m³ per welder, a ceiling under 16 ft, or a confined space."},
+{q:"What should the electrode holder be?",o:["Fully insulated","Bare metal","Wet to cool it","It doesn't matter"],a:0,e:"A fully insulated electrode holder must be used with dry welding gloves to prevent electrocution."},
+{q:"How are gas cylinders stored when not in use?",o:["Upright with valves closed and protection caps on","On their side near heat","With the valve open","Unsecured"],a:0,e:"They are stored upright in a ventilated area away from heat, with valves closed and valve-protection caps in place."},
+{q:"Which permit is required for cutting and welding?",o:["A hot work permit + JSA + checklist","A verbal permit only","No permit needed","The supervisor's permission only"],a:0,e:"Hot work requires a hot work permit with a risk assessment/JSA and a cutting & welding checklist before starting."},
+{q:"Who stays on site to watch for fire during and after the work?",o:["The Fire Watch","The driver","The department manager","Any worker"],a:0,e:"The fire watch stays continuously, has fire extinguishers ready, and sounds the alarm when needed."}]};
+</script>
+<script>
+I18N.ur={dir:"rtl",name:"اردو",optLbl:["ا","ب","ج","د"],
+ui:{appTitle:"کٹنگ و ویلڈنگ",appSub:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",
+regTitle:"شروع کرنے کے لیے رجسٹر کریں",regSub:"کٹنگ و ویلڈنگ آگاہی پروگرام — HSSEBL_001_CO_026",
+fName:"مکمل نام",fId:"ملازمت نمبر",eName:"براہ کرم مکمل نام درج کریں",eId:"براہ کرم ملازمت نمبر درج کریں",start:"شروع کریں",empNo:"ملازمت نمبر",
+progT:"آپ کی پیش رفت",bdLearn:"سیکھیں",bdScen:"حالات",bdSwa:"گرم کام",bdQuiz:"امتحان",
+learnT:"متقاضے سیکھیں",learnS:"دس موضوعات + محفوظ گرم کام کی ترتیب",
+scenT:"عملی حالات",scenS:"میدان میں محفوظ فیصلہ کریں",
+swaT:"گرم کام کی ترتیب لگائیں",swaS:"محفوظ گرم کام کے مراحل ترتیب دیں",
+quizT:"حتمی امتحان",quizS:"۱۰ سوالات — ہر سوال ۳۰ سیکنڈ",quizLocked:"امتحان کھولنے کے لیے پہلے سیکھیں",
+rulesTitle:"کٹنگ و ویلڈنگ کے موضوعات",reqT:"✓ بنیادی تقاضے",vioT:"✕ خلاف ورزیوں کی مثالیں",swaStepsT:"محفوظ گرم کام کی ترتیب",
+markRead:"پڑھ لیا نشان لگائیں",markedRead:"پڑھ لیا ✓",
+scenTitle:"عملی حالات",scenQ:"درست اقدام کیا ہے؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"اگلا",finish:"مکمل",
+swaTitle:"گرم کام کی ترتیب لگائیں",swaIntro:"محفوظ گرم کام کے چھ مراحل کو دائرہ متعین کرنے سے اختتام تک درست ترتیب میں تیر بٹنوں سے لگائیں۔",
+swaCheck:"ترتیب جانچیں",swaOk:"شاندار! ترتیب بالکل درست ہے۔",swaNo:"ترتیب درست نہیں — سبز مراحل اپنی درست جگہ پر ہیں۔ دوبارہ کوشش کریں۔",swaRetry:"دوبارہ کوشش",
+correctT:"درست جواب",wrongT:"غلط جواب",timeUp:"وقت ختم",
+qOf:(a,b)=>`سوال ${num(a)} از ${num(b)}`,nextQ:"اگلا سوال",showRes:"نتیجہ دیکھیں",
+resLbl:"نتیجہ",pass:"کامیاب ✓",fail:"ناکام",
+passSub:p=>`شاباش! آپ کامیاب ہوئے (کامیابی کی حد ${num(p)}٪)`,failSub:p=>`کامیابی کی حد ${num(p)}٪ — دوبارہ کوشش کریں`,
+stCorrect:"درست",stWrong:"غلط",stTotal:"کل سوالات",
+certK:"تکمیل کا سرٹیفکیٹ",certT:"کٹنگ و ویلڈنگ",certMeta:(id,p,d)=>`ملازمت نمبر: ${id} — نتیجہ: ${num(p)}٪ — ${d}`,
+certSign:"تیار کردہ: اشرف الحاج — ریاض مضافات بجلی انتظامیہ",
+btnDl:"نتیجہ ڈاؤن لوڈ",btnRetake:"دوبارہ امتحان",btnHome:"مرکزی صفحہ",
+adminTitle:"ایڈمن پینل",adminH:"تربیت یافتہ افراد کا ڈیٹا",adminP:"ڈیٹا دیکھنے کے لیے ایڈمن کوڈ درج کریں",
+fCode:"ایڈمن کوڈ",eCode:"کوڈ غلط ہے",btnUnlock:"داخل ہوں",
+adminData:"تربیت یافتہ افراد",aTotal:"کل افراد",aPass:"کامیاب",aAvg:"اوسط",
+thName:"نام",thId:"ملازمت نمبر",thScore:"نتیجہ",thStatus:"حیثیت",thDate:"تاریخ",
+stPass:"کامیاب",stFail:"ناکام",emptyMsg:"ابھی تک کوئی فرد درج نہیں ہوا۔",
+btnCsv:"Excel/CSV ڈاؤن لوڈ",btnRefresh:"تازہ کریں",btnCopy:"ڈیٹا کاپی کریں (CSV)",
+noteStore:"ℹ️ ڈیٹا مستقل محفوظ ہے اور تمام صارفین میں مشترک ہے۔",
+noteMem:"⚠️ مستقل اسٹوریج دستیاب نہیں — ڈیٹا صرف اس سیشن کے لیے۔",
+ftSig:"تیار کردہ: اشرف الحاج",ftOrg:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",ftAdmin:"ایڈمن پینل",
+tNoData:"کوئی ڈیٹا نہیں",tCopied:"ڈیٹا کاپی ہو گیا",tDl:"فائل ڈاؤن لوڈ ہو گئی",tDlRes:"نتیجہ ڈاؤن لوڈ ہو گیا",tRefresh:"تازہ ہو گیا",
+tLearnDone:"🎉 سیکھنے کا مرحلہ مکمل!",tScenDone:"🎯 عملی حالات مکمل!",tSwaDone:"🔥 محفوظ گرم کام کی ترتیب پر عبور!",tLocked:"پہلے سیکھنے کا مرحلہ مکمل کریں",
+csvHead:["نام","ملازمت نمبر","نتیجہ %","درست","کل","حیثیت","تاریخ"]},
+rules:[
+{t:"کٹنگ و ویلڈنگ (گرم کام) کی شناخت",s:"کٹنگ و ویلڈنگ «گرم کام» ہیں جو حرارت و چنگاریاں پیدا کرتے ہیں، اور صرف ممکنہ متبادل جانچنے کے بعد کیے جاتے ہیں۔",req:["مخصوص علاقے یا پرمٹ درکار علاقے میں کیے جائیں","کٹنگ: آکسیجن (آکسی-ایسیٹیلین)، آرک، گرائنڈنگ، پلازما","ویلڈنگ: SMAW، TIG، MIG، FCAW، SAW","شروع سے پہلے کام کا دائرہ درست متعین کریں"],vio:["محفوظ متبادل جانچے بغیر شروع","مخصوص علاقے سے باہر بغیر پرمٹ گرم کام","کام کا دائرہ متعین نہ کرنا"]},
+{t:"کردار و ذمہ داریاں",s:"اہم حفاظتی کردار گرم کام کو محفوظ بناتے ہیں۔",req:["ایریا اتھارٹی ہاٹ ورک پرمٹ کی تصدیق اور مدت متعین کرے","پرمٹ جاری کنندہ سائٹ معائنہ، توانائی علیحدہ اور فضا کا گیس ٹیسٹ کرے","پرمٹ وصول کنندہ چیک لسٹ بھرے اور خطرے پر روکے","ویلڈر و کٹر مصدقہ، اور فائر واچ حاضر"],vio:["غیر مصدقہ افراد کو ویلڈنگ سونپنا","مشترکہ سائٹ معائنہ کے بغیر کام شروع","فائر واچ کی عدم موجودگی"]},
+{t:"ہاٹ ورک پرمٹ اور خطرے کی تشخیص",s:"خطرے کی تشخیص اور فضا ٹیسٹ کے ساتھ ہاٹ ورک پرمٹ جاری ہوتا ہے۔",req:["ہاٹ ورک پرمٹ + JSA + چیک لسٹ","آتش گیر و زہریلی گیسوں کا ٹیسٹ (SF6، H2S، ہائیڈروکاربن)","آکسیجن سے بھرپور فضا (تعداد > ۲۳.۵٪) میں کام نہیں","۱۹.۵٪ سے کم آکسیجن والی فضا میں کام نہیں"],vio:["ہاٹ ورک پرمٹ کے بغیر کام","آکسیجن سے بھرپور فضا میں کام","فضا ٹیسٹ نظرانداز"]},
+{t:"آگ و دھماکے کے خطرات",s:"چنگاری، حرارت، آتش گیر مواد اور گیس سسٹم سے پیدا ہوتے ہیں۔",req:["ایندھن کے ذرائع کو اشتعال کے ذرائع سے الگ کریں","آتش گیر بخارات کے جمع ہونے سے روکنے کے لیے اچھی وینٹیلیشن","سرگرمی کے دوران LEL کی مسلسل نگرانی","کمپریسڈ گیس سلنڈر ویلڈنگ کے علاقے سے دور"],vio:["آتش گیر مواد کے قریب اسے ہٹائے بغیر ویلڈنگ","خراب گیس ہوز یا کھلے والو","بغیر وینٹیلیشن بخارات کا جمع ہونا"]},
+{t:"آگ سے بچاؤ اور فائر واچ",s:"علاقہ تیار اور کام کے دوران و بعد نگرانی کی جاتی ہے۔",req:["آتش گیر مواد ۳۵ فٹ (۱۰.۷م) نصف قطر میں صاف کریں","نہ ہٹنے والے مواد کے لیے آگ مزاحم رکاوٹیں/کمبل","فائر واچ مسلسل حاضر اور آگ بجھانے کا سامان تیار","کام کے بعد ۳۰ منٹ نگرانی تاکہ سلگنے سے بچا جائے"],vio:["آتش گیر مواد صاف/محفوظ کیے بغیر شروع","کام کے فوراً بعد فائر واچ کا جانا","آگ بجھانے کا سامان نہ ہونا"]},
+{t:"بجلی کے خطرات",s:"الیکٹروڈ، زندہ حصوں یا غیر ارتھ شدہ آلات کو چھونے سے پیدا ہوتے ہیں۔",req:["مکمل انسولیٹڈ الیکٹروڈ ہولڈر اور خشک ویلڈنگ دستانے","ویلڈنگ مشین RCD سے محفوظ سرکٹ پر اور درست ارتھنگ","استعمال سے پہلے آلات کا معائنہ (سوئچ، کیبل، انسولیشن)","نم یا گیلے علاقوں میں کام سے گریز"],vio:["خراب یا غیر انسولیٹڈ ہولڈر استعمال","گیلے علاقے میں کام یا دھات پر ٹیک لگانا","ارتھنگ یا RCD کے بغیر مشین"]},
+{t:"تابکاری، دھواں اور گیسیں",s:"آرک تابکاری خارج کرتا ہے، اور ویلڈنگ خطرناک دھواں و گیسیں۔",req:["غیر آتش گیر اسکرین/پارٹیشن اور تابکاری انتباہی نشانات","آنکھوں کے لیے فلٹر شیڈ اور کھلی جلد ڈھانپیں","ویلڈنگ دھوئیں سے آگاہی: میٹل فیوم فیور کر سکتا ہے","ہیکساویلنٹ کرومیم (سرطان زا) کو اضافی وینٹیلیشن و حفاظت سے سنبھالیں"],vio:["آرک تابکاری سے حفاظت کے بغیر ویلڈنگ (آرک آئی)","بغیر وینٹیلیشن یا سانس حفاظت دھواں سانس لینا","سیسہ رنگ شدہ سطحوں پر بغیر احتیاط کام"]},
+{t:"وینٹیلیشن اور محدود جگہیں",s:"مناسب وینٹیلیشن دھواں و آکسیجن کو محفوظ حد میں رکھتی ہے۔",req:["مکینیکل وینٹیلیشن جب جگہ < ۲۸۳م³/ویلڈر یا چھت < ۱۶ فٹ یا محدود جگہ","تقریباً ۲۰۰۰ فٹ³/منٹ فی ویلڈر شرح","دھوئیں کے ذریعے کے قریب مقامی ایگزاسٹ (LEV)","بند جگہ میں سیسہ، کیڈمیم، بیریلیم ویلڈنگ پر ایئر لائن ریسپیریٹر"],vio:["محدود جگہ میں بغیر وینٹیلیشن یا ریسپیریٹر ویلڈنگ","کھینچے دھوئیں کو کام کے علاقوں میں دوبارہ لانا","آکسیجن ۱۹.۵٪ سے کم ہونا"]},
+{t:"گیس سلنڈر",s:"سلنڈر محفوظ ذخیرہ، منتقل اور استعمال کیے جاتے ہیں۔",req:["ہوادار جگہ میں کھڑے، حرارت و آتش گیر مواد سے دور","عدم استعمال میں والو بند اور حفاظتی کیپ لگے","مناسب ٹرالی سے منتقل؛ کبھی نہ لڑھکائیں، گرائیں یا گھسیٹیں","ریگولیٹر آؤٹ لیٹ اور ٹارچ انلیٹ پر فلیش بیک ارسٹر"],vio:["سلنڈر لڑھکانا، گھسیٹنا یا پہلو پر رکھنا","سلنڈر کو حرارت یا ویلڈنگ کے قریب رکھنا","فلیش بیک ارسٹر یا بیک فلو پریوینٹر کا نہ ہونا"]},
+{t:"حفاظتی سامان اور تربیت",s:"مناسب حفاظتی سامان اور مصدقہ، تربیت یافتہ ویلڈر۔",req:["تابکاری سے آنکھ بچانے کے لیے مناسب فلٹر شیڈ والا ویلڈنگ ہیلمٹ","ویلڈنگ دستانے، کھلی جلد ڈھانپنے والا لباس، انسولیٹڈ جوتے","۸۵ ڈیسیبل سے زیادہ پر سماعت حفاظت (۸ گھنٹے شفٹ)","SEC یا منظور تھرڈ پارٹی سے مصدقہ ویلڈر"],vio:["ہیلمٹ کے بغیر یا غلط شیڈ سے ویلڈنگ","شور والے ماحول میں سماعت حفاظت نہ ہونا","غیر مصدقہ افراد کو کام سونپنا"]}],
+swa:{t:"محفوظ گرم کام کی ترتیب",s:"ہر گرم کام دائرہ متعین کرنے سے اختتام تک منظم ترتیب سے گزرتا ہے تاکہ حفاظت یقینی ہو۔",
+steps:["دائرہ متعین — کام متعین کریں اور ممکنہ متبادل جانچیں","خطرے کی تشخیص — JSA کریں اور ہاٹ ورک پرمٹ جاری کریں","علاقہ تیار — آتش گیر ہٹائیں، رکاوٹیں اور وینٹیلیشن لگائیں","تحفظ — گیس ٹیسٹ، فائر واچ اور آگ بجھانے کا سامان مقرر کریں","نفاذ — مناسب حفاظتی سامان کے ساتھ کٹنگ/ویلڈنگ","اختتام — کام کے بعد ۳۰ منٹ نگرانی اور پرمٹ بند کرنا"]},
+scen:[
+{t:"ایک ویلڈر آتش گیر مواد کے قریب اسے ہٹائے یا محفوظ کیے بغیر گرم کام شروع کرنے والا ہے۔",o:["کام روکیں اور شروع سے پہلے ۳۵ فٹ نصف قطر میں آتش گیر ہٹائیں یا محفوظ کریں","اجازت دیں کیونکہ کام مختصر ہے","صرف علاقے کو پانی سے تر کریں","چنگاری دیکھتے ہوئے جاری رکھیں"],a:0,e:"آتش گیر مواد ۳۵ فٹ (۱۰.۷م) میں صاف کریں، اور نہ ہٹنے والے کو آگ مزاحم رکاوٹوں/کمبل سے شروع سے پہلے محفوظ کریں۔"},
+{t:"ویلڈنگ ختم ہوئی اور ٹیم بغیر فائر واچ کے فوراً سائٹ چھوڑنا چاہتی ہے۔",o:["فائر واچ رہے اور کام کے بعد ۳۰ منٹ سائٹ کی نگرانی کرے","جائیں کیونکہ شعلہ بجھ گیا","صرف سلنڈر بند کریں","ایک گھنٹے بعد چیک کرنے آئیں"],a:0,e:"فائر واچ کو رہنا چاہیے اور کام کے بعد ۳۰ منٹ تک علاقے کی نگرانی کرنی چاہیے تاکہ سلگنے سے بچا جائے۔"},
+{t:"ایک ویلڈر بند جگہ میں بغیر وینٹیلیشن یا سانس حفاظت کے کام کر رہا ہے اور دھواں جمع ہو رہا ہے۔",o:["روکیں، مقامی ایگزاسٹ یا ایئر لائن ریسپیریٹر فراہم کریں اور فضا ٹیسٹ کریں","صرف دروازہ کھول کر جاری رکھیں","تیزی سے کام کریں تاکہ نمائش کم ہو","عام پنکھا کافی ہے"],a:0,e:"محدود جگہوں میں مقامی ایگزاسٹ یا ایئر لائن ریسپیریٹر اور فضا ٹیسٹ (آکسیجن ≥ ۱۹.۵٪) لازم ہے تاکہ دم گھٹنے اور خطرناک دھوئیں سے بچا جائے۔"},
+{t:"ایک کارکن گیس سلنڈر زمین پر لڑھکاتا اور حرارت کے ذریعے کے قریب پہلو پر رکھتا ہے۔",o:["ٹرالی استعمال کریں، اور ہوادار جگہ میں حرارت سے دور کھڑا رکھیں","لڑھکائیں یہ تیز ہے","جگہ بچانے کو پہلو پر رکھیں","عارضی طور پر حرارت کے قریب چھوڑیں"],a:0,e:"سلنڈر ٹرالی سے منتقل ہوں، لڑھکائے یا گھسیٹے نہ جائیں، اور والو بند و کیپ لگے کھڑے، حرارت و آتش گیر مواد سے دور رکھے جائیں۔"},
+{t:"ایک ویلڈر گیلے علاقے میں خراب الیکٹروڈ ہولڈر بغیر ویلڈنگ دستانوں کے استعمال کرتا ہے۔",o:["روکیں، انسولیٹڈ ہولڈر و خشک دستانے، RCD استعمال کریں اور نمی سے گریز کریں","احتیاط سے جاری رکھیں","صرف ہاتھ خشک کریں","ہولڈر ٹیپ سے لپیٹیں"],a:0,e:"مکمل انسولیٹڈ ہولڈر و خشک دستانے استعمال ہوں، مشین RCD و درست ارتھنگ پر، اور گیلے علاقوں سے گریز تاکہ کرنٹ سے بچا جائے۔"}],
+bank:[
+{q:"کٹنگ و ویلڈنگ کے لیے آکسیجن کی زیادہ سے زیادہ تعداد؟",o:["۲۳.۵٪","۳۰٪","۴۰٪","۱۰۰٪"],a:0,e:"کٹنگ و ویلڈنگ آکسیجن سے بھرپور فضا (۲۳.۵٪ سے زائد) میں نہیں کی جاتی۔"},
+{q:"محفوظ کام کے لیے کم از کم آکسیجن سطح؟",o:["۱۹.۵٪","۱۵٪","۱۰٪","۲۵٪"],a:0,e:"دم گھٹنے سے بچنے کے لیے آکسیجن ۱۹.۵٪ سے کم نہ ہو۔"},
+{q:"گرم کام کے علاقے کے گرد آتش گیر مواد صاف کرنے کا نصف قطر؟",o:["۳۵ فٹ (۱۰.۷م)","۵ فٹ","۵۰م","۱م"],a:0,e:"آتش گیر مواد کام کے علاقے سے ۳۵ فٹ (۱۰.۷م) نصف قطر میں صاف کیے جاتے ہیں۔"},
+{q:"کام ختم ہونے کے بعد فائر واچ کتنی دیر نگرانی کرے؟",o:["۳۰ منٹ","۵ منٹ","۲ گھنٹے","ضرورت نہیں"],a:0,e:"فائر واچ کام کے بعد ۳۰ منٹ تک سائٹ کی نگرانی کرتا ہے تاکہ سلگنے سے بچا جائے۔"},
+{q:"گیس سسٹم میں فلیش بیک کو کیا روکتا ہے؟",o:["فلیش بیک ارسٹر","صرف سیفٹی والو","ریگولیٹر","ہوز"],a:0,e:"فلیش بیک ارسٹر ریگولیٹر آؤٹ لیٹ اور/یا ٹارچ انلیٹ پر شعلے کے ارتداد کو روکنے کے لیے لگائے جاتے ہیں۔"},
+{q:"ویلڈنگ دھواں مندرجہ ذیل میں سے کیا کر سکتا ہے؟",o:["میٹل فیوم فیور","بہتر سانس","زیادہ آکسیجن","کچھ نہیں"],a:0,e:"ویلڈنگ دھوئیں کی شدید نمائش میٹل فیوم فیور، اور دیرینہ نمائش پھیپھڑوں کی بیماری کر سکتی ہے۔"},
+{q:"ویلڈنگ میں پیدا ہونے والا ہیکساویلنٹ کرومیم (Cr6+)؟",o:["سرطان زا","بے ضرر","اینٹی آکسیڈنٹ","خامل گیس"],a:0,e:"ہیکساویلنٹ کرومیم سرطان زا ہے، اسے سنبھالتے وقت اضافی وینٹیلیشن و حفاظت درکار۔"},
+{q:"آرک تابکاری آنکھ کی کون سی حالت پیدا کر سکتی ہے؟",o:["آرک آئی (کارنیا کی سوزش)","بہتر نظر","معمولی خشکی","کچھ نہیں"],a:0,e:"UV آرک تابکاری «آرک آئی» (فوٹو کیریٹائٹس) کرتی ہے، دیرینہ نمائش موتیا بھی کر سکتی ہے۔"},
+{q:"کس شور سطح پر سماعت حفاظت درکار؟",o:["۸۵ ڈیسیبل (۸ گھنٹے شفٹ)","۴۰ ڈیسیبل","صرف ۱۲۰ ڈیسیبل","درکار نہیں"],a:0,e:"۸۵ ڈیسیبل کی ۸ گھنٹے شفٹ کی حد پر مناسب سماعت حفاظت استعمال ہوتی ہے۔"},
+{q:"ویلڈنگ میں مکینیکل وینٹیلیشن کب درکار؟",o:["جگہ < ۲۸۳م³/ویلڈر، محدود جگہ، یا چھت < ۱۶ فٹ","صرف کھلے میں","کبھی نہیں","تیز رفتاری پر"],a:0,e:"مکینیکل وینٹیلیشن جب فی ویلڈر ۲۸۳م³ سے کم، چھت ۱۶ فٹ سے کم، یا محدود جگہ ہو۔"},
+{q:"الیکٹروڈ ہولڈر کیسا ہونا چاہیے؟",o:["مکمل انسولیٹڈ","کھلی دھات","ٹھنڈا کرنے کو گیلا","کوئی فرق نہیں"],a:0,e:"مکمل انسولیٹڈ ہولڈر خشک دستانوں کے ساتھ استعمال ہو تاکہ کرنٹ سے بچا جائے۔"},
+{q:"گیس سلنڈر عدم استعمال میں کیسے ذخیرہ ہوں؟",o:["کھڑے، والو بند اور حفاظتی کیپ کے ساتھ","حرارت کے قریب پہلو پر","والو کھلا","بغیر تثبیت"],a:0,e:"ہوادار جگہ میں حرارت سے دور کھڑے، والو بند اور والو حفاظتی کیپ کے ساتھ ذخیرہ کیے جاتے ہیں۔"},
+{q:"کٹنگ و ویلڈنگ کے لیے کون سا پرمٹ درکار؟",o:["ہاٹ ورک پرمٹ + JSA + چیک لسٹ","صرف زبانی پرمٹ","کوئی پرمٹ نہیں","صرف سپروائزر کی اجازت"],a:0,e:"گرم کام کے لیے ہاٹ ورک پرمٹ مع خطرے کی تشخیص/JSA اور کٹنگ و ویلڈنگ چیک لسٹ شروع سے پہلے درکار۔"},
+{q:"کام کے دوران و بعد آگ کی نگرانی کے لیے کون رہتا ہے؟",o:["فائر واچ","ڈرائیور","ڈیپارٹمنٹ منیجر","کوئی بھی کارکن"],a:0,e:"فائر واچ مسلسل رہتا ہے، آگ بجھانے کا سامان تیار رکھتا ہے، اور ضرورت پر الارم دیتا ہے۔"}]};
+</script>
+<script>
+I18N.hi={dir:"ltr",name:"हिंदी",optLbl:["क","ख","ग","घ"],
+ui:{appTitle:"कटिंग व वेल्डिंग",appSub:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",
+regTitle:"शुरू करने के लिए पंजीकरण करें",regSub:"कटिंग व वेल्डिंग जागरूकता कार्यक्रम — HSSEBL_001_CO_026",
+fName:"पूरा नाम",fId:"कर्मचारी संख्या",eName:"कृपया पूरा नाम दर्ज करें",eId:"कृपया कर्मचारी संख्या दर्ज करें",start:"शुरू करें",empNo:"कर्मचारी संख्या",
+progT:"आपकी प्रगति",bdLearn:"अध्ययन",bdScen:"परिस्थितियाँ",bdSwa:"गर्म कार्य",bdQuiz:"परीक्षा",
+learnT:"आवश्यकताएँ सीखें",learnS:"10 विषय + सुरक्षित गर्म कार्य क्रम",
+scenT:"क्षेत्रीय परिस्थितियाँ",scenS:"साइट पर सुरक्षित निर्णय लें",
+swaT:"गर्म कार्य क्रम में लगाएँ",swaS:"सुरक्षित गर्म कार्य के चरण क्रम में रखें",
+quizT:"अंतिम परीक्षा",quizS:"10 प्रश्न — प्रत्येक 30 सेकंड",quizLocked:"परीक्षा खोलने हेतु पहले अध्ययन पूरा करें",
+rulesTitle:"कटिंग व वेल्डिंग के विषय",reqT:"✓ मुख्य आवश्यकताएँ",vioT:"✕ उल्लंघन के उदाहरण",swaStepsT:"सुरक्षित गर्म कार्य क्रम",
+markRead:"पढ़ा हुआ चिह्नित करें",markedRead:"पढ़ लिया ✓",
+scenTitle:"क्षेत्रीय परिस्थितियाँ",scenQ:"सही कार्रवाई क्या है?",scenOf:(a,b)=>`${a}/${b}`,next:"अगला",finish:"समाप्त",
+swaTitle:"गर्म कार्य क्रम में लगाएँ",swaIntro:"तीर बटनों से सुरक्षित गर्म कार्य के छह चरणों को दायरा निर्धारण से समापन तक सही क्रम में लगाएँ।",
+swaCheck:"क्रम जाँचें",swaOk:"बहुत बढ़िया! क्रम बिल्कुल सही है।",swaNo:"क्रम सही नहीं — हरे चरण सही स्थान पर हैं। पुनः प्रयास करें।",swaRetry:"पुनः प्रयास",
+correctT:"सही उत्तर",wrongT:"गलत उत्तर",timeUp:"समय समाप्त",
+qOf:(a,b)=>`प्रश्न ${a} / ${b}`,nextQ:"अगला प्रश्न",showRes:"परिणाम देखें",
+resLbl:"परिणाम",pass:"उत्तीर्ण ✓",fail:"अनुत्तीर्ण",
+passSub:p=>`बधाई! आप उत्तीर्ण हुए (उत्तीर्ण अंक ${p}%)`,failSub:p=>`उत्तीर्ण अंक ${p}% — कृपया पुनः प्रयास करें`,
+stCorrect:"सही",stWrong:"गलत",stTotal:"कुल प्रश्न",
+certK:"पूर्णता प्रमाणपत्र",certT:"कटिंग व वेल्डिंग",certMeta:(id,p,d)=>`कर्मचारी संख्या: ${id} — परिणाम: ${p}% — ${d}`,
+certSign:"तैयारकर्ता: अशरफ अलहाज — रियाद उपनगर विद्युत विभाग",
+btnDl:"परिणाम डाउनलोड",btnRetake:"पुनः परीक्षा",btnHome:"मुख्य पृष्ठ",
+adminTitle:"एडमिन पैनल",adminH:"प्रशिक्षु डेटा निर्यात",adminP:"डेटा देखने हेतु एडमिन कोड दर्ज करें",
+fCode:"एडमिन कोड",eCode:"कोड गलत है",btnUnlock:"प्रवेश",
+adminData:"प्रशिक्षु रिकॉर्ड",aTotal:"प्रशिक्षु",aPass:"उत्तीर्ण",aAvg:"औसत",
+thName:"नाम",thId:"कर्मचारी संख्या",thScore:"परिणाम",thStatus:"स्थिति",thDate:"दिनांक",
+stPass:"उत्तीर्ण",stFail:"अनुत्तीर्ण",emptyMsg:"अभी तक कोई प्रशिक्षु दर्ज नहीं है।",
+btnCsv:"Excel/CSV डाउनलोड",btnRefresh:"रीफ़्रेश",btnCopy:"डेटा कॉपी करें (CSV)",
+noteStore:"ℹ️ डेटा स्थायी रूप से संग्रहीत और सभी उपयोगकर्ताओं में साझा है।",
+noteMem:"⚠️ स्थायी भंडारण उपलब्ध नहीं — डेटा केवल इस सत्र के लिए।",
+ftSig:"तैयारकर्ता: अशरफ अलहाज",ftOrg:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",ftAdmin:"एडमिन पैनल",
+tNoData:"कोई डेटा नहीं",tCopied:"डेटा कॉपी हुआ",tDl:"फ़ाइल डाउनलोड हुई",tDlRes:"परिणाम डाउनलोड हुआ",tRefresh:"रीफ़्रेश हुआ",
+tLearnDone:"🎉 अध्ययन मॉड्यूल पूर्ण!",tScenDone:"🎯 परिस्थितियाँ पूर्ण!",tSwaDone:"🔥 सुरक्षित गर्म कार्य क्रम में महारत!",tLocked:"पहले अध्ययन मॉड्यूल पूरा करें",
+csvHead:["नाम","कर्मचारी संख्या","परिणाम %","सही","कुल","स्थिति","दिनांक"]},
+rules:[
+{t:"कटिंग व वेल्डिंग (गर्म कार्य) की पहचान",s:"कटिंग व वेल्डिंग 'गर्म कार्य' हैं जो ताप व चिंगारी उत्पन्न करते हैं, और केवल व्यावहारिक विकल्प जाँचने के बाद किए जाते हैं।",req:["निर्दिष्ट क्षेत्र या परमिट-आवश्यक क्षेत्र में किए जाएँ","कटिंग: ऑक्सीजन (ऑक्सी-एसिटिलीन), आर्क, ग्राइंडिंग, प्लाज़्मा","वेल्डिंग: SMAW, TIG, MIG, FCAW, SAW","शुरू से पहले कार्य का दायरा सटीक निर्धारित करें"],vio:["सुरक्षित विकल्प जाँचे बिना शुरू","निर्दिष्ट क्षेत्र के बाहर बिना परमिट गर्म कार्य","कार्य का दायरा निर्धारित न करना"]},
+{t:"भूमिकाएँ व ज़िम्मेदारियाँ",s:"महत्वपूर्ण सुरक्षा भूमिकाएँ गर्म कार्य को सुरक्षित बनाती हैं।",req:["एरिया अथॉरिटी हॉट वर्क परमिट सत्यापित व अवधि निर्धारित करे","परमिट जारीकर्ता साइट निरीक्षण, ऊर्जा पृथक्करण व वातावरण गैस-परीक्षण करे","परमिट प्राप्तकर्ता चेकलिस्ट भरे व खतरे पर रोके","वेल्डर व कटर प्रमाणित, व फायर वॉच उपस्थित"],vio:["अप्रमाणित लोगों को वेल्डिंग सौंपना","संयुक्त साइट निरीक्षण बिना कार्य शुरू","फायर वॉच की अनुपस्थिति"]},
+{t:"हॉट वर्क परमिट व जोखिम मूल्यांकन",s:"जोखिम मूल्यांकन व वातावरण परीक्षण के साथ हॉट वर्क परमिट जारी होता है।",req:["हॉट वर्क परमिट + JSA + चेकलिस्ट","ज्वलनशील व विषैली गैसों का परीक्षण (SF6, H2S, हाइड्रोकार्बन)","ऑक्सीजन-समृद्ध वातावरण (सांद्रता > 23.5%) में कार्य नहीं","19.5% से कम ऑक्सीजन वाले वातावरण में कार्य नहीं"],vio:["हॉट वर्क परमिट बिना कार्य","ऑक्सीजन-समृद्ध वातावरण में कार्य","वातावरण परीक्षण अनदेखा"]},
+{t:"आग व विस्फोट के खतरे",s:"चिंगारी, ताप, ज्वलनशील पदार्थ व गैस प्रणाली से उत्पन्न होते हैं।",req:["ईंधन स्रोतों को प्रज्वलन स्रोतों से अलग करें","ज्वलनशील वाष्प जमा रोकने हेतु अच्छी वेंटिलेशन","गतिविधि के दौरान LEL की निरंतर निगरानी","संपीड़ित गैस सिलेंडर वेल्डिंग क्षेत्र से दूर"],vio:["ज्वलनशील पदार्थ के पास उसे हटाए बिना वेल्डिंग","क्षतिग्रस्त गैस होज़ या खुले वाल्व","बिना वेंटिलेशन वाष्प जमा"]},
+{t:"आग रोकथाम व फायर वॉच",s:"क्षेत्र तैयार व कार्य के दौरान व बाद निगरानी की जाती है।",req:["ज्वलनशील पदार्थ 35 फीट (10.7मी) त्रिज्या में साफ करें","न हटने वाले पदार्थ हेतु आग-प्रतिरोधी बाधाएँ/कंबल","फायर वॉच निरंतर उपस्थित व अग्निशामक तैयार","कार्य के बाद 30 मिनट निगरानी ताकि सुलगने से बचा जाए"],vio:["ज्वलनशील साफ/सुरक्षित किए बिना शुरू","कार्य के तुरंत बाद फायर वॉच का जाना","अग्निशमन उपकरण न होना"]},
+{t:"विद्युत खतरे",s:"इलेक्ट्रोड, जीवित भागों या अनग्राउंडेड उपकरण छूने से उत्पन्न होते हैं।",req:["पूर्णतः इंसुलेटेड इलेक्ट्रोड होल्डर व सूखे वेल्डिंग दस्ताने","वेल्डिंग मशीन RCD-संरक्षित सर्किट पर व उचित अर्थिंग","उपयोग से पहले उपकरण निरीक्षण (स्विच, केबल, इंसुलेशन)","नम या गीले क्षेत्रों में कार्य से बचें"],vio:["क्षतिग्रस्त या गैर-इंसुलेटेड होल्डर उपयोग","गीले क्षेत्र में कार्य या धातु पर टिकना","अर्थिंग या RCD बिना मशीन"]},
+{t:"विकिरण, धुआँ व गैसें",s:"आर्क विकिरण उत्सर्जित करता है, व वेल्डिंग खतरनाक धुआँ व गैसें।",req:["गैर-ज्वलनशील स्क्रीन/पार्टीशन व विकिरण चेतावनी संकेत","आँखों हेतु फिल्टर शेड व खुली त्वचा ढँकें","वेल्डिंग धुएँ की जागरूकता: मेटल फ्यूम फीवर कर सकता है","हेक्सावैलेंट क्रोमियम (कैंसरकारी) अतिरिक्त वेंटिलेशन व सुरक्षा से सँभालें"],vio:["आर्क विकिरण से सुरक्षा बिना वेल्डिंग (आर्क आई)","बिना वेंटिलेशन या श्वसन सुरक्षा धुआँ साँस लेना","सीसा-रंगी सतहों पर बिना सावधानी कार्य"]},
+{t:"वेंटिलेशन व सीमित स्थान",s:"पर्याप्त वेंटिलेशन धुएँ व ऑक्सीजन को सुरक्षित सीमा में रखती है।",req:["मैकेनिकल वेंटिलेशन जब स्थान < 283मी³/वेल्डर या छत < 16 फीट या सीमित स्थान","लगभग 2000 फीट³/मिनट प्रति वेल्डर दर","धुएँ स्रोत के पास लोकल एक्ज़ॉस्ट (LEV)","बंद स्थान में सीसा, कैडमियम, बेरिलियम वेल्डिंग पर एयरलाइन रेस्पिरेटर"],vio:["सीमित स्थान में बिना वेंटिलेशन या रेस्पिरेटर वेल्डिंग","खींचे धुएँ को कार्य क्षेत्रों में पुनः लाना","ऑक्सीजन 19.5% से कम होना"]},
+{t:"गैस सिलेंडर",s:"सिलेंडर सुरक्षित रूप से भंडारित, स्थानांतरित व संचालित किए जाते हैं।",req:["हवादार क्षेत्र में सीधे खड़े, ताप व ज्वलनशील से दूर","अनुपयोग में वाल्व बंद व सुरक्षा कैप लगे","उचित ट्रॉली से स्थानांतरित; कभी लुढ़काएँ, गिराएँ या घसीटें नहीं","रेगुलेटर आउटलेट व टॉर्च इनलेट पर फ्लैशबैक अरेस्टर"],vio:["सिलेंडर लुढ़काना, घसीटना या बगल में रखना","सिलेंडर ताप या वेल्डिंग के पास रखना","फ्लैशबैक अरेस्टर या बैक-फ्लो प्रिवेंटर न होना"]},
+{t:"सुरक्षा उपकरण व प्रशिक्षण",s:"उपयुक्त सुरक्षा उपकरण व प्रमाणित, प्रशिक्षित वेल्डर।",req:["विकिरण से आँख बचाने हेतु उपयुक्त फिल्टर शेड वाला वेल्डिंग हेलमेट","वेल्डिंग दस्ताने, खुली त्वचा ढँकने वाले कपड़े, इंसुलेटेड जूते","85 dBA से अधिक पर श्रवण सुरक्षा (8 घंटे शिफ्ट)","SEC या अनुमोदित तृतीय-पक्ष से प्रमाणित वेल्डर"],vio:["हेलमेट बिना या गलत शेड से वेल्डिंग","शोरगुल वातावरण में श्रवण सुरक्षा न होना","अप्रमाणित लोगों को कार्य सौंपना"]}],
+swa:{t:"सुरक्षित गर्म कार्य क्रम",s:"हर गर्म कार्य दायरा निर्धारण से समापन तक व्यवस्थित क्रम से गुज़रता है ताकि सुरक्षा सुनिश्चित हो।",
+steps:["दायरा निर्धारण — कार्य निर्धारित करें व व्यावहारिक विकल्प जाँचें","जोखिम मूल्यांकन — JSA करें व हॉट वर्क परमिट जारी करें","क्षेत्र तैयार — ज्वलनशील हटाएँ, बाधाएँ व वेंटिलेशन लगाएँ","सुरक्षा — गैस परीक्षण, फायर वॉच व अग्निशमन उपकरण नियुक्त करें","निष्पादन — उपयुक्त सुरक्षा उपकरण के साथ कटिंग/वेल्डिंग","समापन — कार्य के बाद 30 मिनट निगरानी व परमिट बंद"]},
+scen:[
+{t:"एक वेल्डर ज्वलनशील पदार्थ के पास उसे हटाए या सुरक्षित किए बिना गर्म कार्य शुरू करने वाला है।",o:["रोकें व शुरू से पहले 35 फीट त्रिज्या में ज्वलनशील हटाएँ या सुरक्षित करें","अनुमति दें क्योंकि कार्य छोटा है","बस क्षेत्र को पानी से गीला करें","चिंगारी देखते हुए जारी रखें"],a:0,e:"ज्वलनशील पदार्थ 35 फीट (10.7मी) में साफ करें, व न हटने वाले को आग-प्रतिरोधी बाधाओं/कंबल से शुरू से पहले सुरक्षित करें।"},
+{t:"वेल्डिंग समाप्त हुई और टीम बिना फायर वॉच के तुरंत साइट छोड़ना चाहती है।",o:["फायर वॉच रहे व कार्य के बाद 30 मिनट साइट की निगरानी करे","चले जाएँ क्योंकि लौ बुझ गई","बस सिलेंडर बंद करें","एक घंटे बाद जाँचने आएँ"],a:0,e:"फायर वॉच को रहना चाहिए व कार्य के बाद 30 मिनट तक क्षेत्र की निगरानी करनी चाहिए ताकि सुलगने से बचा जाए।"},
+{t:"एक वेल्डर बंद स्थान में बिना वेंटिलेशन या श्वसन सुरक्षा के कार्य कर रहा है और धुआँ जमा हो रहा है।",o:["रोकें, लोकल एक्ज़ॉस्ट या एयरलाइन रेस्पिरेटर दें व वातावरण परीक्षण करें","बस दरवाज़ा खोलकर जारी रखें","तेज़ी से कार्य करें ताकि संपर्क कम हो","सामान्य पंखा पर्याप्त है"],a:0,e:"सीमित स्थानों में लोकल एक्ज़ॉस्ट या एयरलाइन रेस्पिरेटर व वातावरण परीक्षण (ऑक्सीजन ≥ 19.5%) आवश्यक ताकि दम घुटने व खतरनाक धुएँ से बचा जाए।"},
+{t:"एक कर्मचारी गैस सिलेंडर ज़मीन पर लुढ़काता व ताप स्रोत के पास बगल में रखता है।",o:["ट्रॉली उपयोग करें, व हवादार क्षेत्र में ताप से दूर सीधे खड़ा रखें","लुढ़काएँ यह तेज़ है","स्थान बचाने को बगल में रखें","अस्थायी रूप से ताप के पास छोड़ें"],a:0,e:"सिलेंडर ट्रॉली से स्थानांतरित हों, लुढ़काए या घसीटे न जाएँ, व वाल्व बंद व कैप लगे सीधे खड़े, ताप व ज्वलनशील से दूर रखे जाएँ।"},
+{t:"एक वेल्डर गीले क्षेत्र में क्षतिग्रस्त इलेक्ट्रोड होल्डर बिना वेल्डिंग दस्ताने के उपयोग करता है।",o:["रोकें, इंसुलेटेड होल्डर व सूखे दस्ताने, RCD उपयोग करें व नमी से बचें","सावधानी से जारी रखें","बस हाथ सुखाएँ","होल्डर टेप से लपेटें"],a:0,e:"पूर्णतः इंसुलेटेड होल्डर व सूखे दस्ताने उपयोग हों, मशीन RCD व उचित अर्थिंग पर, व गीले क्षेत्रों से बचें ताकि करंट से बचा जाए।"}],
+bank:[
+{q:"कटिंग व वेल्डिंग हेतु अधिकतम ऑक्सीजन सांद्रता?",o:["23.5%","30%","40%","100%"],a:0,e:"कटिंग व वेल्डिंग ऑक्सीजन-समृद्ध वातावरण (23.5% से अधिक) में नहीं की जाती।"},
+{q:"सुरक्षित कार्य हेतु न्यूनतम ऑक्सीजन स्तर?",o:["19.5%","15%","10%","25%"],a:0,e:"दम घुटने से बचने हेतु ऑक्सीजन 19.5% से कम न हो।"},
+{q:"गर्म कार्य क्षेत्र के चारों ओर ज्वलनशील साफ करने का त्रिज्या?",o:["35 फीट (10.7मी)","5 फीट","50मी","1मी"],a:0,e:"ज्वलनशील पदार्थ कार्य क्षेत्र से 35 फीट (10.7मी) त्रिज्या में साफ किए जाते हैं।"},
+{q:"कार्य समाप्त होने के बाद फायर वॉच कितनी देर निगरानी करे?",o:["30 मिनट","5 मिनट","2 घंटे","आवश्यक नहीं"],a:0,e:"फायर वॉच कार्य के बाद 30 मिनट तक साइट की निगरानी करता है ताकि सुलगने से बचा जाए।"},
+{q:"गैस प्रणाली में फ्लैशबैक को क्या रोकता है?",o:["फ्लैशबैक अरेस्टर","केवल सेफ्टी वाल्व","रेगुलेटर","होज़"],a:0,e:"फ्लैशबैक अरेस्टर रेगुलेटर आउटलेट व/या टॉर्च इनलेट पर लौ के फ्लैशबैक को रोकने हेतु लगाए जाते हैं।"},
+{q:"वेल्डिंग धुआँ निम्न में से क्या कर सकता है?",o:["मेटल फ्यूम फीवर","बेहतर साँस","अधिक ऑक्सीजन","कुछ नहीं"],a:0,e:"वेल्डिंग धुएँ का तीव्र संपर्क मेटल फ्यूम फीवर, व दीर्घ संपर्क फेफड़ों की बीमारी कर सकता है।"},
+{q:"वेल्डिंग में उत्पन्न हेक्सावैलेंट क्रोमियम (Cr6+)?",o:["कैंसरकारी","हानिरहित","एंटीऑक्सीडेंट","निष्क्रिय गैस"],a:0,e:"हेक्सावैलेंट क्रोमियम कैंसरकारी है, सँभालते समय अतिरिक्त वेंटिलेशन व सुरक्षा आवश्यक।"},
+{q:"आर्क विकिरण आँख की कौन सी स्थिति कर सकता है?",o:["आर्क आई (कॉर्निया शोथ)","बेहतर दृष्टि","नगण्य सूखापन","कुछ नहीं"],a:0,e:"UV आर्क विकिरण 'आर्क आई' (फोटोकेराटाइटिस) करता है, दीर्घ संपर्क मोतियाबिंद भी कर सकता है।"},
+{q:"किस शोर स्तर पर श्रवण सुरक्षा आवश्यक?",o:["85 dBA (8 घंटे शिफ्ट)","40 dBA","केवल 120 dBA","आवश्यक नहीं"],a:0,e:"85 dBA की 8 घंटे शिफ्ट सीमा पर उपयुक्त श्रवण सुरक्षा उपयोग होती है।"},
+{q:"वेल्डिंग में मैकेनिकल वेंटिलेशन कब आवश्यक?",o:["स्थान < 283मी³/वेल्डर, सीमित स्थान, या छत < 16 फीट","केवल खुले में","कभी नहीं","तेज़ गति पर"],a:0,e:"मैकेनिकल वेंटिलेशन जब प्रति वेल्डर 283मी³ से कम, छत 16 फीट से कम, या सीमित स्थान हो।"},
+{q:"इलेक्ट्रोड होल्डर कैसा होना चाहिए?",o:["पूर्णतः इंसुलेटेड","खुली धातु","ठंडा करने को गीला","कोई फ़र्क नहीं"],a:0,e:"पूर्णतः इंसुलेटेड होल्डर सूखे दस्ताने के साथ उपयोग हो ताकि करंट से बचा जाए।"},
+{q:"गैस सिलेंडर अनुपयोग में कैसे भंडारित हों?",o:["सीधे, वाल्व बंद व सुरक्षा कैप के साथ","ताप के पास बगल में","वाल्व खुला","बिना बाँधे"],a:0,e:"हवादार क्षेत्र में ताप से दूर सीधे, वाल्व बंद व वाल्व सुरक्षा कैप के साथ भंडारित होते हैं।"},
+{q:"कटिंग व वेल्डिंग हेतु कौन सा परमिट आवश्यक?",o:["हॉट वर्क परमिट + JSA + चेकलिस्ट","केवल मौखिक परमिट","कोई परमिट नहीं","केवल पर्यवेक्षक की अनुमति"],a:0,e:"गर्म कार्य हेतु हॉट वर्क परमिट, जोखिम मूल्यांकन/JSA व कटिंग-वेल्डिंग चेकलिस्ट शुरू से पहले आवश्यक।"},
+{q:"कार्य के दौरान व बाद आग की निगरानी हेतु कौन रहता है?",o:["फायर वॉच","ड्राइवर","विभाग प्रबंधक","कोई भी कर्मचारी"],a:0,e:"फायर वॉच निरंतर रहता है, अग्निशामक तैयार रखता है, व आवश्यकता पर अलार्म बजाता है।"}]};
+</script>
+<script>
+I18N.bn={dir:"ltr",name:"বাংলা",optLbl:["ক","খ","গ","ঘ"],
+ui:{appTitle:"কাটিং ও ওয়েল্ডিং",appSub:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",
+regTitle:"শুরু করতে নিবন্ধন করুন",regSub:"কাটিং ও ওয়েল্ডিং সচেতনতা কর্মসূচি — HSSEBL_001_CO_026",
+fName:"পূর্ণ নাম",fId:"কর্মচারী নম্বর",eName:"অনুগ্রহ করে পূর্ণ নাম লিখুন",eId:"অনুগ্রহ করে কর্মচারী নম্বর লিখুন",start:"শুরু করুন",empNo:"কর্মচারী নম্বর",
+progT:"আপনার অগ্রগতি",bdLearn:"শেখা",bdScen:"পরিস্থিতি",bdSwa:"গরম কাজ",bdQuiz:"পরীক্ষা",
+learnT:"প্রয়োজনীয়তা শিখুন",learnS:"১০টি বিষয় + নিরাপদ গরম কাজের ক্রম",
+scenT:"মাঠপর্যায়ের পরিস্থিতি",scenS:"সাইটে নিরাপদ সিদ্ধান্ত নিন",
+swaT:"গরম কাজের ক্রম সাজান",swaS:"নিরাপদ গরম কাজের ধাপ ক্রমে সাজান",
+quizT:"চূড়ান্ত পরীক্ষা",quizS:"১০টি প্রশ্ন — প্রতিটি ৩০ সেকেন্ড",quizLocked:"পরীক্ষা খুলতে আগে শেখা সম্পন্ন করুন",
+rulesTitle:"কাটিং ও ওয়েল্ডিং বিষয়সমূহ",reqT:"✓ মূল প্রয়োজনীয়তা",vioT:"✕ লঙ্ঘনের উদাহরণ",swaStepsT:"নিরাপদ গরম কাজের ক্রম",
+markRead:"পঠিত চিহ্নিত করুন",markedRead:"পঠিত ✓",
+scenTitle:"মাঠপর্যায়ের পরিস্থিতি",scenQ:"সঠিক পদক্ষেপ কোনটি?",scenOf:(a,b)=>`${a}/${b}`,next:"পরবর্তী",finish:"সমাপ্ত",
+swaTitle:"গরম কাজের ক্রম সাজান",swaIntro:"তীর বোতাম ব্যবহার করে নিরাপদ গরম কাজের ছয়টি ধাপ পরিধি নির্ধারণ থেকে সমাপ্তি পর্যন্ত সঠিক ক্রমে সাজান।",
+swaCheck:"ক্রম যাচাই করুন",swaOk:"চমৎকার! ক্রম একদম সঠিক।",swaNo:"ক্রম সঠিক নয় — সবুজ ধাপগুলো সঠিক স্থানে আছে। আবার চেষ্টা করুন।",swaRetry:"আবার চেষ্টা",
+correctT:"সঠিক উত্তর",wrongT:"ভুল উত্তর",timeUp:"সময় শেষ",
+qOf:(a,b)=>`প্রশ্ন ${a} / ${b}`,nextQ:"পরবর্তী প্রশ্ন",showRes:"ফলাফল দেখুন",
+resLbl:"ফলাফল",pass:"উত্তীর্ণ ✓",fail:"অনুত্তীর্ণ",
+passSub:p=>`অভিনন্দন! আপনি উত্তীর্ণ (পাস নম্বর ${p}%)`,failSub:p=>`পাস নম্বর ${p}% — আবার চেষ্টা করুন`,
+stCorrect:"সঠিক",stWrong:"ভুল",stTotal:"মোট প্রশ্ন",
+certK:"সমাপ্তি সনদ",certT:"কাটিং ও ওয়েল্ডিং",certMeta:(id,p,d)=>`কর্মচারী নম্বর: ${id} — ফলাফল: ${p}% — ${d}`,
+certSign:"প্রস্তুতকারক: আশরাফ আলহাজ — রিয়াদ শহরতলি বিদ্যুৎ বিভাগ",
+btnDl:"ফলাফল ডাউনলোড",btnRetake:"পুনরায় পরীক্ষা",btnHome:"মূল পাতা",
+adminTitle:"অ্যাডমিন প্যানেল",adminH:"প্রশিক্ষণার্থীদের তথ্য",adminP:"তথ্য দেখতে অ্যাডমিন কোড লিখুন",
+fCode:"অ্যাডমিন কোড",eCode:"কোড সঠিক নয়",btnUnlock:"প্রবেশ",
+adminData:"প্রশিক্ষণার্থীদের রেকর্ড",aTotal:"প্রশিক্ষণার্থী",aPass:"উত্তীর্ণ",aAvg:"গড়",
+thName:"নাম",thId:"কর্মচারী নম্বর",thScore:"ফলাফল",thStatus:"অবস্থা",thDate:"তারিখ",
+stPass:"উত্তীর্ণ",stFail:"অনুত্তীর্ণ",emptyMsg:"এখনো কোনো প্রশিক্ষণার্থী নিবন্ধিত হয়নি।",
+btnCsv:"Excel/CSV ডাউনলোড",btnRefresh:"রিফ্রেশ",btnCopy:"ডেটা কপি করুন (CSV)",
+noteStore:"ℹ️ ডেটা স্থায়ীভাবে সংরক্ষিত ও সকল ব্যবহারকারীর মধ্যে ভাগ করা।",
+noteMem:"⚠️ স্থায়ী সংরক্ষণ সম্ভব নয় — ডেটা শুধু এই সেশনের জন্য।",
+ftSig:"প্রস্তুতকারক: আশরাফ আলহাজ",ftOrg:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",ftAdmin:"অ্যাডমিন প্যানেল",
+tNoData:"কোনো ডেটা নেই",tCopied:"ডেটা কপি হয়েছে",tDl:"ফাইল ডাউনলোড হয়েছে",tDlRes:"ফলাফল ডাউনলোড হয়েছে",tRefresh:"রিফ্রেশ হয়েছে",
+tLearnDone:"🎉 শেখার ধাপ সম্পন্ন!",tScenDone:"🎯 পরিস্থিতি সম্পন্ন!",tSwaDone:"🔥 নিরাপদ গরম কাজের ক্রমে দক্ষতা অর্জন!",tLocked:"আগে শেখার ধাপ সম্পন্ন করুন",
+csvHead:["নাম","কর্মচারী নম্বর","ফলাফল %","সঠিক","মোট","অবস্থা","তারিখ"]},
+rules:[
+{t:"কাটিং ও ওয়েল্ডিং (গরম কাজ) শনাক্তকরণ",s:"কাটিং ও ওয়েল্ডিং 'গরম কাজ' যা তাপ ও স্ফুলিঙ্গ তৈরি করে, এবং শুধু সম্ভাব্য বিকল্প যাচাইয়ের পর করা হয়।",req:["নির্ধারিত এলাকা বা পারমিট-প্রয়োজনীয় এলাকায় করা হয়","কাটিং: অক্সিজেন (অক্সি-অ্যাসিটিলিন), আর্ক, গ্রাইন্ডিং, প্লাজমা","ওয়েল্ডিং: SMAW, TIG, MIG, FCAW, SAW","শুরুর আগে কাজের পরিধি সুনির্দিষ্টভাবে নির্ধারণ করুন"],vio:["নিরাপদ বিকল্প যাচাই ছাড়া শুরু","নির্ধারিত এলাকার বাইরে পারমিট ছাড়া গরম কাজ","কাজের পরিধি নির্ধারণ না করা"]},
+{t:"ভূমিকা ও দায়িত্ব",s:"গুরুত্বপূর্ণ নিরাপত্তা ভূমিকা গরম কাজকে নিরাপদ করে।",req:["এরিয়া অথরিটি হট ওয়ার্ক পারমিট যাচাই ও মেয়াদ নির্ধারণ করে","পারমিট ইস্যুকারী সাইট পরিদর্শন, শক্তি বিচ্ছিন্ন ও বায়ু গ্যাস-পরীক্ষা করে","পারমিট গ্রহীতা চেকলিস্ট পূরণ ও ঝুঁকিতে থামায়","ওয়েল্ডার ও কাটার সনদপ্রাপ্ত, ও ফায়ার ওয়াচ উপস্থিত"],vio:["অসনদপ্রাপ্তদের ওয়েল্ডিং দেওয়া","যৌথ সাইট পরিদর্শন ছাড়া কাজ শুরু","ফায়ার ওয়াচের অনুপস্থিতি"]},
+{t:"হট ওয়ার্ক পারমিট ও ঝুঁকি মূল্যায়ন",s:"ঝুঁকি মূল্যায়ন ও বায়ু পরীক্ষাসহ হট ওয়ার্ক পারমিট ইস্যু হয়।",req:["হট ওয়ার্ক পারমিট + JSA + চেকলিস্ট","দাহ্য ও বিষাক্ত গ্যাস পরীক্ষা (SF6, H2S, হাইড্রোকার্বন)","অক্সিজেন-সমৃদ্ধ বায়ুমণ্ডলে (ঘনত্ব > ২৩.৫%) কাজ নয়","১৯.৫%-এর কম অক্সিজেনের বায়ুতে কাজ নয়"],vio:["হট ওয়ার্ক পারমিট ছাড়া কাজ","অক্সিজেন-সমৃদ্ধ বায়ুমণ্ডলে কাজ","বায়ু পরীক্ষা উপেক্ষা"]},
+{t:"আগুন ও বিস্ফোরণ ঝুঁকি",s:"স্ফুলিঙ্গ, তাপ, দাহ্য পদার্থ ও গ্যাস ব্যবস্থা থেকে সৃষ্টি হয়।",req:["জ্বালানি উৎসকে অগ্নি-উৎস থেকে আলাদা করুন","দাহ্য বাষ্প জমা রোধে ভালো ভেন্টিলেশন","কার্যক্রমের সময় LEL-এর ধারাবাহিক পর্যবেক্ষণ","সংকুচিত গ্যাস সিলিন্ডার ওয়েল্ডিং এলাকা থেকে দূরে"],vio:["দাহ্য পদার্থের কাছে না সরিয়ে ওয়েল্ডিং","ক্ষতিগ্রস্ত গ্যাস হোস বা খোলা ভালভ","ভেন্টিলেশন ছাড়া বাষ্প জমা"]},
+{t:"আগুন প্রতিরোধ ও ফায়ার ওয়াচ",s:"এলাকা প্রস্তুত ও কাজ চলাকালে ও পরে পর্যবেক্ষণ করা হয়।",req:["দাহ্য পদার্থ ৩৫ ফুট (১০.৭মি) ব্যাসার্ধে পরিষ্কার করুন","না-সরানো পদার্থের জন্য আগুন-প্রতিরোধী বাধা/কম্বল","ফায়ার ওয়াচ ধারাবাহিক উপস্থিত ও অগ্নিনির্বাপক প্রস্তুত","কাজের পর ৩০ মিনিট পর্যবেক্ষণ যাতে ধিকিধিকি জ্বলা এড়ানো যায়"],vio:["দাহ্য পরিষ্কার/সুরক্ষিত ছাড়া শুরু","কাজের পরপরই ফায়ার ওয়াচের চলে যাওয়া","অগ্নিনির্বাপণ সরঞ্জাম না থাকা"]},
+{t:"বৈদ্যুতিক ঝুঁকি",s:"ইলেকট্রোড, সক্রিয় অংশ বা আন-আর্থড সরঞ্জাম স্পর্শ থেকে সৃষ্টি হয়।",req:["সম্পূর্ণ ইনসুলেটেড ইলেকট্রোড হোল্ডার ও শুকনো ওয়েল্ডিং গ্লাভস","ওয়েল্ডিং মেশিন RCD-সুরক্ষিত সার্কিটে ও সঠিক আর্থিং","ব্যবহারের আগে সরঞ্জাম পরিদর্শন (সুইচ, ক্যাবল, ইনসুলেশন)","স্যাঁতসেঁতে বা ভেজা এলাকায় কাজ এড়ান"],vio:["ক্ষতিগ্রস্ত বা অ-ইনসুলেটেড হোল্ডার ব্যবহার","ভেজা এলাকায় কাজ বা ধাতুতে হেলান","আর্থিং বা RCD ছাড়া মেশিন"]},
+{t:"বিকিরণ, ধোঁয়া ও গ্যাস",s:"আর্ক বিকিরণ নির্গত করে, ও ওয়েল্ডিং বিপজ্জনক ধোঁয়া ও গ্যাস।",req:["অ-দাহ্য স্ক্রিন/পার্টিশন ও বিকিরণ সতর্কতা সাইন","চোখের জন্য ফিল্টার শেড ও উন্মুক্ত ত্বক ঢাকুন","ওয়েল্ডিং ধোঁয়া সম্পর্কে সচেতনতা: মেটাল ফিউম ফিভার হতে পারে","হেক্সাভ্যালেন্ট ক্রোমিয়াম (কার্সিনোজেন) অতিরিক্ত ভেন্টিলেশন ও সুরক্ষায় সামলান"],vio:["আর্ক বিকিরণ থেকে সুরক্ষা ছাড়া ওয়েল্ডিং (আর্ক আই)","ভেন্টিলেশন বা শ্বাস সুরক্ষা ছাড়া ধোঁয়া শ্বাস নেওয়া","সীসা-রঙা পৃষ্ঠে সতর্কতা ছাড়া কাজ"]},
+{t:"ভেন্টিলেশন ও আবদ্ধ স্থান",s:"পর্যাপ্ত ভেন্টিলেশন ধোঁয়া ও অক্সিজেন নিরাপদ সীমায় রাখে।",req:["যান্ত্রিক ভেন্টিলেশন যখন স্থান < ২৮৩মি³/ওয়েল্ডার বা ছাদ < ১৬ ফুট বা আবদ্ধ স্থান","প্রতি ওয়েল্ডারে প্রায় ২০০০ ফুট³/মিনিট হার","ধোঁয়ার উৎসের কাছে লোকাল এক্সহস্ট (LEV)","বদ্ধ স্থানে সীসা, ক্যাডমিয়াম, বেরিলিয়াম ওয়েল্ডিংয়ে এয়ারলাইন রেসপিরেটর"],vio:["আবদ্ধ স্থানে ভেন্টিলেশন বা রেসপিরেটর ছাড়া ওয়েল্ডিং","টানা ধোঁয়া কাজের এলাকায় পুনরায় আনা","অক্সিজেন ১৯.৫%-এর নিচে নামা"]},
+{t:"গ্যাস সিলিন্ডার",s:"সিলিন্ডার নিরাপদে সংরক্ষণ, স্থানান্তর ও পরিচালনা করা হয়।",req:["বায়ুচলাচলপূর্ণ স্থানে খাড়া, তাপ ও দাহ্য থেকে দূরে","অব্যবহারে ভালভ বন্ধ ও সুরক্ষা ক্যাপ লাগানো","উপযুক্ত ট্রলিতে স্থানান্তর; কখনো গড়াবেন, ফেলবেন বা টানবেন না","রেগুলেটর আউটলেট ও টর্চ ইনলেটে ফ্ল্যাশব্যাক অ্যারেস্টর"],vio:["সিলিন্ডার গড়ানো, টানা বা পাশে রাখা","সিলিন্ডার তাপ বা ওয়েল্ডিংয়ের কাছে রাখা","ফ্ল্যাশব্যাক অ্যারেস্টর বা ব্যাক-ফ্লো প্রিভেন্টার না থাকা"]},
+{t:"সুরক্ষা সরঞ্জাম ও প্রশিক্ষণ",s:"উপযুক্ত সুরক্ষা সরঞ্জাম ও সনদপ্রাপ্ত, প্রশিক্ষিত ওয়েল্ডার।",req:["বিকিরণ থেকে চোখ বাঁচাতে উপযুক্ত ফিল্টার শেডযুক্ত ওয়েল্ডিং হেলমেট","ওয়েল্ডিং গ্লাভস, উন্মুক্ত ত্বক ঢাকা পোশাক, ইনসুলেটেড জুতা","৮৫ dBA-র বেশিতে শ্রবণ সুরক্ষা (৮ ঘণ্টা শিফট)","SEC বা অনুমোদিত তৃতীয়-পক্ষ থেকে সনদপ্রাপ্ত ওয়েল্ডার"],vio:["হেলমেট ছাড়া বা ভুল শেডে ওয়েল্ডিং","কোলাহলপূর্ণ পরিবেশে শ্রবণ সুরক্ষা না থাকা","অসনদপ্রাপ্তদের কাজ দেওয়া"]}],
+swa:{t:"নিরাপদ গরম কাজের ক্রম",s:"প্রতিটি গরম কাজ পরিধি নির্ধারণ থেকে সমাপ্তি পর্যন্ত সুসংগঠিত ক্রমে যায় যাতে নিরাপত্তা নিশ্চিত হয়।",
+steps:["পরিধি নির্ধারণ — কাজ নির্ধারণ ও সম্ভাব্য বিকল্প যাচাই","ঝুঁকি মূল্যায়ন — JSA করুন ও হট ওয়ার্ক পারমিট ইস্যু করুন","এলাকা প্রস্তুত — দাহ্য সরান, বাধা ও ভেন্টিলেশন স্থাপন","সুরক্ষা — গ্যাস পরীক্ষা, ফায়ার ওয়াচ ও অগ্নিনির্বাপণ সরঞ্জাম নিযুক্ত","বাস্তবায়ন — উপযুক্ত সুরক্ষা সরঞ্জামসহ কাটিং/ওয়েল্ডিং","সমাপ্তি — কাজের পর ৩০ মিনিট পর্যবেক্ষণ ও পারমিট বন্ধ"]},
+scen:[
+{t:"একজন ওয়েল্ডার দাহ্য পদার্থের কাছে তা না সরিয়ে বা সুরক্ষিত না করে গরম কাজ শুরু করতে যাচ্ছেন।",o:["থামুন ও শুরুর আগে ৩৫ ফুট ব্যাসার্ধে দাহ্য সরান বা সুরক্ষিত করুন","অনুমতি দিন কারণ কাজ ছোট","শুধু এলাকা পানিতে ভেজান","স্ফুলিঙ্গ দেখতে দেখতে চালিয়ে যান"],a:0,e:"দাহ্য পদার্থ ৩৫ ফুট (১০.৭মি) পরিষ্কার করুন, ও না-সরানো পদার্থ আগুন-প্রতিরোধী বাধা/কম্বলে শুরুর আগে সুরক্ষিত করুন।"},
+{t:"ওয়েল্ডিং শেষ ও দল ফায়ার ওয়াচ ছাড়াই সঙ্গে সঙ্গে সাইট ছাড়তে চায়।",o:["ফায়ার ওয়াচ থাকুক ও কাজের পর ৩০ মিনিট সাইট পর্যবেক্ষণ করুক","চলে যান কারণ শিখা নিভে গেছে","শুধু সিলিন্ডার বন্ধ করুন","এক ঘণ্টা পরে যাচাই করতে আসুন"],a:0,e:"ফায়ার ওয়াচকে থাকতে হবে ও কাজের পর ৩০ মিনিট পর্যন্ত এলাকা পর্যবেক্ষণ করতে হবে যাতে ধিকিধিকি জ্বলা এড়ানো যায়।"},
+{t:"একজন ওয়েল্ডার বদ্ধ স্থানে ভেন্টিলেশন বা শ্বাস সুরক্ষা ছাড়া কাজ করছেন এবং ধোঁয়া জমছে।",o:["থামুন, লোকাল এক্সহস্ট বা এয়ারলাইন রেসপিরেটর দিন ও বায়ু পরীক্ষা করুন","শুধু দরজা খুলে চালিয়ে যান","দ্রুত কাজ করুন যাতে সংস্পর্শ কমে","সাধারণ ফ্যানই যথেষ্ট"],a:0,e:"আবদ্ধ স্থানে লোকাল এক্সহস্ট বা এয়ারলাইন রেসপিরেটর ও বায়ু পরীক্ষা (অক্সিজেন ≥ ১৯.৫%) আবশ্যক যাতে শ্বাসরোধ ও বিপজ্জনক ধোঁয়া এড়ানো যায়।"},
+{t:"একজন কর্মী গ্যাস সিলিন্ডার মাটিতে গড়ান ও তাপ উৎসের কাছে পাশে রাখেন।",o:["ট্রলি ব্যবহার করুন, ও বায়ুচলাচলপূর্ণ স্থানে তাপ থেকে দূরে খাড়া রাখুন","গড়ান এটি দ্রুত","স্থান বাঁচাতে পাশে রাখুন","সাময়িকভাবে তাপের কাছে রাখুন"],a:0,e:"সিলিন্ডার ট্রলিতে স্থানান্তর হবে, গড়ানো বা টানা হবে না, ও ভালভ বন্ধ ও ক্যাপ লাগানো খাড়া, তাপ ও দাহ্য থেকে দূরে রাখা হবে।"},
+{t:"একজন ওয়েল্ডার ভেজা এলাকায় ক্ষতিগ্রস্ত ইলেকট্রোড হোল্ডার ওয়েল্ডিং গ্লাভস ছাড়া ব্যবহার করেন।",o:["থামুন, ইনসুলেটেড হোল্ডার ও শুকনো গ্লাভস, RCD ব্যবহার করুন ও আর্দ্রতা এড়ান","সতর্কতার সাথে চালিয়ে যান","শুধু হাত শুকান","হোল্ডার টেপে জড়ান"],a:0,e:"সম্পূর্ণ ইনসুলেটেড হোল্ডার ও শুকনো গ্লাভস ব্যবহার হবে, মেশিন RCD ও সঠিক আর্থিংয়ে, ও ভেজা এলাকা এড়াতে হবে যাতে বিদ্যুৎস্পৃষ্ট এড়ানো যায়।"}],
+bank:[
+{q:"কাটিং ও ওয়েল্ডিংয়ের জন্য সর্বোচ্চ অক্সিজেন ঘনত্ব?",o:["২৩.৫%","৩০%","৪০%","১০০%"],a:0,e:"কাটিং ও ওয়েল্ডিং অক্সিজেন-সমৃদ্ধ বায়ুমণ্ডলে (২৩.৫%-এর বেশি) করা হয় না।"},
+{q:"নিরাপদ কাজের জন্য ন্যূনতম অক্সিজেন স্তর?",o:["১৯.৫%","১৫%","১০%","২৫%"],a:0,e:"শ্বাসরোধ এড়াতে অক্সিজেন ১৯.৫%-এর নিচে নামবে না।"},
+{q:"গরম কাজের এলাকার চারপাশে দাহ্য পরিষ্কারের ব্যাসার্ধ?",o:["৩৫ ফুট (১০.৭মি)","৫ ফুট","৫০মি","১মি"],a:0,e:"দাহ্য পদার্থ কাজের এলাকা থেকে ৩৫ ফুট (১০.৭মি) ব্যাসার্ধে পরিষ্কার করা হয়।"},
+{q:"কাজ শেষের পর ফায়ার ওয়াচ কতক্ষণ পর্যবেক্ষণ করে?",o:["৩০ মিনিট","৫ মিনিট","২ ঘণ্টা","প্রয়োজন নেই"],a:0,e:"ফায়ার ওয়াচ কাজের পর ৩০ মিনিট পর্যন্ত সাইট পর্যবেক্ষণ করে যাতে ধিকিধিকি জ্বলা এড়ানো যায়।"},
+{q:"গ্যাস ব্যবস্থায় ফ্ল্যাশব্যাক কী রোধ করে?",o:["ফ্ল্যাশব্যাক অ্যারেস্টর","শুধু সেফটি ভালভ","রেগুলেটর","হোস"],a:0,e:"ফ্ল্যাশব্যাক অ্যারেস্টর রেগুলেটর আউটলেট ও/বা টর্চ ইনলেটে শিখার ফ্ল্যাশব্যাক রোধে লাগানো হয়।"},
+{q:"ওয়েল্ডিং ধোঁয়া নিচের কোনটি করতে পারে?",o:["মেটাল ফিউম ফিভার","উন্নত শ্বাস","বেশি অক্সিজেন","কিছু না"],a:0,e:"ওয়েল্ডিং ধোঁয়ার তীব্র সংস্পর্শ মেটাল ফিউম ফিভার, ও দীর্ঘ সংস্পর্শ ফুসফুসের রোগ করতে পারে।"},
+{q:"ওয়েল্ডিংয়ে সৃষ্ট হেক্সাভ্যালেন্ট ক্রোমিয়াম (Cr6+)?",o:["কার্সিনোজেন","নিরাপদ","অ্যান্টিঅক্সিডেন্ট","নিষ্ক্রিয় গ্যাস"],a:0,e:"হেক্সাভ্যালেন্ট ক্রোমিয়াম কার্সিনোজেন, সামলানোর সময় অতিরিক্ত ভেন্টিলেশন ও সুরক্ষা প্রয়োজন।"},
+{q:"আর্ক বিকিরণ চোখের কোন অবস্থা করতে পারে?",o:["আর্ক আই (কর্নিয়ার প্রদাহ)","উন্নত দৃষ্টি","নগণ্য শুষ্কতা","কিছু না"],a:0,e:"UV আর্ক বিকিরণ 'আর্ক আই' (ফটোকেরাটাইটিস) করে, দীর্ঘ সংস্পর্শ ছানিও করতে পারে।"},
+{q:"কোন শব্দ স্তরে শ্রবণ সুরক্ষা প্রয়োজন?",o:["৮৫ dBA (৮ ঘণ্টা শিফট)","৪০ dBA","শুধু ১২০ dBA","প্রয়োজন নেই"],a:0,e:"৮৫ dBA-র ৮ ঘণ্টা শিফট সীমায় উপযুক্ত শ্রবণ সুরক্ষা ব্যবহৃত হয়।"},
+{q:"ওয়েল্ডিংয়ে যান্ত্রিক ভেন্টিলেশন কখন প্রয়োজন?",o:["স্থান < ২৮৩মি³/ওয়েল্ডার, আবদ্ধ স্থান, বা ছাদ < ১৬ ফুট","শুধু খোলা জায়গায়","কখনো নয়","উচ্চ গতিতে"],a:0,e:"যান্ত্রিক ভেন্টিলেশন যখন প্রতি ওয়েল্ডারে ২৮৩মি³-এর কম, ছাদ ১৬ ফুটের কম, বা আবদ্ধ স্থান।"},
+{q:"ইলেকট্রোড হোল্ডার কেমন হওয়া উচিত?",o:["সম্পূর্ণ ইনসুলেটেড","খোলা ধাতু","ঠান্ডা করতে ভেজা","কোনো পার্থক্য নেই"],a:0,e:"সম্পূর্ণ ইনসুলেটেড হোল্ডার শুকনো গ্লাভসসহ ব্যবহার হবে যাতে বিদ্যুৎস্পৃষ্ট এড়ানো যায়।"},
+{q:"গ্যাস সিলিন্ডার অব্যবহারে কীভাবে সংরক্ষণ হয়?",o:["খাড়া, ভালভ বন্ধ ও সুরক্ষা ক্যাপসহ","তাপের কাছে পাশে","ভালভ খোলা","না বেঁধে"],a:0,e:"বায়ুচলাচলপূর্ণ স্থানে তাপ থেকে দূরে খাড়া, ভালভ বন্ধ ও ভালভ সুরক্ষা ক্যাপসহ সংরক্ষণ করা হয়।"},
+{q:"কাটিং ও ওয়েল্ডিংয়ের জন্য কোন পারমিট প্রয়োজন?",o:["হট ওয়ার্ক পারমিট + JSA + চেকলিস্ট","শুধু মৌখিক পারমিট","কোনো পারমিট নয়","শুধু সুপারভাইজারের অনুমতি"],a:0,e:"গরম কাজের জন্য হট ওয়ার্ক পারমিট, ঝুঁকি মূল্যায়ন/JSA ও কাটিং-ওয়েল্ডিং চেকলিস্ট শুরুর আগে প্রয়োজন।"},
+{q:"কাজ চলাকালে ও পরে আগুন পর্যবেক্ষণে কে থাকে?",o:["ফায়ার ওয়াচ","চালক","বিভাগীয় ব্যবস্থাপক","যেকোনো কর্মী"],a:0,e:"ফায়ার ওয়াচ ধারাবাহিকভাবে থাকে, অগ্নিনির্বাপক প্রস্তুত রাখে, ও প্রয়োজনে অ্যালার্ম বাজায়।"}]};
+</script>
+<script>
+Object.keys(I18N).forEach(k=>{const u=I18N[k].ui;u.progLbl=u.progT;u.quizHint=u.quizLocked;});
+const st={read:new Set(),scenDone:false,swaDone:false,quizDone:false};
+function T(){return I18N[LANG];}
+const RULE_COUNT=11;
+function learnDone(){return st.read.size>=RULE_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.swaDone;}
+function updateProgress(){
+  let p=(st.read.size/RULE_COUNT)*40;
+  if(st.scenDone)p+=20; if(st.swaDone)p+=15; if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%"; $("#prog-pct").textContent=num(p)+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-swa").classList.toggle("done",st.swaDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=num(st.read.size)+"/"+num(RULE_COUNT);
+}
+function applyLang(l){
+  LANG=l;const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.body.setAttribute("data-lang",l);
+  $("#lang-cur").textContent=t.name;
+  document.querySelectorAll(".lang-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t.ui[k]==="string")el.textContent=t.ui[k];});
+  buildRules();buildSWA();
+  if(currentUser)$("#w-id").textContent=t.ui.empNo+": "+currentUser.id;
+  if(!$("#scr-quiz").classList.contains("hidden"))renderQ(true);
+  if(!$("#scr-scen").classList.contains("hidden"))renderScen(true);
+  if(!$("#scr-result").classList.contains("hidden"))renderResultTexts();
+  if(!$("#scr-admin").classList.contains("hidden"))renderAdmin();
+  updateProgress();
+  try{localStorage.setItem("cw_lang",l);}catch(e){}
+}
+$("#lang-btn").addEventListener("click",e=>{e.stopPropagation();$("#lang-menu").classList.toggle("open");});
+document.addEventListener("click",()=>$("#lang-menu").classList.remove("open"));
+document.querySelectorAll(".lang-item").forEach(b=>b.addEventListener("click",()=>{applyLang(b.dataset.lang);$("#lang-menu").classList.remove("open");}));
+function buildRules(){
+  const t=T(),wrap=$("#rules-list");let h="";
+  const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  t.rules.forEach((r,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="rule${rd?" read":""}"><div class="rule-head" data-rule>
+      <div class="rule-num">${rd?"✓":num(i+1)}</div><div class="rule-ico">${ICONS[i]}</div>
+      <div class="rule-ttl">${r.t}</div>
+      <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="rule-body"><div class="rule-inner">
+      <div class="stmt">${r.s}</div>
+      <div class="lst-ttl req">${t.ui.reqT}</div><ul class="tick req">${r.req.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lst-ttl vio">${t.ui.vioT}</div><ul class="tick vio">${r.vio.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${CHK}${rd?t.ui.markedRead:t.ui.markRead}</button>
+    </div></div></div>`;
+  });
+  const si=10,srd=st.read.has(si);
+  h+=`<div class="rule${srd?" read":""}"><div class="rule-head" data-rule>
+    <div class="rule-num" style="${srd?'':'background:var(--orange)'}">${srd?"✓":"!"}</div>
+    <div class="rule-ico" style="background:#fdf0e3;color:var(--orange)">${ICO_STOP}</div>
+    <div class="rule-ttl">${t.swa.t}</div>
+    <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div><div class="rule-body"><div class="rule-inner">
+    <div class="stmt" style="border-color:var(--orange);background:#fff7ec;color:#8a5a14">${t.swa.s}</div>
+    <div class="lst-ttl req" style="color:var(--navy)">${t.ui.swaStepsT}</div>
+    <ul class="tick req">${t.swa.steps.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <button class="read-btn${srd?" done":""}" data-read="${si}">${CHK}${srd?t.ui.markedRead:t.ui.markRead}</button>
+  </div></div></div>`;
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-rule]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".rule.open").forEach(o=>{o.classList.remove("open");o.querySelector(".rule-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildRules();updateProgress();
+    if(finished){toast(T().ui.tLearnDone);burst();}
+  }));
+}
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(keep){
+  const t=T(),item=t.scen[sc.i];
+  if(!keep)sc.answered=false;
+  $("#scen-mini").textContent=t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-bar").style.width=((sc.i+1)/t.scen.length*100)+"%";
+  $("#scen-ico").innerHTML=`<span style="font-size:26px">${SCEN_ICO[sc.i%SCEN_ICO.length]}</span>`;
+  document.querySelector(".scen-img").style.background=SCEN_BG[sc.i%SCEN_BG.length];
+  $("#scen-tag").textContent=t.ui.scenT+" "+t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-title").textContent=t.rules[[4,4,7,8,5][sc.i]].t;
+  $("#scen-q").textContent=item.t+" — "+t.ui.scenQ;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===t.scen.length-1?t.ui.finish:t.ui.next;
+}
+function pickScen(pos){
+  if(sc.answered)return;sc.answered=true;
+  const t=T(),item=t.scen[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+t.ui.wrongT}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  const t=T();
+  if(sc.i<t.scen.length-1){sc.i++;renderScen();}
+  else{ if(!st.scenDone){st.scenDone=true;updateProgress();toast(t.ui.tScenDone);burst();} setTimeout(()=>show("home"),600); }
+});
+let swaOrder=[];
+function buildSWA(){
+  const t=T();
+  $("#swa-intro").textContent=t.ui.swaIntro;
+  if(swaOrder.length!==t.swa.steps.length){ do{swaOrder=shuffle([0,1,2,3,4,5]);}while(swaOrder.every((v,i)=>v===i)); }
+  renderSWA();
+}
+function renderSWA(marks){
+  const t=T(),list=$("#order-list");if(!list)return;list.innerHTML="";
+  const UP='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  swaOrder.forEach((si,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(si===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${num(pos+1)}</span><span style="flex:1">${t.swa.steps[si]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>${UP}</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===swaOrder.length-1?"disabled":""}>${DN}</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[swaOrder[i-1],swaOrder[i]]=[swaOrder[i],swaOrder[i-1]];renderSWA();$("#swa-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[swaOrder[i+1],swaOrder[i]]=[swaOrder[i],swaOrder[i+1]];renderSWA();$("#swa-exp").className="explain";}));
+}
+$("#swa-check").addEventListener("click",()=>{
+  const t=T(),ok=swaOrder.every((v,i)=>v===i);
+  renderSWA(true);
+  const e=$("#swa-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.swaOk:"✕ "+t.ui.swaNo}</b>`;
+  if(ok&&!st.swaDone){st.swaDone=true;updateProgress();toast(t.ui.tSwaDone);burst();setTimeout(()=>show("home"),1700);}
+});
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const bank=T().bank;
+  const idxs=shuffle(bank.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,bank.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(bank[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(keep){
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi];
+  if(!keep){quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;}
+  $("#qcount").textContent=t.ui.qOf(quiz.idx+1,quiz.set.length);
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").textContent=src.q;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?t.ui.showRes:t.ui.nextQ;
+  const e=$("#q-exp");
+  if(quiz.answered){
+    mark(quiz.picked);
+    const ok=quiz.picked===it.cp;
+    e.className="explain show "+(ok?"ok":"no");
+    e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(quiz.picked===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+    $("#btn-next").classList.remove("hidden");
+    clearInterval(quiz.timer);$("#tnum").textContent=num(Math.max(quiz.left,0));
+  }else{
+    e.className="explain";e.innerHTML="";
+    $("#btn-next").classList.add("hidden");
+    startTimer(keep);
+  }
+}
+function startTimer(resume){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  if(!resume)quiz.left=SEC_PER_Q;
+  tEl.classList.toggle("warn",quiz.left<=10);nEl.textContent=num(quiz.left);
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=num(Math.max(quiz.left,0));
+    if(quiz.left<=10)tEl.classList.add("warn");
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(p===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{ if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz(); });
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+  saveParticipant({name:currentUser.name,id:currentUser.id,score:pct,correct:quiz.correct,total,passed,date:ds,ts:Date.now()});
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  $("#r-pct").textContent=num(r.pct)+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=num(r.correct);
+  $("#r-wrong").textContent=num(r.wrong);
+  $("#r-total").textContent=num(r.total);
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?t.ui.pass:t.ui.fail;
+  $("#r-sub").textContent=r.passed?t.ui.passSub(PASS_MARK):t.ui.failSub(PASS_MARK);
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=t.ui.certMeta(currentUser.id,r.pct,r.date);
+  const cs=$("#ct-sign");if(cs)cs.textContent=t.ui.certSign;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+const KEY="cw_rsed:";let mem={};
+const hasStore=(typeof window!=="undefined"&&window.storage&&typeof window.storage.set==="function");
+async function saveParticipant(rec){
+  const k=KEY+rec.id;
+  try{if(hasStore)await window.storage.set(k,JSON.stringify(rec),true);else mem[k]=rec;}catch(e){mem[k]=rec;}
+}
+async function loadParticipants(){
+  let l=[];
+  try{
+    if(hasStore){
+      const res=await window.storage.list(KEY,true);const keys=(res&&res.keys)||[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)l.push(JSON.parse(r.value));}catch(e){}}
+    }else l=Object.values(mem);
+  }catch(e){l=Object.values(mem);}
+  l.sort((a,b)=>(b.ts||0)-(a.ts||0));return l;
+}
+async function renderAdmin(){
+  const t=T(),list=await loadParticipants(),tb=$("#tbody");tb.innerHTML="";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const pass=list.filter(r=>r.passed).length;
+  const avg=list.length?Math.round(list.reduce((s,r)=>s+(r.score||0),0)/list.length):0;
+  $("#a-total").textContent=num(list.length);$("#a-pass").textContent=num(pass);$("#a-avg").textContent=num(avg)+"%";
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${num(r.score)}%</td><td class="${r.passed?'pass':'fail'}">${r.passed?t.ui.stPass:t.ui.stFail}</td><td>${esc(r.date||'')}</td>`;
+    tb.appendChild(tr);
+  });
+  const rows=list.map(r=>[r.name,r.id,r.score,r.correct,r.total,r.passed?t.ui.stPass:t.ui.stFail,r.date]);
+  const csv=[t.ui.csvHead,...rows].map(row=>row.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const out=$("#csv-out");if(out)out.value=list.length?csv:"";
+  window._csv=csv;window._cnt=list.length;
+  const nt=$("#store-note");if(nt)nt.textContent=hasStore?t.ui.noteStore:t.ui.noteMem;
+}
+function dlCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{
+    const b=new Blob(["﻿"+window._csv],{type:"text/csv;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="CW_RSED_trainees.csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDl);
+  }catch(e){toast(t.ui.tNoData);}
+}
+async function cpCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{await navigator.clipboard.writeText(window._csv);toast(t.ui.tCopied);}
+  catch(e){const ta=$("#csv-out");if(ta){ta.select();document.execCommand("copy");}toast(t.ui.tCopied);}
+}
+function dlResult(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  const txt=`${t.ui.certK} — ${t.ui.certT}\n${t.ui.ftOrg}\nHSSEBL_001_CO_026\n\n${t.ui.fName}: ${currentUser.name}\n${t.ui.empNo}: ${currentUser.id}\n${t.ui.resLbl}: ${r.pct}%\n${t.ui.stCorrect}: ${r.correct}/${r.total}\n${r.passed?t.ui.stPass:t.ui.stFail}\n${r.date}\n\n${t.ui.ftSig}`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`CW_result_${currentUser.id}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDlRes);
+  }catch(e){try{navigator.clipboard.writeText(txt);toast(t.ui.tCopied);}catch(_){}}
+}
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim(),id=$("#f-id").value.trim();
+  let ok=true;
+  $("#e-name").classList.toggle("show",!nm);if(!nm)ok=false;
+  $("#e-id").classList.toggle("show",!id);if(!id)ok=false;
+  if(!ok)return;
+  currentUser={name:nm,id};
+  $("#w-name").textContent=nm;
+  $("#w-id").textContent=T().ui.empNo+": "+id;
+  $("#ava").textContent=nm[0]||"?";
+  updateProgress();show("home");
+});
+["f-name","f-id"].forEach(i=>$("#"+i).addEventListener("input",()=>$("#e-"+i.split("-")[1]).classList.remove("show")));
+$("#f-id").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-swa").addEventListener("click",()=>{buildSWA();$("#swa-exp").className="explain";show("swa");});
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast(T().ui.tLocked);return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+$("#open-admin").addEventListener("click",()=>{$("#f-code").value="";$("#e-code").classList.remove("show");show("admin-gate");});
+$("#btn-unlock").addEventListener("click",()=>{ if($("#f-code").value.trim()===ADMIN_CODE){show("admin");renderAdmin();} else $("#e-code").classList.add("show"); });
+$("#f-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-unlock").click();});
+$("#admin-back").addEventListener("click",()=>show(currentUser?"home":"reg"));
+$("#btn-csv").addEventListener("click",dlCSV);
+const bc=$("#btn-copy");if(bc)bc.addEventListener("click",cpCSV);
+$("#btn-refresh").addEventListener("click",()=>{renderAdmin();toast(T().ui.tRefresh);});
+let sl="ar";try{sl=localStorage.getItem("cw_lang")||"ar";}catch(e){}
+applyLang(I18N[sl]?sl:"ar");
+show("reg");
+</script>
+</body>
+</html>

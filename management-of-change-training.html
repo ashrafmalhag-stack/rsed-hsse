@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>إدارة التغيير — إدارة كهرباء ضواحي الرياض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&family=Noto+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --amber:#d99100;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px;
+    --f-body:'Tajawal',system-ui,sans-serif;
+    --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  body[data-lang="en"]{--f-body:'Noto Sans',system-ui,sans-serif;--f-head:'Noto Sans',sans-serif}
+  body[data-lang="ur"]{--f-body:'Noto Nastaliq Urdu','Tajawal',serif;--f-head:'Noto Nastaliq Urdu','Cairo',serif;line-height:2}
+  body[data-lang="hi"]{--f-body:'Noto Sans Devanagari',sans-serif;--f-head:'Noto Sans Devanagari',sans-serif}
+  body[data-lang="bn"]{--f-body:'Noto Sans Bengali',sans-serif;--f-head:'Noto Sans Bengali',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo svg{display:block}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:16px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+  .lang-wrap{position:relative;flex:0 0 auto}
+  .lang-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:7px 12px;cursor:pointer;font-family:var(--f-body);font-size:13px;font-weight:700}
+  .lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);min-width:190px;overflow:hidden;display:none;z-index:50}
+  .lang-menu.open{display:block;animation:fade .2s ease}
+  .lang-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink);text-align:start}
+  .lang-item:hover{background:#f1f6fd}
+  .lang-item .flag{font-size:17px}
+  .lang-item .chk{margin-inline-start:auto;color:var(--blue);opacity:0}
+  .lang-item.active .chk{opacity:1}
+  .lang-item.active{background:#eaf3ff;font-weight:700}
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:22px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn-green{background:linear-gradient(135deg,#178a52,#26a866);color:#fff;box-shadow:0 6px 18px rgba(30,142,90,.28)}
+  .btn-sm{padding:11px 14px;font-size:14px;width:auto}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track > i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.swa{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  .menu-card:disabled .chev{display:none}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:18px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+  .rule{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .rule.read{border-color:#bfe5cf}
+  .rule-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .rule-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto;position:relative}
+  .rule.read .rule-num{background:var(--green)}
+  .rule-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;color:var(--blue);display:grid;place-items:center;flex:0 0 auto}
+  .rule-ttl{flex:1;font-weight:800;font-size:15px;color:var(--ink);line-height:1.35;font-family:var(--f-head)}
+  .rule-tog{color:#9fb1c9;transition:.25s}
+  .rule.open .rule-tog{transform:rotate(180deg);color:var(--blue)}
+  .rule-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .rule-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:700;color:var(--navy);font-size:14px;margin-bottom:14px}
+  .lst-ttl{font-weight:800;font-size:13px;margin:0 0 7px;display:flex;align-items:center;gap:7px}
+  .lst-ttl.req{color:var(--green)} .lst-ttl.vio{color:var(--red)}
+  ul.tick{list-style:none;margin:0 0 14px;padding:0}
+  ul.tick li{position:relative;padding-inline-start:22px;font-size:13.5px;margin-bottom:7px;color:#33425a}
+  ul.tick li::before{content:"";position:absolute;inset-inline-start:2px;top:9px;width:8px;height:8px;border-radius:50%}
+  ul.tick.req li::before{background:var(--green)}
+  ul.tick.vio li::before{background:var(--red)}
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .qcount{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px}
+  .timer{display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)}
+  .timer.warn{border-color:var(--red);color:var(--red);animation:pulse 1s infinite}
+  @keyframes pulse{50%{background:#fdeceb}}
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar > i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+  .qtext{font-family:var(--f-head);font-weight:700;font-size:17px;color:var(--ink);margin:0 0 18px;line-height:1.6}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13.5px;margin:2px 0 14px;line-height:1.6;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:14px;line-height:1.6}
+  .swa-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s;user-select:none}
+  .order-item:hover{border-color:#bcd4f6}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.picked{border-color:var(--blue);background:#f3f8ff}
+  .order-item.picked .oi-n{background:var(--blue);color:#fff}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:18px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+  .lock-box{text-align:center;padding:8px}
+  .lock-ico{width:64px;height:64px;border-radius:18px;background:#fdf0e3;color:var(--orange);display:grid;place-items:center;margin:6px auto 14px}
+  .admin-stats{display:flex;gap:10px;margin-bottom:14px}
+  .ad-stat{flex:1;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:13px 10px;text-align:center}
+  .ad-stat .n{font-family:var(--f-head);font-weight:800;font-size:22px}
+  .ad-stat .k{font-size:11px;opacity:.85}
+  .tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:440px}
+  th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-family:var(--f-head);position:sticky;top:0}
+  td.pass{color:var(--green);font-weight:700} td.fail{color:var(--red);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:13.5px}
+  .csv-out{width:100%;height:110px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px;font-family:monospace;font-size:11.5px;background:#f9fbfe;resize:vertical;direction:ltr;text-align:left}
+  .note{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:11px;padding:11px 13px;font-size:12.5px;margin-top:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+  .admin-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#9fb1c9;font-size:11.5px;background:none;border:none;cursor:pointer;font-family:inherit}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;opacity:0;z-index:60;pointer-events:none;border-radius:2px}
+  @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-lang="ar">
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" fill="#fff" opacity=".10"/>
+          <path d="M11 25c-2-7 4-13 11-12 4 .6 6 3 6 3" stroke="#0B7EF1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M29 15c2 7-4 13-11 12-4-.6-6-3-6-3" stroke="#F58220" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="28.5" cy="13.5" r="2.4" fill="#F58220"/>
+        </svg>
+      </div>
+      <div class="bar-titles">
+        <div class="t1" data-i="appTitle">إدارة التغيير</div>
+        <div class="t2" data-i="appSub">إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn" aria-label="Language">
+          🌍 <span id="lang-cur">عربي</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-item" data-lang="ar"><span class="flag">🇸🇦</span> العربية <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="en"><span class="flag">🇬🇧</span> English <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="ur"><span class="flag">🇵🇰</span> اردو <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="hi"><span class="flag">🇮🇳</span> हिंदी <span class="chk">✓</span></button>
+          <button class="lang-item" data-lang="bn"><span class="flag">🇧🇩</span> বাংলা <span class="chk">✓</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+  <main id="main">
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7-4.3-7-10a7 7 0 0114 0c0 5.7-7 10-7 10z" stroke="#fff" stroke-width="1.7"/>
+            <path d="M9 12l2 2 4-4.5" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 data-i="regTitle">سجّل بياناتك للبدء</h2>
+        <p class="sub" data-i="regSub">برنامج التوعية بإدارة التغيير (MOC) — HSSEBL_001_CO_019</p>
+        <div class="field">
+          <label for="f-name" data-i="fName">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name" data-i="eName">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <div class="field">
+          <label for="f-id" data-i="fId">الرقم الوظيفي</label>
+          <input type="text" id="f-id" inputmode="numeric" autocomplete="off">
+          <div class="err" id="e-id" data-i="eId">الرجاء إدخال الرقم الوظيفي</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span data-i="start">ابدأ</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div>
+            <div class="nm" id="w-name">—</div>
+            <div class="id" id="w-id">—</div>
+          </div>
+        </div>
+        <div class="prog-label"><span data-i="progLbl">تقدّم التدريب</span><span id="prog-pct">٠٪</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 5.5A1.5 1.5 0 015.5 4H11v15H5.5A1.5 1.5 0 014 17.5v-12z" stroke="#fff" stroke-width="1.7"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H13v15h5.5A1.5 1.5 0 0020 17.5v-12z" stroke="#fff" stroke-width="1.7"/></svg></div>
+          <div><div class="mc-t" data-i="learnT">تعلّم المتطلبات</div><div class="mc-s" data-i="learnS">عشرة مواضيع + مراحل عملية MOC</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 16H3z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4M12 16h.01" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="scenT">مواقف تطبيقية</div><div class="mc-s" data-i="scenS">اتخذ القرار الآمن في مواقف واقعية</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-swa">
+          <div class="menu-ico swa"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 4-3 7-7 8-4-1-7-4-7-8V7z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+          <div><div class="mc-t" data-i="swaT">ترتيب مراحل MOC</div><div class="mc-s" data-i="swaS">رتّب مراحل عملية إدارة التغيير</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+          <div><div class="mc-t" data-i="quizT">الاختبار النهائي</div><div class="mc-s" data-i="quizS">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="lock-tag"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden" data-i="quizHint">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="rulesTitle">مواضيع إدارة التغيير</h2>
+        <span class="mini-prog" id="learn-mini">٠/١١</span>
+      </div>
+      <div id="rules-list"></div>
+    </section>
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="scenTitle">مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">١/٥</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:20%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico"></div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">—</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q">—</div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-swa" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="swaTitle">ترتيب مراحل MOC</h2>
+      </div>
+      <div class="swa-intro" id="swa-intro">—</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="swa-check"><span data-i="swaCheck">تحقّق من الترتيب</span></button>
+      <div class="explain" id="swa-exp" style="margin-top:12px"></div>
+    </section>
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top">
+        <span class="qcount" id="qcount">—</span>
+        <span class="timer" id="timer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 9v4l2 2M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="qtext" id="qtext">—</h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl" data-i="resLbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k" data-i="stCorrect">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k" data-i="stWrong">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k" data-i="stTotal">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k" data-i="certK">شهادة إتمام</div>
+        <div class="ct-t" data-i="certT">إدارة التغيير</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign" id="ct-sign">—</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnDl">تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRetake">أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span data-i="btnHome">الرئيسية</span></button>
+      </div>
+    </section>
+    <section id="scr-admin-gate" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminTitle">لوحة المشرف</h2>
+      </div>
+      <div class="card pad lock-box">
+        <div class="lock-ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h3 style="margin:0 0 4px;color:var(--navy)" data-i="adminH">سحب بيانات المتدربين</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 18px" data-i="adminP">أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس</p>
+        <div class="field" style="text-align:start">
+          <label for="f-code" data-i="fCode">رمز المشرف</label>
+          <input type="text" id="f-code" placeholder="••••••••" autocomplete="off">
+          <div class="err" id="e-code" data-i="eCode">الرمز غير صحيح</div>
+        </div>
+        <button class="btn btn-primary" id="btn-unlock"><span data-i="btnUnlock">دخول</span></button>
+      </div>
+    </section>
+    <section id="scr-admin" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" id="admin-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2 data-i="adminData">بيانات المتدربين</h2>
+      </div>
+      <div class="admin-stats">
+        <div class="ad-stat"><div class="n" id="a-total">0</div><div class="k" data-i="aTotal">إجمالي المتدربين</div></div>
+        <div class="ad-stat"><div class="n" id="a-pass">0</div><div class="k" data-i="aPass">اجتازوا</div></div>
+        <div class="ad-stat"><div class="n" id="a-avg">0%</div><div class="k" data-i="aAvg">متوسط النتيجة</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-i="thName">الاسم</th><th data-i="thId">الرقم الوظيفي</th>
+            <th data-i="thScore">النتيجة</th><th data-i="thStatus">الحالة</th><th data-i="thDate">التاريخ</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="empty" data-i="emptyMsg">لا يوجد متدربون مسجّلون حتى الآن.</div>
+      <div class="grid2">
+        <button class="btn btn-primary btn-sm" id="btn-csv" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnCsv">تنزيل Excel/CSV</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-refresh" style="width:100%">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i="btnRefresh">تحديث</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="btn-copy" style="width:100%;margin-top:10px"><span data-i="btnCopy">نسخ البيانات (CSV)</span></button>
+      <textarea class="csv-out" id="csv-out" readonly></textarea>
+      <div class="note" id="store-note"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="sig" data-i="ftSig">إعداد: أشرف الحاج</div>
+    <div class="org" data-i="ftOrg">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">HSSEBL_001_CO_019 — v1.0</div>
+    <button class="admin-link" id="open-admin">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span data-i="ftAdmin">لوحة المشرف</span>
+    </button>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30, ADMIN_CODE="RSED-2026";
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","swa","quiz","result","admin-gate","admin"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+let LANG="ar", currentUser=null;
+const DIG={ar:"٠١٢٣٤٥٦٧٨٩",ur:"۰۱۲۳۴۵۶۷۸۹",hi:"0123456789",bn:"0123456789",en:"0123456789"};
+const num=n=>String(n).replace(/[0-9]/g,d=>DIG[LANG][d]);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sv(p){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+const ICONS=[
+ sv('<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>'),
+ sv('<path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/>'),
+ sv('<path d="M6 4h9l3 3v13H6z"/><path d="M15 4v3h3M9 12h6M9 16h6"/>'),
+ sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5M8 12h4"/><path d="M15 9l-3 3"/>'),
+ sv('<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),
+ sv('<path d="M4 6h6v6H4zM14 12h6v6h-6z"/><path d="M7 12v3h9"/>'),
+ sv('<circle cx="9" cy="8" r="3"/><path d="M4 20a5 5 0 0110 0"/><circle cx="17" cy="9" r="2"/><path d="M14.5 20a4 4 0 016.5-3"/>'),
+ sv('<path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/>'),
+ sv('<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>'),
+ sv('<path d="M4 5h16v14H4z"/><path d="M4 9h16M8 13h8M8 16h5"/>')
+];
+const ICO_STOP=sv('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/>');
+const SCEN_ICO=['🛠️','🔁','⏳','✅','🚨'];
+const SCEN_BG=['linear-gradient(135deg,#0b7ef1,#4aa8ff)','linear-gradient(135deg,#16294f,#3b5687)','linear-gradient(135deg,#e8731a,#f5a14e)','linear-gradient(135deg,#1e8e5a,#48c088)','linear-gradient(135deg,#c8362e,#e8695f)'];
+const I18N={};
+I18N.ar={dir:"rtl",name:"عربي",optLbl:["أ","ب","ج","د"],
+ui:{appTitle:"إدارة التغيير",appSub:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",
+regTitle:"سجّل بياناتك للبدء",regSub:"برنامج التوعية بإدارة التغيير (MOC) — HSSEBL_001_CO_019",
+fName:"الاسم الكامل",fId:"الرقم الوظيفي",eName:"الرجاء إدخال الاسم الكامل",eId:"الرجاء إدخال الرقم الوظيفي",start:"ابدأ",empNo:"الرقم الوظيفي",
+progT:"تقدّمك في البرنامج",bdLearn:"التعلّم",bdScen:"المواقف",bdSwa:"ترتيب المراحل",bdQuiz:"الاختبار",
+learnT:"تعلّم المتطلبات",learnS:"عشرة مواضيع + مراحل عملية MOC",
+scenT:"المواقف التطبيقية",scenS:"اتخذ القرار الصحيح في الميدان",
+swaT:"ترتيب مراحل MOC",swaS:"رتّب مراحل عملية إدارة التغيير",
+quizT:"الاختبار النهائي",quizS:"١٠ أسئلة — ٣٠ ثانية لكل سؤال",quizLocked:"أكمل التعلّم أولاً لفتح الاختبار",
+rulesTitle:"مواضيع إدارة التغيير",reqT:"✓ المتطلبات الأساسية",vioT:"✕ أمثلة على المخالفات",swaStepsT:"مراحل عملية MOC",
+markRead:"وضع علامة: تمّت القراءة",markedRead:"تمّت القراءة ✓",
+scenTitle:"المواقف التطبيقية",scenQ:"ما التصرّف الصحيح؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"التالي",finish:"إنهاء",
+swaTitle:"ترتيب مراحل MOC",swaIntro:"رتّب مراحل عملية إدارة التغيير الست بالترتيب الصحيح من التحديد حتى الإغلاق باستخدام أسهم التحريك.",
+swaCheck:"تحقّق من الترتيب",swaOk:"ممتاز! الترتيب صحيح تماماً.",swaNo:"الترتيب غير صحيح — المراحل الخضراء في مكانها الصحيح. أعد المحاولة.",swaRetry:"أعد المحاولة",
+correctT:"إجابة صحيحة",wrongT:"إجابة خاطئة",timeUp:"انتهى الوقت",
+qOf:(a,b)=>`السؤال ${num(a)} من ${num(b)}`,nextQ:"السؤال التالي",showRes:"عرض النتيجة",
+resLbl:"النتيجة",pass:"ناجح ✓",fail:"لم يجتز",
+passSub:p=>`أحسنت! اجتزت الاختبار (حد النجاح ${num(p)}٪)`,failSub:p=>`حد النجاح ${num(p)}٪ — يُرجى إعادة المحاولة`,
+stCorrect:"إجابة صحيحة",stWrong:"إجابة خاطئة",stTotal:"إجمالي الأسئلة",
+certK:"شهادة إتمام",certT:"إدارة التغيير",certMeta:(id,p,d)=>`الرقم الوظيفي: ${id} — النتيجة: ${num(p)}٪ — ${d}`,
+certSign:"إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض",
+btnDl:"تحميل النتيجة",btnRetake:"أعد الاختبار",btnHome:"الرئيسية",
+adminTitle:"لوحة المشرف",adminH:"سحب بيانات المتدربين",adminP:"أدخل رمز المشرف لعرض وتصدير بيانات من أكملوا الكورس",
+fCode:"رمز المشرف",eCode:"الرمز غير صحيح",btnUnlock:"دخول",
+adminData:"بيانات المتدربين",aTotal:"المتدربون",aPass:"اجتازوا",aAvg:"المتوسط",
+thName:"الاسم",thId:"الرقم الوظيفي",thScore:"النتيجة",thStatus:"الحالة",thDate:"التاريخ",
+stPass:"اجتاز",stFail:"لم يجتز",emptyMsg:"لا يوجد متدربون مسجّلون حتى الآن.",
+btnCsv:"تنزيل Excel/CSV",btnRefresh:"تحديث",btnCopy:"نسخ البيانات (CSV)",
+noteStore:"ℹ️ البيانات محفوظة بشكل دائم ومشتركة بين جميع مستخدمي التطبيق.",
+noteMem:"⚠️ التخزين الدائم غير متاح هنا — البيانات لهذه الجلسة فقط.",
+ftSig:"إعداد: أشرف الحاج",ftOrg:"إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين",ftAdmin:"لوحة المشرف",
+tNoData:"لا توجد بيانات",tCopied:"تم نسخ البيانات",tDl:"تم تنزيل الملف",tDlRes:"تم تحميل النتيجة",tRefresh:"تم التحديث",
+tLearnDone:"🎉 أكملت وحدة التعلّم!",tScenDone:"🎯 أكملت المواقف التطبيقية!",tSwaDone:"🔄 أتقنت ترتيب مراحل MOC!",tLocked:"أكمل وحدة التعلّم أولاً",
+csvHead:["الاسم","الرقم الوظيفي","النسبة %","صحيحة","إجمالي","الحالة","التاريخ"]},
+rules:[
+{t:"ما هي إدارة التغيير (MOC)؟",s:"عملية منظّمة لإدارة أي تغيير على الأصول أو التنظيم أو العمليات؛ والتغيير هو انحراف عن معيار محدد ومعتمد.",req:["إخضاع كل تغيير لمنهجية منظّمة قبل التنفيذ","الهدف: منع مخاطر جديدة والحد من عواقب المخاطر القائمة","اعتماد التغيير على المستوى المناسب من شخص كفء","تحديث كل المستندات والسجلات المتأثرة بالتغيير"],vio:["تنفيذ تغيير دون تقييم أو اعتماد","إدخال تعديل يخلق خطراً غير مقصود","إهمال تحديث الوثائق بعد التغيير"]},
+{t:"أنواع التغييرات",s:"ثلاثة أنواع: تقني (دائم/مؤقت/طارئ)، تنظيمي، وإداري.",req:["التقني: تعديل معدات أو مواد أو برمجيات أو نظام تفتيش حرج","التنظيمي: إعادة هيكلة أو مناوبات أو تغيير أدوار حرجة للسلامة","الإداري: تغيير إجراءات عمل أو إجراءات حرجة للـHSE","تحديد الفئة والنوع بدقة في نموذج بدء التغيير"],vio:["تصنيف التغيير بفئة خاطئة","تجاهل أثر التغيير على دور حرج للسلامة","معاملة تغيير جوهري كتعديل بسيط"]},
+{t:"التغييرات المستثناة",s:"بعض التغييرات لا تمرّ بعملية MOC.",req:["الاستبدال المطابق (RIK): استبدال بند ببند مطابق تماماً","المشاريع الرأسمالية تُدار كمشروع منفصل","التعديلات غير المرتبطة بالعملية (باب مكتب، دهان)","تعطيل أنظمة السلامة يُدار بضابط منفصل"],vio:["استغلال RIK لتمرير تغيير مختلف فعلياً","تجاوز MOC بحجة أنه مشروع","تعطيل نظام سلامة دون الضابط المخصص"]},
+{t:"التغيير المؤقت",s:"تغيير محدّد المدة يعود بعده الوضع لأصله.",req:["مدة لا تتجاوز ٦ أشهر أو حتى الإيقاف المجدول (أيهما أسبق)","تاريخ انتهاء محدد وحقول «من/إلى» في النموذج","يُقيَّم بنفس اعتبارات التغيير الدائم","في النهاية: يُطبَّع أو يُمدَّد أو يُحوَّل إلى دائم"],vio:["ترك تغيير مؤقت بلا تاريخ انتهاء","تجاوز ٦ أشهر دون إعادة تقييم واعتماد","نسيان إعادة الوضع لتصميمه الأصلي"]},
+{t:"التغيير الطارئ",s:"يُستخدم عندما يسبّب اتباع الخطوات العادية خطراً غير مقبول.",req:["يُبادَر في الحالات العاجلة لإعادة المنشأة لوضع آمن","يُعالَج على نموذج إشعار تغيير طارئ منفصل","تُطبَّق متطلبات MOC بأثر رجعي بعد التنفيذ","تحديد أي ضمانات إضافية وتحديث التوثيق"],vio:["استخدام «الطارئ» للالتفاف على العملية","عدم تطبيق المتطلبات بأثر رجعي","عدم تحديث الوثائق بعد التغيير الطارئ"]},
+{t:"مراحل عملية MOC",s:"تمرّ التغييرات بمراحل متتابعة من التحديد حتى الإغلاق.",req:["التحديد ← الفرز والمراجعة ← تقييم المخاطر","الاعتماد ← التنفيذ ← التحقق قبل التشغيل","التشغيل (Go-live) ← الإغلاق والمراجعة اللاحقة (PIR)","تسجيل التغيير في سجل MOC وتتبّع الإجراءات"],vio:["تخطّي مرحلة الفرز أو المراجعة الفنية","التشغيل قبل إتمام التحقق","إغلاق التغيير دون مراجعة لاحقة"]},
+{t:"الأدوار والمسؤوليات",s:"أدوار محددة تضمن تنفيذ العملية بشكل سليم.",req:["مبادر التغيير يحدد النطاق ويعبّئ نموذج البدء","مالك التغيير مسؤول عن دفع التغيير عبر المراحل","لجنة MOC تفرز وتراجع وتوصي، ومنسق MOC يسجّل","معتمد التغيير يقرّر، ومنفّذ التغيير ينفّذ الضوابط"],vio:["بدء تغيير دون مالك معيَّن","اعتماد التغيير من غير المخوّل","تنفيذ دون تعيين المسؤوليات"]},
+{t:"تقييم المخاطر والضوابط",s:"كل تغيير يُقيَّم لتحديد الضوابط للوصول لمستوى خطر مقبول.",req:["فريق تقييم من شخصين على الأقل أحدهما ملمّ بالمنهجية","استخدام أساليب مناسبة: HAZID، HAZOP، LOPA، QRA، FERA","تطبيق تسلسل الضوابط ومبدأ التصميم الأكثر أماناً (ISD)","مراجعة مستقلة لتقييمات الخطر المتوسط والعالي"],vio:["تنفيذ تغيير خطره «شديد» لا يمكن خفضه","تجاهل الضوابط قبل/بعد التشغيل","عدم مراجعة تقييم المخاطر بشكل مستقل"]},
+{t:"التحقق ومراجعة ما قبل التشغيل (PSSR)",s:"يُراجَع التغيير قبل التشغيل للتأكد من الجاهزية.",req:["مراجعة قبل التشغيل للتأكد من تطبيق الضوابط","PSSR للتغييرات التقنية عالية الأثر بطرف مستقل","إغلاق جميع نتائج التصنيف A قبل التشغيل","تحديد نتائج B ومتابعتها بعد التشغيل"],vio:["التشغيل دون PSSR لتغيير عالي الأثر","تجاهل نتائج التصنيف A","تشغيل منشأة غير جاهزة تشغيلياً"]},
+{t:"التوثيق والتواصل والإغلاق",s:"تحديث الوثائق وتدريب المتأثرين ثم الإغلاق بمراجعة لاحقة.",req:["تحديث المستندات (P&ID، SLD، C&E، الإجراءات، مخططات ESD)","تدريب المتأثرين وإبلاغ الموظفين والمقاولين","مراجعة لاحقة (PIR) للتأكد من فعالية الضوابط","توثيق الدروس المستفادة وأرشفة سجلات MOC ومتابعة مؤشرات الأداء"],vio:["عدم تحديث الرسومات والإجراءات","عدم تدريب/إبلاغ المتأثرين","إغلاق دون توثيق الدروس المستفادة"]}],
+swa:{t:"مراحل عملية إدارة التغيير (MOC)",s:"تمرّ كل التغييرات بمنهجية منظّمة من التحديد حتى الإغلاق لمنع العواقب غير المقصودة.",
+steps:["التحديد — تحديد التغيير ونطاقه وتعيين مالك التغيير","الفرز والمراجعة — فرز الطلب ومراجعة فنية عبر لجنة MOC","تقييم المخاطر — إجراء تقييم المخاطر وتحديد الضوابط","الاعتماد — اعتماد التغيير أو رفضه","التنفيذ والتحقق — تنفيذ الضوابط والتحقق قبل التشغيل (PSSR عند الحاجة)","الإغلاق — التشغيل ثم المراجعة اللاحقة (PIR) وتوثيق الدروس"]},
+scen:[
+{t:"فني يريد تعديل نقطة ضبط صمام أمان (PSV) بسبب إنذار متكرر، ويقول إنه تعديل بسيط لا يحتاج إجراءات.",o:["إيقاف التعديل حتى فتح طلب MOC وإجراء تقييم مخاطر واعتماد","السماح لأنه تعديل بسيط","تعديل النقطة مؤقتاً وإبلاغ لاحقاً","الاكتفاء بتسجيل ملاحظة"],a:0,e:"تعديل نقاط ضبط تخرج المعايير خارج حدود التشغيل الآمن (SOL) تغيير تقني يستوجب MOC وتقييم مخاطر واعتماداً — وليس تعديلاً بسيطاً."},
+{t:"طُلب استبدال مضخة معطلة بموديل مختلف السعة بحجة الاستعجال وتوفّره في المخزن.",o:["معالجته عبر MOC لأنه ليس استبدالاً مطابقاً (RIK)","تركيبه فوراً لأنه مضخة مقابل مضخة","اعتباره RIK وتوثيقه فقط","تركيبه وطلب MOC لاحقاً"],a:0,e:"الاستبدال المطابق (RIK) يكون ببند مطابق تماماً. اختلاف الموديل/السعة يجعله تغييراً تقنياً يتطلب MOC وتقييم مخاطر."},
+{t:"تغيير مؤقت على منظومة تحكم مضى عليه ٨ أشهر دون إعادة تقييم أو تحويله لدائم.",o:["إيقافه/إعادة تقييمه واعتماده لأنه تجاوز مدة الـ٦ أشهر","تركه فهو يعمل بلا مشاكل","تمديده شفهياً","إزالته دون توثيق"],a:0,e:"التغيير المؤقت لا يتجاوز ٦ أشهر أو الإيقاف المجدول؛ وأي تجاوز يستوجب إعادة التقييم والاعتماد من الجهات المخوّلة."},
+{t:"تغيير تقني عالي الأثر جاهز للتشغيل، لكن لم تُجرَ مراجعة ما قبل التشغيل (PSSR) ولا زالت نتائج A مفتوحة.",o:["عدم التشغيل حتى إجراء PSSR وإغلاق جميع نتائج التصنيف A","التشغيل ومتابعة PSSR لاحقاً","التشغيل لأن التغيير مكتمل ميكانيكياً","إغلاق النتائج ورقياً فقط"],a:0,e:"التغييرات التقنية عالية الأثر تتطلب PSSR قبل التسليم، ويجب إغلاق جميع نتائج التصنيف A قبل الموافقة على التشغيل."},
+{t:"خلال العطلة نُفّذ تغيير طارئ لإعادة منشأة لوضع آمن، والفريق يريد اعتباره منتهياً دون إجراءات.",o:["تطبيق متطلبات MOC بأثر رجعي وتوثيق التغيير وتحديد أي ضمانات إضافية","اعتباره منتهياً لأنه طارئ","تجاهل التوثيق لأنه تم بنجاح","الانتظار للمراجعة السنوية"],a:0,e:"التغيير الطارئ تُطبَّق عليه متطلبات MOC بأثر رجعي للتأكد من تحديد أي ضمانات إضافية وتحديث التوثيق."}],
+bank:[
+{q:"ما المقصود بإدارة التغيير (MOC)؟",o:["عملية لإدارة التغييرات على الأصول أو التنظيم أو العمليات","إجراء لإصلاح الأعطال فقط","نظام لإدارة المخزون","خطة صيانة سنوية"],a:0,e:"MOC عملية منظّمة لإدارة أي تغيير على الأصل أو التنظيم أو العملية؛ والتغيير انحراف عن معيار محدد."},
+{q:"ما أنواع التغييرات الثلاثة في MOC؟",o:["تقني، تنظيمي، إداري","كبير، متوسط، صغير","عاجل، عادي، مؤجل","داخلي، خارجي، مختلط"],a:0,e:"الأنواع: تقني (دائم/مؤقت/طارئ)، تنظيمي، وإداري."},
+{q:"ما أقصى مدة للتغيير المؤقت؟",o:["٦ أشهر أو حتى الإيقاف المجدول","سنة كاملة","٣ أشهر فقط","بلا حد"],a:0,e:"التغيير المؤقت لا يتجاوز ٦ أشهر أو الإيقاف/الصيانة المجدولة (أيهما أسبق)، وإلا يُعاد تقييمه واعتماده."},
+{q:"ما هو الاستبدال المطابق (RIK)؟",o:["استبدال بند ببند مطابق تماماً لا يتطلب MOC","أي استبدال لأي معدة","تغيير طارئ","تحديث برمجي"],a:0,e:"RIK هو استبدال «مثل بمثل» مطابق تماماً، عادةً ضمن الصيانة الروتينية، ولا يبدأ عملية MOC."},
+{q:"كيف يُعالَج التغيير الطارئ بعد تنفيذه؟",o:["تُطبَّق متطلبات MOC بأثر رجعي","لا يحتاج أي توثيق","يُلغى تلقائياً","يتحول لدائم مباشرة"],a:0,e:"التغيير الطارئ تُطبَّق عليه متطلبات MOC بأثر رجعي لتحديد أي ضمانات إضافية وتحديث الوثائق."},
+{q:"ما الحد الأدنى لعدد أعضاء فريق تقييم المخاطر؟",o:["شخصان","شخص واحد","ثلاثة","خمسة"],a:0,e:"يُجرى التقييم بشخصين على الأقل، أحدهما ملمّ بمنهجية التقييم وأحدهما ملمّ بالتغيير."},
+{q:"أي أسلوب يُستخدم لتقييم التغييرات عالية الأثر؟",o:["HAZOP أو LOPA أو QRA","قائمة تحقق بسيطة فقط","تقدير شخصي","لا يلزم تقييم"],a:0,e:"التغييرات عالية الأثر تتطلب تقييمات تفصيلية مثل HAZOP وLOPA وQRA وFERA."},
+{q:"ماذا يحدث إذا بقي مستوى الخطر «شديداً» بعد كل الضوابط؟",o:["لا يُنفّذ التغيير","يُنفّذ مع الحذر","يُؤجَّل أسبوعاً","يُنفّذ ليلاً"],a:0,e:"إذا بقي الخطر شديداً حتى بعد الضمانات المؤقتة، لا يُنفّذ التغيير."},
+{q:"متى تُجرى مراجعة ما قبل التشغيل (PSSR)؟",o:["للتغييرات التقنية عالية الأثر قبل التشغيل","لكل تغيير إداري","بعد التشغيل بأسبوع","عند الإغلاق فقط"],a:0,e:"تُطلب PSSR عادةً للتغييرات التقنية عالية الأثر قبل التسليم/التشغيل، بطرف مستقل كفء."},
+{q:"من يسجّل التغيير في سجل MOC؟",o:["منسق MOC","مبادر التغيير","المشغّل","المقاول"],a:0,e:"منسق MOC يسجّل التغيير في سجل MOC ويحدّثه عبر المراحل."},
+{q:"ما أول مرحلة في عملية MOC؟",o:["التحديد (Recognition)","الاعتماد","التشغيل","الإغلاق"],a:0,e:"تبدأ العملية بمرحلة التحديد: تحديد التغيير ونطاقه وتعيين مالك التغيير وتسجيله."},
+{q:"ماذا يجب تجاه نتائج PSSR المصنّفة A قبل التشغيل؟",o:["إغلاقها وتنفيذها بالكامل","تأجيلها بعد التشغيل","تجاهلها إن كانت بسيطة","توثيقها فقط"],a:0,e:"جميع نتائج التصنيف A يجب تنفيذها وإغلاقها قبل الموافقة على التشغيل؛ ونتائج B تُتابع بعده."},
+{q:"ماذا تتضمّن مرحلة الإغلاق في MOC؟",o:["مراجعة لاحقة (PIR) وتوثيق الدروس المستفادة","إيقاف كل العمليات","حذف سجلات التغيير","تجاهل الوثائق"],a:0,e:"الإغلاق يشمل مراجعة ما بعد التنفيذ (PIR) للتأكد من فعالية الضوابط، وتوثيق الدروس، وأرشفة الوثائق."},
+{q:"من يمكنه بدء طلب تغيير في الشركة؟",o:["أي شخص في الشركة (Change Initiator)","المدير التنفيذي فقط","لجنة MOC فقط","المقاول فقط"],a:0,e:"أي شخص في الشركة يمكن أن يكون مبادر التغيير؛ والمقاول يقدّم الطلب عبر موظف في الشركة."}]};
+</script>
+<script>
+I18N.en={dir:"ltr",name:"English",optLbl:["A","B","C","D"],
+ui:{appTitle:"Management of Change",appSub:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",
+regTitle:"Register to Start",regSub:"Management of Change (MOC) Awareness Program — HSSEBL_001_CO_019",
+fName:"Full Name",fId:"Employee ID",eName:"Please enter your full name",eId:"Please enter your employee ID",start:"Start",empNo:"Employee ID",
+progT:"Your Progress",bdLearn:"Learn",bdScen:"Scenarios",bdSwa:"Order Phases",bdQuiz:"Quiz",
+learnT:"Learn the Requirements",learnS:"10 topics + the MOC process phases",
+scenT:"Field Scenarios",scenS:"Make the right decision on site",
+swaT:"Order the MOC Phases",swaS:"Put the MOC process phases in order",
+quizT:"Final Quiz",quizS:"10 questions — 30 seconds each",quizLocked:"Complete the learning module to unlock",
+rulesTitle:"Management of Change Topics",reqT:"✓ Key Requirements",vioT:"✕ Example Violations",swaStepsT:"MOC Process Phases",
+markRead:"Mark as read",markedRead:"Read ✓",
+scenTitle:"Field Scenarios",scenQ:"What is the correct action?",scenOf:(a,b)=>`${a}/${b}`,next:"Next",finish:"Finish",
+swaTitle:"Order the MOC Phases",swaIntro:"Arrange the six MOC process phases in the correct order — from Recognition to Close-out — using the move arrows.",
+swaCheck:"Check the order",swaOk:"Excellent! The order is exactly right.",swaNo:"Not quite — the green phases are in the right place. Try again.",swaRetry:"Try again",
+correctT:"Correct",wrongT:"Incorrect",timeUp:"Time's up",
+qOf:(a,b)=>`Question ${a} of ${b}`,nextQ:"Next Question",showRes:"Show Result",
+resLbl:"Score",pass:"Passed ✓",fail:"Not Passed",
+passSub:p=>`Well done! You passed (pass mark ${p}%)`,failSub:p=>`Pass mark is ${p}% — please try again`,
+stCorrect:"Correct",stWrong:"Wrong",stTotal:"Total Questions",
+certK:"Certificate of Completion",certT:"Management of Change",certMeta:(id,p,d)=>`Employee ID: ${id} — Score: ${p}% — ${d}`,
+certSign:"Prepared by: Ashraf Alhag — Riyadh Suburbs Electricity Dept.",
+btnDl:"Download Result",btnRetake:"Retake Quiz",btnHome:"Home",
+adminTitle:"Admin Panel",adminH:"Export Trainee Data",adminP:"Enter the admin code to view and export completed-course data",
+fCode:"Admin Code",eCode:"Incorrect code",btnUnlock:"Enter",
+adminData:"Trainee Records",aTotal:"Trainees",aPass:"Passed",aAvg:"Average",
+thName:"Name",thId:"Employee ID",thScore:"Score",thStatus:"Status",thDate:"Date",
+stPass:"Passed",stFail:"Failed",emptyMsg:"No trainees recorded yet.",
+btnCsv:"Download Excel/CSV",btnRefresh:"Refresh",btnCopy:"Copy Data (CSV)",
+noteStore:"ℹ️ Data is stored persistently and shared across all app users.",
+noteMem:"⚠️ Persistent storage unavailable here — data lasts this session only.",
+ftSig:"Prepared by: Ashraf Alhag",ftOrg:"Riyadh Suburbs Electricity Dept. — Distribution & Customer Services",ftAdmin:"Admin Panel",
+tNoData:"No data available",tCopied:"Data copied",tDl:"File downloaded",tDlRes:"Result downloaded",tRefresh:"Refreshed",
+tLearnDone:"🎉 Learning module completed!",tScenDone:"🎯 Scenarios completed!",tSwaDone:"🔄 MOC phases mastered!",tLocked:"Complete the learning module first",
+csvHead:["Name","Employee ID","Score %","Correct","Total","Status","Date"]},
+rules:[
+{t:"What is Management of Change (MOC)?",s:"A structured process to manage any change to an asset, an organisation, or a process; a change is a deviation from a defined, adopted standard.",req:["Every change goes through a systematic methodology before implementation","Purpose: prevent new hazards and reduce consequences of existing ones","Change approved at an appropriate level by competent people","Update all documents and records affected by the change"],vio:["Implementing a change without assessment or approval","Introducing a modification that creates an unforeseen hazard","Failing to update documentation after the change"]},
+{t:"Types of Change",s:"Three types: technical (permanent/temporary/emergency), organisational, and administrative.",req:["Technical: modifying equipment, materials, software or a safety-critical inspection regime","Organisational: restructuring, shift changes, or changes to HSSE-critical roles","Administrative: changes to work processes or HSE-critical procedures","Correctly define the category and type on the change initiation form"],vio:["Assigning the wrong change category","Ignoring the impact on an HSSE-critical role","Treating a substantial change as a minor tweak"]},
+{t:"Changes Excluded from MOC",s:"Some changes do not go through the MOC process.",req:["Replacement in Kind (RIK): a true like-for-like identical replacement","Capital projects are managed as a separate project","Non-process modifications (office door, painting)","Inhibition of safety systems is managed under a separate standard"],vio:["Using RIK to push through an actually different change","Bypassing MOC by calling it a project","Inhibiting a safety system without the dedicated standard"]},
+{t:"Temporary Change",s:"A change with a defined duration after which the original state is restored.",req:["Duration no more than 6 months or until the scheduled shutdown (whichever first)","A definite termination date with 'From/To' fields on the form","Assessed with the same considerations as a permanent change","Finally: normalized, extended, or converted to a permanent change"],vio:["Leaving a temporary change with no end date","Exceeding 6 months without re-assessment and re-approval","Forgetting to return to the original design basis"]},
+{t:"Emergency Change",s:"Used when following the normal steps would cause an unacceptable hazard.",req:["Raised in urgent situations to bring the facility to a safe state","Processed on a separate Emergency Change Notification form","MOC requirements applied retrospectively after implementation","Identify any additional safeguards and update documentation"],vio:["Using 'emergency' to bypass the process","Not applying requirements retrospectively","Not updating documents after an emergency change"]},
+{t:"MOC Process Phases",s:"Changes pass through sequential phases from Recognition to Close-out.",req:["Recognition → Screening & Review → Risk Assessment","Approval → Execution → Verification before go-live","Go-live → Close-out with a Post Implementation Review (PIR)","Register the change in the MOC register and track actions"],vio:["Skipping the screening or technical review","Going live before verification is complete","Closing the change without a post-implementation review"]},
+{t:"Roles and Responsibilities",s:"Defined roles ensure the process runs properly.",req:["Change Initiator defines the scope and completes the initiation form","Change Owner drives the change through the phases","MOC Committee screens/reviews/recommends; MOC Coordinator registers","Change Approver decides; Change Executor implements controls"],vio:["Starting a change with no assigned owner","Approval by an unauthorised person","Executing without assigning responsibilities"]},
+{t:"Risk Assessment & Controls",s:"Every change is assessed to define controls that reach a tolerable risk level.",req:["Team of at least two persons, one skilled in the methodology","Use appropriate methods: HAZID, HAZOP, LOPA, QRA, FERA","Apply the hierarchy of control and Inherently Safer Design (ISD)","Independent review of medium- and high-risk assessments"],vio:["Implementing a change whose 'extreme' risk cannot be reduced","Ignoring before/after go-live controls","Not independently reviewing the risk assessment"]},
+{t:"Verification & PSSR",s:"The change is reviewed before go-live to confirm readiness.",req:["A review before go-live to confirm controls are implemented","A PSSR for high-impact technical changes by an independent party","Close all A-rated findings before go-live","Identify B-rated findings and follow them up after go-live"],vio:["Going live without a PSSR for a high-impact change","Ignoring A-rated findings","Starting up a facility that is not operationally ready"]},
+{t:"Documentation, Communication & Close-out",s:"Update documents, train the affected, then close out with a review.",req:["Update documents (P&ID, SLD, C&E, procedures, ESD diagrams)","Train the affected and inform employees and contractors","A Post Implementation Review (PIR) to confirm controls are effective","Document lessons learned, archive MOC records and monitor KPIs"],vio:["Not updating drawings and procedures","Not training/informing affected parties","Closing without documenting lessons learned"]}],
+swa:{t:"MOC Process Phases",s:"Every change follows a structured methodology from Recognition to Close-out to prevent unintended consequences.",
+steps:["Recognition — define the change, its scope, and assign a Change Owner","Screening & Review — screen the request and technical review via the MOC Committee","Risk Assessment — conduct the risk assessment and define controls","Approval — approve or reject the change","Execution & Verification — implement controls and verify before go-live (PSSR if needed)","Close-out — go-live, then a Post Implementation Review (PIR) and lessons learned"]},
+scen:[
+{t:"A technician wants to change a pressure safety valve (PSV) set point because of a recurring alarm, saying it is a minor tweak that needs no procedure.",o:["Stop the change until an MOC is raised with a risk assessment and approval","Allow it since it is a minor tweak","Change the set point temporarily and report later","Just log a note"],a:0,e:"Moving alarm/PSV set points outside Safe Operating Limits (SOL) is a technical change that requires an MOC, a risk assessment and approval — not a minor tweak."},
+{t:"A defective pump is to be replaced with a different-capacity model, justified by urgency and stock availability.",o:["Process it through MOC because it is not a true Replacement in Kind","Install it immediately — it is pump-for-pump","Treat it as RIK and just document it","Install it and raise an MOC later"],a:0,e:"RIK is an exact like-for-like replacement. A different model/capacity makes it a technical change requiring an MOC and risk assessment."},
+{t:"A temporary change on a control system has been in place for 8 months with no re-assessment or conversion to permanent.",o:["Stop / re-assess and re-approve it because it exceeded the 6-month limit","Leave it — it works with no problems","Extend it verbally","Remove it with no documentation"],a:0,e:"A temporary change must not exceed 6 months or the scheduled shutdown; any overrun requires re-assessment and re-approval by the authorised parties."},
+{t:"A high-impact technical change is ready for go-live, but no Pre-Start-up Safety Review (PSSR) has been done and A-rated findings are still open.",o:["Do not go live until a PSSR is done and all A-rated findings are closed","Go live and follow up the PSSR later","Go live because it is mechanically complete","Close the findings on paper only"],a:0,e:"High-impact technical changes require a PSSR before hand-over, and all A-rated findings must be closed before go-live is approved."},
+{t:"During a holiday an emergency change was made to bring a facility back to a safe state, and the team wants to consider it done with no paperwork.",o:["Apply MOC requirements retrospectively, document it and identify any extra safeguards","Consider it done because it was an emergency","Skip documentation since it succeeded","Wait for the annual review"],a:0,e:"Emergency changes have MOC requirements applied retrospectively to ensure any additional safeguards are identified and documentation is updated."}],
+bank:[
+{q:"What is Management of Change (MOC)?",o:["A process to manage changes to assets, organisation or processes","A procedure for fixing faults only","An inventory management system","An annual maintenance plan"],a:0,e:"MOC is a structured process to manage any change to an asset, organisation or process; a change is a deviation from a defined standard."},
+{q:"What are the three types of change in MOC?",o:["Technical, organisational, administrative","Large, medium, small","Urgent, normal, deferred","Internal, external, mixed"],a:0,e:"The types are technical (permanent/temporary/emergency), organisational, and administrative."},
+{q:"What is the maximum duration of a temporary change?",o:["6 months or until the scheduled shutdown","A full year","Only 3 months","No limit"],a:0,e:"A temporary change lasts no more than 6 months or the scheduled shutdown (whichever first), otherwise it is re-assessed and re-approved."},
+{q:"What is Replacement in Kind (RIK)?",o:["An exact like-for-like replacement that needs no MOC","Any replacement of any equipment","An emergency change","A software update"],a:0,e:"RIK is a true like-for-like identical replacement, usually in routine maintenance, and does not start the MOC process."},
+{q:"How is an emergency change handled after implementation?",o:["MOC requirements are applied retrospectively","It needs no documentation","It is cancelled automatically","It becomes permanent immediately"],a:0,e:"Emergency changes have MOC requirements applied retrospectively to identify extra safeguards and update documents."},
+{q:"What is the minimum size of the risk assessment team?",o:["Two persons","One person","Three","Five"],a:0,e:"The assessment is done by at least two persons — one skilled in the methodology and one knowledgeable of the change."},
+{q:"Which method is used for high-impact changes?",o:["HAZOP, LOPA or QRA","A simple checklist only","Personal judgment","No assessment needed"],a:0,e:"High-impact changes require detailed assessments such as HAZOP, LOPA, QRA and FERA."},
+{q:"What if the risk level stays 'extreme' after all controls?",o:["The change is not implemented","It is implemented with caution","It is deferred a week","It is done at night"],a:0,e:"If the risk remains extreme even after interim safeguards, the change shall not be implemented."},
+{q:"When is a Pre-Start-up Safety Review (PSSR) conducted?",o:["For high-impact technical changes before go-live","For every administrative change","One week after go-live","Only at close-out"],a:0,e:"A PSSR is typically required for high-impact technical changes before hand-over, by a competent independent party."},
+{q:"Who registers the change in the MOC register?",o:["The MOC Coordinator","The Change Initiator","The operator","The contractor"],a:0,e:"The MOC Coordinator registers the change in the MOC register and updates it through the phases."},
+{q:"What is the first phase of the MOC process?",o:["Recognition","Approval","Go-live","Close-out"],a:0,e:"The process begins with Recognition: defining the change, its scope, assigning a Change Owner and recording it."},
+{q:"What must happen to A-rated PSSR findings before go-live?",o:["They must be fully closed and implemented","Deferred until after go-live","Ignored if minor","Only documented"],a:0,e:"All A-rated findings must be implemented and closed before go-live is approved; B-rated findings are followed up afterwards."},
+{q:"What does the close-out phase of MOC include?",o:["A Post Implementation Review (PIR) and lessons learned","Stopping all operations","Deleting change records","Ignoring documents"],a:0,e:"Close-out includes a Post Implementation Review (PIR) to confirm controls are effective, documenting lessons and archiving records."},
+{q:"Who can initiate a change request in the company?",o:["Anyone in the company (Change Initiator)","The CEO only","The MOC Committee only","The contractor only"],a:0,e:"Anyone in SEC can be a Change Initiator; a contractor raises the request through an SEC employee."}]};
+</script>
+<script>
+I18N.ur={dir:"rtl",name:"اردو",optLbl:["ا","ب","ج","د"],
+ui:{appTitle:"تبدیلی کا انتظام",appSub:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",
+regTitle:"شروع کرنے کے لیے رجسٹر کریں",regSub:"تبدیلی کا انتظام (MOC) آگاہی پروگرام — HSSEBL_001_CO_019",
+fName:"مکمل نام",fId:"ملازمت نمبر",eName:"براہ کرم مکمل نام درج کریں",eId:"براہ کرم ملازمت نمبر درج کریں",start:"شروع کریں",empNo:"ملازمت نمبر",
+progT:"آپ کی پیش رفت",bdLearn:"سیکھیں",bdScen:"حالات",bdSwa:"مراحل ترتیب",bdQuiz:"امتحان",
+learnT:"متقاضے سیکھیں",learnS:"دس موضوعات + MOC مراحل",
+scenT:"عملی حالات",scenS:"میدان میں درست فیصلہ کریں",
+swaT:"MOC مراحل ترتیب دیں",swaS:"تبدیلی کے انتظام کے مراحل ترتیب دیں",
+quizT:"حتمی امتحان",quizS:"۱۰ سوالات — ہر سوال ۳۰ سیکنڈ",quizLocked:"امتحان کھولنے کے لیے پہلے سیکھیں",
+rulesTitle:"تبدیلی کے انتظام کے موضوعات",reqT:"✓ بنیادی تقاضے",vioT:"✕ خلاف ورزیوں کی مثالیں",swaStepsT:"MOC عمل کے مراحل",
+markRead:"پڑھ لیا نشان لگائیں",markedRead:"پڑھ لیا ✓",
+scenTitle:"عملی حالات",scenQ:"درست اقدام کیا ہے؟",scenOf:(a,b)=>`${num(a)}/${num(b)}`,next:"اگلا",finish:"مکمل",
+swaTitle:"MOC مراحل ترتیب دیں",swaIntro:"MOC عمل کے چھ مراحل کو شناخت سے اختتام تک درست ترتیب میں تیر بٹنوں سے لگائیں۔",
+swaCheck:"ترتیب جانچیں",swaOk:"شاندار! ترتیب بالکل درست ہے۔",swaNo:"ترتیب درست نہیں — سبز مراحل اپنی درست جگہ پر ہیں۔ دوبارہ کوشش کریں۔",swaRetry:"دوبارہ کوشش",
+correctT:"درست جواب",wrongT:"غلط جواب",timeUp:"وقت ختم",
+qOf:(a,b)=>`سوال ${num(a)} از ${num(b)}`,nextQ:"اگلا سوال",showRes:"نتیجہ دیکھیں",
+resLbl:"نتیجہ",pass:"کامیاب ✓",fail:"ناکام",
+passSub:p=>`شاباش! آپ کامیاب ہوئے (کامیابی کی حد ${num(p)}٪)`,failSub:p=>`کامیابی کی حد ${num(p)}٪ — دوبارہ کوشش کریں`,
+stCorrect:"درست",stWrong:"غلط",stTotal:"کل سوالات",
+certK:"تکمیل کا سرٹیفکیٹ",certT:"تبدیلی کا انتظام",certMeta:(id,p,d)=>`ملازمت نمبر: ${id} — نتیجہ: ${num(p)}٪ — ${d}`,
+certSign:"تیار کردہ: اشرف الحاج — ریاض مضافات بجلی انتظامیہ",
+btnDl:"نتیجہ ڈاؤن لوڈ",btnRetake:"دوبارہ امتحان",btnHome:"مرکزی صفحہ",
+adminTitle:"ایڈمن پینل",adminH:"تربیت یافتہ افراد کا ڈیٹا",adminP:"ڈیٹا دیکھنے کے لیے ایڈمن کوڈ درج کریں",
+fCode:"ایڈمن کوڈ",eCode:"کوڈ غلط ہے",btnUnlock:"داخل ہوں",
+adminData:"تربیت یافتہ افراد",aTotal:"کل افراد",aPass:"کامیاب",aAvg:"اوسط",
+thName:"نام",thId:"ملازمت نمبر",thScore:"نتیجہ",thStatus:"حیثیت",thDate:"تاریخ",
+stPass:"کامیاب",stFail:"ناکام",emptyMsg:"ابھی تک کوئی فرد درج نہیں ہوا۔",
+btnCsv:"Excel/CSV ڈاؤن لوڈ",btnRefresh:"تازہ کریں",btnCopy:"ڈیٹا کاپی کریں (CSV)",
+noteStore:"ℹ️ ڈیٹا مستقل محفوظ ہے اور تمام صارفین میں مشترک ہے۔",
+noteMem:"⚠️ مستقل اسٹوریج دستیاب نہیں — ڈیٹا صرف اس سیشن کے لیے۔",
+ftSig:"تیار کردہ: اشرف الحاج",ftOrg:"ریاض مضافات بجلی انتظامیہ — تقسیم و صارف خدمات",ftAdmin:"ایڈمن پینل",
+tNoData:"کوئی ڈیٹا نہیں",tCopied:"ڈیٹا کاپی ہو گیا",tDl:"فائل ڈاؤن لوڈ ہو گئی",tDlRes:"نتیجہ ڈاؤن لوڈ ہو گیا",tRefresh:"تازہ ہو گیا",
+tLearnDone:"🎉 سیکھنے کا مرحلہ مکمل!",tScenDone:"🎯 عملی حالات مکمل!",tSwaDone:"🔄 MOC مراحل پر عبور!",tLocked:"پہلے سیکھنے کا مرحلہ مکمل کریں",
+csvHead:["نام","ملازمت نمبر","نتیجہ %","درست","کل","حیثیت","تاریخ"]},
+rules:[
+{t:"تبدیلی کا انتظام (MOC) کیا ہے؟",s:"اثاثے، تنظیم یا عمل میں کسی بھی تبدیلی کے انتظام کا منظم طریقہ؛ تبدیلی ایک متعین معیار سے انحراف ہے۔",req:["ہر تبدیلی نفاذ سے پہلے منظم طریقہ کار سے گزرے","مقصد: نئے خطرات روکنا اور موجودہ خطرات کے اثرات کم کرنا","تبدیلی مناسب سطح پر اہل افراد سے منظور ہو","تبدیلی سے متاثرہ تمام دستاویزات اپ ڈیٹ کریں"],vio:["تشخیص یا منظوری کے بغیر تبدیلی نافذ کرنا","ایسی تبدیلی جو غیر متوقع خطرہ پیدا کرے","تبدیلی کے بعد دستاویزات اپ ڈیٹ نہ کرنا"]},
+{t:"تبدیلی کی اقسام",s:"تین اقسام: تکنیکی (مستقل/عارضی/ہنگامی)، تنظیمی، اور انتظامی۔",req:["تکنیکی: آلات، مواد، سافٹ ویئر یا اہم معائنہ نظام میں تبدیلی","تنظیمی: ری اسٹرکچرنگ، شفٹ یا اہم حفاظتی کرداروں میں تبدیلی","انتظامی: کام کے طریقہ کار یا HSE اہم طریقوں میں تبدیلی","فارم میں زمرہ اور قسم درست متعین کریں"],vio:["تبدیلی کو غلط زمرے میں رکھنا","اہم حفاظتی کردار پر اثر نظرانداز کرنا","اہم تبدیلی کو معمولی سمجھنا"]},
+{t:"MOC سے مستثنیٰ تبدیلیاں",s:"کچھ تبدیلیاں MOC عمل سے نہیں گزرتیں۔",req:["مماثل تبدیلی (RIK): بالکل یکساں شے سے تبدیلی","کیپیٹل پروجیکٹس علیحدہ پروجیکٹ کے طور پر","غیر عملیاتی تبدیلیاں (دفتری دروازہ، رنگ)","حفاظتی نظام غیر فعال کرنا علیحدہ ضابطے کے تحت"],vio:["RIK کے نام پر مختلف تبدیلی گزارنا","پروجیکٹ کہہ کر MOC سے گریز","بغیر مخصوص ضابطے کے حفاظتی نظام غیر فعال کرنا"]},
+{t:"عارضی تبدیلی",s:"متعین مدت کی تبدیلی جس کے بعد اصل حالت بحال ہو۔",req:["مدت ۶ ماہ سے زیادہ نہ ہو یا شیڈولڈ شٹ ڈاؤن تک (جو پہلے ہو)","متعین اختتامی تاریخ اور فارم میں «سے/تک»","مستقل تبدیلی جیسے اعتبارات سے جانچ","آخر میں: معمول، توسیع، یا مستقل میں تبدیلی"],vio:["عارضی تبدیلی بغیر اختتامی تاریخ چھوڑنا","۶ ماہ سے تجاوز بغیر دوبارہ جانچ و منظوری","اصل ڈیزائن پر واپسی بھول جانا"]},
+{t:"ہنگامی تبدیلی",s:"جب عام مراحل پر عمل ناقابل قبول خطرہ پیدا کرے۔",req:["منشأت کو محفوظ حالت میں لانے کے لیے فوری صورتوں میں","علیحدہ ہنگامی تبدیلی نوٹیفکیشن فارم پر","نفاذ کے بعد MOC تقاضے بعد ازاں لاگو کریں","اضافی حفاظتی اقدامات متعین اور دستاویزات اپ ڈیٹ"],vio:["عمل سے گریز کے لیے «ہنگامی» کا استعمال","تقاضے بعد ازاں لاگو نہ کرنا","ہنگامی تبدیلی کے بعد دستاویزات اپ ڈیٹ نہ کرنا"]},
+{t:"MOC عمل کے مراحل",s:"تبدیلیاں شناخت سے اختتام تک مسلسل مراحل سے گزرتی ہیں۔",req:["شناخت ← اسکریننگ و جائزہ ← خطرے کی تشخیص","منظوری ← نفاذ ← گو-لائیو سے پہلے تصدیق","گو-لائیو ← اختتام و پوسٹ امپلیمنٹیشن جائزہ (PIR)","MOC رجسٹر میں تبدیلی درج و اقدامات کی پیروی"],vio:["اسکریننگ یا تکنیکی جائزہ چھوڑنا","تصدیق سے پہلے گو-لائیو","پوسٹ امپلیمنٹیشن جائزے کے بغیر اختتام"]},
+{t:"کردار و ذمہ داریاں",s:"متعین کردار عمل کو درست چلاتے ہیں۔",req:["تبدیلی کا آغازکنندہ دائرہ متعین کر کے فارم بھرے","تبدیلی کا مالک تبدیلی کو مراحل میں آگے بڑھائے","MOC کمیٹی اسکرین/جائزہ/سفارش کرے، کوآرڈینیٹر درج کرے","منظور کنندہ فیصلہ کرے، نافذ کنندہ اقدامات نافذ کرے"],vio:["بغیر مالک کے تبدیلی شروع کرنا","غیر مجاز شخص سے منظوری","ذمہ داریاں متعین کیے بغیر نفاذ"]},
+{t:"خطرے کی تشخیص و کنٹرول",s:"ہر تبدیلی کی تشخیص تاکہ قابل قبول خطرے تک کنٹرول متعین ہوں۔",req:["کم از کم دو افراد کی ٹیم، ایک طریقہ کار سے واقف","مناسب طریقے: HAZID، HAZOP، LOPA، QRA، FERA","کنٹرول کی ترتیب اور محفوظ ترین ڈیزائن (ISD) کا اطلاق","درمیانے و اعلیٰ خطرے کی آزاد جائزہ کاری"],vio:["ایسی تبدیلی جس کا «شدید» خطرہ کم نہ ہو سکے","گو-لائیو سے پہلے/بعد کنٹرول نظرانداز","خطرے کی تشخیص کا آزاد جائزہ نہ لینا"]},
+{t:"تصدیق و گو-لائیو سے پہلے جائزہ (PSSR)",s:"گو-لائیو سے پہلے تبدیلی کا جائزہ تاکہ تیاری یقینی ہو۔",req:["گو-لائیو سے پہلے جائزہ کہ کنٹرول نافذ ہیں","اعلیٰ اثر تکنیکی تبدیلیوں کے لیے آزاد فریق سے PSSR","گو-لائیو سے پہلے تمام A درجہ نتائج بند کریں","B درجہ نتائج متعین اور گو-لائیو کے بعد پیروی"],vio:["اعلیٰ اثر تبدیلی کے لیے بغیر PSSR گو-لائیو","A درجہ نتائج نظرانداز کرنا","غیر تیار منشأت شروع کرنا"]},
+{t:"دستاویزات، رابطہ و اختتام",s:"دستاویزات اپ ڈیٹ، متاثرین کی تربیت، پھر جائزے کے ساتھ اختتام۔",req:["دستاویزات اپ ڈیٹ (P&ID، SLD، C&E، طریقے، ESD خاکے)","متاثرین کی تربیت اور ملازمین و ٹھیکیداروں کو اطلاع","کنٹرول کی مؤثریت جانچنے کو پوسٹ امپلیمنٹیشن جائزہ (PIR)","اسباق دستاویز، MOC ریکارڈ آرکائیو اور KPI نگرانی"],vio:["خاکے اور طریقے اپ ڈیٹ نہ کرنا","متاثرین کو تربیت/اطلاع نہ دینا","اسباق دستاویز کیے بغیر اختتام"]}],
+swa:{t:"MOC عمل کے مراحل",s:"ہر تبدیلی شناخت سے اختتام تک منظم طریقہ کار سے گزرتی ہے تاکہ غیر متوقع نتائج سے بچا جائے۔",
+steps:["شناخت — تبدیلی، دائرہ متعین اور مالک مقرر کریں","اسکریننگ و جائزہ — MOC کمیٹی سے اسکریننگ و تکنیکی جائزہ","خطرے کی تشخیص — تشخیص اور کنٹرول متعین کریں","منظوری — تبدیلی منظور یا مسترد","نفاذ و تصدیق — کنٹرول نافذ اور گو-لائیو سے پہلے تصدیق (ضرورت پر PSSR)","اختتام — گو-لائیو پھر پوسٹ امپلیمنٹیشن جائزہ (PIR) و اسباق"]},
+scen:[
+{t:"ایک ٹیکنیشن بار بار الارم کی وجہ سے پریشر سیفٹی والو (PSV) کا سیٹ پوائنٹ بدلنا چاہتا ہے، کہتا ہے معمولی تبدیلی ہے۔",o:["MOC کھولنے، خطرے کی تشخیص اور منظوری تک تبدیلی روکیں","اجازت دیں کیونکہ معمولی ہے","عارضی طور پر بدل کر بعد میں اطلاع دیں","صرف نوٹ درج کریں"],a:0,e:"سیٹ پوائنٹ کو محفوظ آپریٹنگ حدود (SOL) سے باہر لے جانا تکنیکی تبدیلی ہے جس کے لیے MOC، خطرے کی تشخیص اور منظوری لازم ہے۔"},
+{t:"خراب پمپ کو مختلف صلاحیت کے ماڈل سے بدلنے کا کہا گیا، جواز جلدی اور اسٹاک میں دستیابی۔",o:["MOC سے گزاریں کیونکہ یہ حقیقی مماثل تبدیلی (RIK) نہیں","فوراً لگائیں، پمپ کے بدلے پمپ ہے","RIK سمجھ کر صرف دستاویز کریں","لگا کر بعد میں MOC اٹھائیں"],a:0,e:"RIK بالکل یکساں شے سے تبدیلی ہے۔ مختلف ماڈل/صلاحیت اسے تکنیکی تبدیلی بناتی ہے جس کے لیے MOC اور خطرے کی تشخیص لازم ہے۔"},
+{t:"کنٹرول سسٹم پر ایک عارضی تبدیلی کو ۸ ماہ ہو گئے بغیر دوبارہ جائزہ یا مستقل میں تبدیلی کے۔",o:["روکیں/دوبارہ جائزہ و منظوری کریں کیونکہ ۶ ماہ کی حد سے تجاوز ہوا","چھوڑ دیں، بغیر مسئلہ چل رہا ہے","زبانی توسیع دیں","بغیر دستاویز ہٹا دیں"],a:0,e:"عارضی تبدیلی ۶ ماہ یا شیڈولڈ شٹ ڈاؤن سے تجاوز نہ کرے؛ تجاوز پر مجاز فریق سے دوبارہ جائزہ و منظوری لازم ہے۔"},
+{t:"اعلیٰ اثر تکنیکی تبدیلی گو-لائیو کے لیے تیار ہے، مگر PSSR نہیں ہوا اور A درجہ نتائج ابھی کھلے ہیں۔",o:["PSSR اور تمام A درجہ نتائج بند ہونے تک گو-لائیو نہ کریں","گو-لائیو کریں اور PSSR بعد میں","گو-لائیو کریں کیونکہ میکانیکی طور پر مکمل ہے","صرف کاغذ پر نتائج بند کریں"],a:0,e:"اعلیٰ اثر تکنیکی تبدیلیوں کے لیے حوالگی سے پہلے PSSR لازم ہے، اور گو-لائیو کی منظوری سے پہلے تمام A درجہ نتائج بند ہونے چاہئیں۔"},
+{t:"چھٹی کے دوران ہنگامی تبدیلی سے منشأت کو محفوظ حالت میں لایا گیا، ٹیم بغیر کاغذی کارروائی مکمل سمجھنا چاہتی ہے۔",o:["MOC تقاضے بعد ازاں لاگو کریں، دستاویز کریں اور اضافی حفاظتی اقدامات متعین کریں","ہنگامی تھی اس لیے مکمل سمجھیں","کامیاب رہی اس لیے دستاویز چھوڑیں","سالانہ جائزے کا انتظار کریں"],a:0,e:"ہنگامی تبدیلیوں پر MOC تقاضے بعد ازاں لاگو ہوتے ہیں تاکہ اضافی حفاظتی اقدامات متعین ہوں اور دستاویزات اپ ڈیٹ ہوں۔"}],
+bank:[
+{q:"تبدیلی کا انتظام (MOC) کیا ہے؟",o:["اثاثوں، تنظیم یا عمل میں تبدیلیوں کے انتظام کا عمل","صرف خرابیاں ٹھیک کرنے کا طریقہ","انوینٹری مینجمنٹ سسٹم","سالانہ مینٹیننس پلان"],a:0,e:"MOC اثاثے، تنظیم یا عمل میں کسی بھی تبدیلی کے انتظام کا منظم عمل ہے؛ تبدیلی متعین معیار سے انحراف ہے۔"},
+{q:"MOC میں تبدیلی کی تین اقسام؟",o:["تکنیکی، تنظیمی، انتظامی","بڑی، درمیانی، چھوٹی","فوری، عام، مؤخر","اندرونی، بیرونی، مخلوط"],a:0,e:"اقسام: تکنیکی (مستقل/عارضی/ہنگامی)، تنظیمی، اور انتظامی۔"},
+{q:"عارضی تبدیلی کی زیادہ سے زیادہ مدت؟",o:["۶ ماہ یا شیڈولڈ شٹ ڈاؤن تک","پورا سال","صرف ۳ ماہ","کوئی حد نہیں"],a:0,e:"عارضی تبدیلی ۶ ماہ یا شیڈولڈ شٹ ڈاؤن (جو پہلے ہو) سے زیادہ نہیں، ورنہ دوبارہ جائزہ و منظوری۔"},
+{q:"مماثل تبدیلی (RIK) کیا ہے؟",o:["بالکل یکساں شے سے تبدیلی جو MOC نہیں مانگتی","کسی بھی آلے کی کوئی بھی تبدیلی","ہنگامی تبدیلی","سافٹ ویئر اپ ڈیٹ"],a:0,e:"RIK بالکل یکساں «مثل بہ مثل» تبدیلی ہے، عام طور پر روٹین مینٹیننس میں، اور MOC عمل شروع نہیں کرتی۔"},
+{q:"ہنگامی تبدیلی نفاذ کے بعد کیسے سنبھالی جائے؟",o:["MOC تقاضے بعد ازاں لاگو ہوتے ہیں","کوئی دستاویز درکار نہیں","خودبخود منسوخ ہو جاتی ہے","فوراً مستقل بن جاتی ہے"],a:0,e:"ہنگامی تبدیلیوں پر MOC تقاضے بعد ازاں لاگو ہوتے ہیں تاکہ اضافی حفاظتی اقدامات و دستاویزات یقینی ہوں۔"},
+{q:"خطرے کی تشخیص ٹیم کی کم از کم تعداد؟",o:["دو افراد","ایک فرد","تین","پانچ"],a:0,e:"تشخیص کم از کم دو افراد کرتے ہیں — ایک طریقہ کار سے اور ایک تبدیلی سے واقف۔"},
+{q:"اعلیٰ اثر تبدیلیوں کے لیے کون سا طریقہ؟",o:["HAZOP، LOPA یا QRA","صرف سادہ چیک لسٹ","ذاتی رائے","تشخیص کی ضرورت نہیں"],a:0,e:"اعلیٰ اثر تبدیلیوں کے لیے HAZOP، LOPA، QRA اور FERA جیسی تفصیلی تشخیص درکار ہے۔"},
+{q:"اگر تمام کنٹرول کے بعد بھی خطرہ «شدید» رہے تو؟",o:["تبدیلی نافذ نہ کریں","احتیاط سے نافذ کریں","ایک ہفتہ مؤخر کریں","رات کو کریں"],a:0,e:"اگر عارضی اقدامات کے بعد بھی خطرہ شدید رہے تو تبدیلی نافذ نہیں کی جائے گی۔"},
+{q:"گو-لائیو سے پہلے جائزہ (PSSR) کب؟",o:["اعلیٰ اثر تکنیکی تبدیلیوں کے لیے گو-لائیو سے پہلے","ہر انتظامی تبدیلی کے لیے","گو-لائیو کے ایک ہفتے بعد","صرف اختتام پر"],a:0,e:"PSSR عام طور پر اعلیٰ اثر تکنیکی تبدیلیوں کے لیے حوالگی سے پہلے، اہل آزاد فریق سے درکار ہے۔"},
+{q:"MOC رجسٹر میں تبدیلی کون درج کرتا ہے؟",o:["MOC کوآرڈینیٹر","تبدیلی کا آغازکنندہ","آپریٹر","ٹھیکیدار"],a:0,e:"MOC کوآرڈینیٹر تبدیلی کو MOC رجسٹر میں درج اور مراحل میں اپ ڈیٹ کرتا ہے۔"},
+{q:"MOC عمل کا پہلا مرحلہ؟",o:["شناخت (Recognition)","منظوری","گو-لائیو","اختتام"],a:0,e:"عمل شناخت سے شروع ہوتا ہے: تبدیلی، دائرہ متعین، مالک مقرر اور درج۔"},
+{q:"گو-لائیو سے پہلے A درجہ PSSR نتائج کے ساتھ کیا؟",o:["مکمل بند و نافذ کریں","گو-لائیو کے بعد مؤخر کریں","معمولی ہوں تو نظرانداز","صرف دستاویز کریں"],a:0,e:"تمام A درجہ نتائج گو-لائیو کی منظوری سے پہلے نافذ و بند ہونے چاہئیں؛ B درجہ بعد میں پیروی۔"},
+{q:"MOC کے اختتام مرحلے میں کیا شامل ہے؟",o:["پوسٹ امپلیمنٹیشن جائزہ (PIR) اور اسباق","تمام آپریشن روکنا","تبدیلی ریکارڈ حذف کرنا","دستاویزات نظرانداز کرنا"],a:0,e:"اختتام میں کنٹرول کی مؤثریت جانچنے کو PIR، اسباق کی دستاویز اور ریکارڈ آرکائیو شامل ہے۔"},
+{q:"کمپنی میں تبدیلی کی درخواست کون شروع کر سکتا ہے؟",o:["کمپنی میں کوئی بھی (Change Initiator)","صرف سی ای او","صرف MOC کمیٹی","صرف ٹھیکیدار"],a:0,e:"کمپنی میں کوئی بھی تبدیلی کا آغازکنندہ ہو سکتا ہے؛ ٹھیکیدار SEC ملازم کے ذریعے درخواست دیتا ہے۔"}]};
+</script>
+<script>
+I18N.hi={dir:"ltr",name:"हिंदी",optLbl:["क","ख","ग","घ"],
+ui:{appTitle:"परिवर्तन प्रबंधन",appSub:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",
+regTitle:"शुरू करने के लिए पंजीकरण करें",regSub:"परिवर्तन प्रबंधन (MOC) जागरूकता कार्यक्रम — HSSEBL_001_CO_019",
+fName:"पूरा नाम",fId:"कर्मचारी संख्या",eName:"कृपया पूरा नाम दर्ज करें",eId:"कृपया कर्मचारी संख्या दर्ज करें",start:"शुरू करें",empNo:"कर्मचारी संख्या",
+progT:"आपकी प्रगति",bdLearn:"अध्ययन",bdScen:"परिस्थितियाँ",bdSwa:"चरण क्रम",bdQuiz:"परीक्षा",
+learnT:"आवश्यकताएँ सीखें",learnS:"10 विषय + MOC प्रक्रिया चरण",
+scenT:"क्षेत्रीय परिस्थितियाँ",scenS:"साइट पर सही निर्णय लें",
+swaT:"MOC चरण क्रम में लगाएँ",swaS:"परिवर्तन प्रबंधन के चरण क्रम में रखें",
+quizT:"अंतिम परीक्षा",quizS:"10 प्रश्न — प्रत्येक 30 सेकंड",quizLocked:"परीक्षा खोलने हेतु पहले अध्ययन पूरा करें",
+rulesTitle:"परिवर्तन प्रबंधन के विषय",reqT:"✓ मुख्य आवश्यकताएँ",vioT:"✕ उल्लंघन के उदाहरण",swaStepsT:"MOC प्रक्रिया चरण",
+markRead:"पढ़ा हुआ चिह्नित करें",markedRead:"पढ़ लिया ✓",
+scenTitle:"क्षेत्रीय परिस्थितियाँ",scenQ:"सही कार्रवाई क्या है?",scenOf:(a,b)=>`${a}/${b}`,next:"अगला",finish:"समाप्त",
+swaTitle:"MOC चरण क्रम में लगाएँ",swaIntro:"तीर बटनों से MOC प्रक्रिया के छह चरणों को पहचान से समापन तक सही क्रम में लगाएँ।",
+swaCheck:"क्रम जाँचें",swaOk:"बहुत बढ़िया! क्रम बिल्कुल सही है।",swaNo:"क्रम सही नहीं — हरे चरण सही स्थान पर हैं। पुनः प्रयास करें।",swaRetry:"पुनः प्रयास",
+correctT:"सही उत्तर",wrongT:"गलत उत्तर",timeUp:"समय समाप्त",
+qOf:(a,b)=>`प्रश्न ${a} / ${b}`,nextQ:"अगला प्रश्न",showRes:"परिणाम देखें",
+resLbl:"परिणाम",pass:"उत्तीर्ण ✓",fail:"अनुत्तीर्ण",
+passSub:p=>`बधाई! आप उत्तीर्ण हुए (उत्तीर्ण अंक ${p}%)`,failSub:p=>`उत्तीर्ण अंक ${p}% — कृपया पुनः प्रयास करें`,
+stCorrect:"सही",stWrong:"गलत",stTotal:"कुल प्रश्न",
+certK:"पूर्णता प्रमाणपत्र",certT:"परिवर्तन प्रबंधन",certMeta:(id,p,d)=>`कर्मचारी संख्या: ${id} — परिणाम: ${p}% — ${d}`,
+certSign:"तैयारकर्ता: अशरफ अलहाज — रियाद उपनगर विद्युत विभाग",
+btnDl:"परिणाम डाउनलोड",btnRetake:"पुनः परीक्षा",btnHome:"मुख्य पृष्ठ",
+adminTitle:"एडमिन पैनल",adminH:"प्रशिक्षु डेटा निर्यात",adminP:"डेटा देखने हेतु एडमिन कोड दर्ज करें",
+fCode:"एडमिन कोड",eCode:"कोड गलत है",btnUnlock:"प्रवेश",
+adminData:"प्रशिक्षु रिकॉर्ड",aTotal:"प्रशिक्षु",aPass:"उत्तीर्ण",aAvg:"औसत",
+thName:"नाम",thId:"कर्मचारी संख्या",thScore:"परिणाम",thStatus:"स्थिति",thDate:"दिनांक",
+stPass:"उत्तीर्ण",stFail:"अनुत्तीर्ण",emptyMsg:"अभी तक कोई प्रशिक्षु दर्ज नहीं है।",
+btnCsv:"Excel/CSV डाउनलोड",btnRefresh:"रीफ़्रेश",btnCopy:"डेटा कॉपी करें (CSV)",
+noteStore:"ℹ️ डेटा स्थायी रूप से संग्रहीत और सभी उपयोगकर्ताओं में साझा है।",
+noteMem:"⚠️ स्थायी भंडारण उपलब्ध नहीं — डेटा केवल इस सत्र के लिए।",
+ftSig:"तैयारकर्ता: अशरफ अलहाज",ftOrg:"रियाद उपनगर विद्युत विभाग — वितरण एवं ग्राहक सेवाएँ",ftAdmin:"एडमिन पैनल",
+tNoData:"कोई डेटा नहीं",tCopied:"डेटा कॉपी हुआ",tDl:"फ़ाइल डाउनलोड हुई",tDlRes:"परिणाम डाउनलोड हुआ",tRefresh:"रीफ़्रेश हुआ",
+tLearnDone:"🎉 अध्ययन मॉड्यूल पूर्ण!",tScenDone:"🎯 परिस्थितियाँ पूर्ण!",tSwaDone:"🔄 MOC चरणों में महारत!",tLocked:"पहले अध्ययन मॉड्यूल पूरा करें",
+csvHead:["नाम","कर्मचारी संख्या","परिणाम %","सही","कुल","स्थिति","दिनांक"]},
+rules:[
+{t:"परिवर्तन प्रबंधन (MOC) क्या है?",s:"किसी परिसंपत्ति, संगठन या प्रक्रिया में किसी भी परिवर्तन के प्रबंधन की व्यवस्थित प्रक्रिया; परिवर्तन एक निर्धारित मानक से विचलन है।",req:["हर परिवर्तन कार्यान्वयन से पहले व्यवस्थित पद्धति से गुज़रे","उद्देश्य: नए खतरे रोकना और मौजूदा खतरों के परिणाम घटाना","परिवर्तन उपयुक्त स्तर पर सक्षम व्यक्तियों द्वारा अनुमोदित","परिवर्तन से प्रभावित सभी दस्तावेज़ अद्यतन करें"],vio:["मूल्यांकन या अनुमोदन के बिना परिवर्तन लागू करना","ऐसा परिवर्तन जो अप्रत्याशित खतरा उत्पन्न करे","परिवर्तन के बाद दस्तावेज़ अद्यतन न करना"]},
+{t:"परिवर्तन के प्रकार",s:"तीन प्रकार: तकनीकी (स्थायी/अस्थायी/आपातकालीन), संगठनात्मक, और प्रशासनिक।",req:["तकनीकी: उपकरण, सामग्री, सॉफ़्टवेयर या सुरक्षा-महत्वपूर्ण निरीक्षण तंत्र में बदलाव","संगठनात्मक: पुनर्गठन, शिफ्ट या HSSE-महत्वपूर्ण भूमिकाओं में बदलाव","प्रशासनिक: कार्य प्रक्रियाओं या HSE-महत्वपूर्ण प्रक्रियाओं में बदलाव","फ़ॉर्म में श्रेणी और प्रकार सही निर्धारित करें"],vio:["परिवर्तन को गलत श्रेणी में रखना","HSSE-महत्वपूर्ण भूमिका पर प्रभाव अनदेखा करना","बड़े परिवर्तन को मामूली समझना"]},
+{t:"MOC से बाहर रखे परिवर्तन",s:"कुछ परिवर्तन MOC प्रक्रिया से नहीं गुज़रते।",req:["समरूप प्रतिस्थापन (RIK): बिल्कुल एक जैसी वस्तु से बदलाव","पूँजीगत परियोजनाएँ अलग परियोजना के रूप में","गैर-प्रक्रिया बदलाव (कार्यालय दरवाज़ा, पेंट)","सुरक्षा तंत्र निष्क्रिय करना अलग मानक के अंतर्गत"],vio:["RIK के नाम पर वास्तव में भिन्न बदलाव करना","परियोजना कहकर MOC से बचना","बिना समर्पित मानक के सुरक्षा तंत्र निष्क्रिय करना"]},
+{t:"अस्थायी परिवर्तन",s:"निश्चित अवधि का परिवर्तन जिसके बाद मूल स्थिति बहाल हो।",req:["अवधि 6 माह से अधिक नहीं या निर्धारित शटडाउन तक (जो पहले हो)","निश्चित समाप्ति तिथि और फ़ॉर्म में 'से/तक'","स्थायी परिवर्तन के समान विचारों से मूल्यांकन","अंत में: सामान्यीकरण, विस्तार, या स्थायी में परिवर्तन"],vio:["अस्थायी परिवर्तन को बिना समाप्ति तिथि छोड़ना","6 माह से अधिक बिना पुनर्मूल्यांकन व पुनर्अनुमोदन","मूल डिज़ाइन पर वापसी भूल जाना"]},
+{t:"आपातकालीन परिवर्तन",s:"जब सामान्य चरणों का पालन अस्वीकार्य खतरा उत्पन्न करे।",req:["सुविधा को सुरक्षित स्थिति में लाने हेतु तत्काल स्थितियों में","अलग आपातकालीन परिवर्तन अधिसूचना फ़ॉर्म पर","कार्यान्वयन के बाद MOC आवश्यकताएँ पूर्वव्यापी रूप से लागू","कोई अतिरिक्त सुरक्षा उपाय पहचानें और दस्तावेज़ अद्यतन करें"],vio:["प्रक्रिया से बचने के लिए 'आपातकालीन' का उपयोग","आवश्यकताएँ पूर्वव्यापी रूप से लागू न करना","आपातकालीन परिवर्तन के बाद दस्तावेज़ अद्यतन न करना"]},
+{t:"MOC प्रक्रिया चरण",s:"परिवर्तन पहचान से समापन तक क्रमिक चरणों से गुज़रते हैं।",req:["पहचान ← स्क्रीनिंग व समीक्षा ← जोखिम मूल्यांकन","अनुमोदन ← निष्पादन ← गो-लाइव से पहले सत्यापन","गो-लाइव ← समापन व पोस्ट इम्प्लीमेंटेशन समीक्षा (PIR)","MOC रजिस्टर में परिवर्तन दर्ज व कार्रवाइयों का अनुसरण"],vio:["स्क्रीनिंग या तकनीकी समीक्षा छोड़ना","सत्यापन पूर्ण होने से पहले गो-लाइव","पोस्ट इम्प्लीमेंटेशन समीक्षा के बिना समापन"]},
+{t:"भूमिकाएँ एवं ज़िम्मेदारियाँ",s:"निर्धारित भूमिकाएँ प्रक्रिया को सही चलाती हैं।",req:["परिवर्तन आरंभकर्ता दायरा निर्धारित कर फ़ॉर्म भरे","परिवर्तन स्वामी परिवर्तन को चरणों में आगे बढ़ाए","MOC समिति स्क्रीन/समीक्षा/सिफ़ारिश करे, समन्वयक दर्ज करे","परिवर्तन अनुमोदक निर्णय ले, निष्पादक नियंत्रण लागू करे"],vio:["बिना स्वामी के परिवर्तन शुरू करना","अनधिकृत व्यक्ति द्वारा अनुमोदन","ज़िम्मेदारियाँ निर्धारित किए बिना निष्पादन"]},
+{t:"जोखिम मूल्यांकन व नियंत्रण",s:"हर परिवर्तन का मूल्यांकन ताकि सहनीय जोखिम तक नियंत्रण निर्धारित हों।",req:["कम से कम दो व्यक्तियों की टीम, एक पद्धति में कुशल","उपयुक्त विधियाँ: HAZID, HAZOP, LOPA, QRA, FERA","नियंत्रण क्रम और स्वाभाविक रूप से सुरक्षित डिज़ाइन (ISD)","मध्यम व उच्च जोखिम मूल्यांकन की स्वतंत्र समीक्षा"],vio:["ऐसा परिवर्तन जिसका 'चरम' जोखिम कम न हो सके","गो-लाइव से पहले/बाद नियंत्रण अनदेखा","जोखिम मूल्यांकन की स्वतंत्र समीक्षा न करना"]},
+{t:"सत्यापन व गो-लाइव पूर्व समीक्षा (PSSR)",s:"तैयारी सुनिश्चित करने हेतु गो-लाइव से पहले परिवर्तन की समीक्षा।",req:["गो-लाइव से पहले समीक्षा कि नियंत्रण लागू हैं","उच्च-प्रभाव तकनीकी परिवर्तनों हेतु स्वतंत्र पक्ष से PSSR","गो-लाइव से पहले सभी A-श्रेणी निष्कर्ष बंद करें","B-श्रेणी निष्कर्ष पहचानें व गो-लाइव के बाद अनुसरण"],vio:["उच्च-प्रभाव परिवर्तन हेतु बिना PSSR गो-लाइव","A-श्रेणी निष्कर्ष अनदेखा करना","परिचालन हेतु तैयार न सुविधा शुरू करना"]},
+{t:"दस्तावेज़ीकरण, संचार व समापन",s:"दस्तावेज़ अद्यतन, प्रभावितों का प्रशिक्षण, फिर समीक्षा के साथ समापन।",req:["दस्तावेज़ अद्यतन (P&ID, SLD, C&E, प्रक्रियाएँ, ESD आरेख)","प्रभावितों का प्रशिक्षण व कर्मचारी-ठेकेदार सूचित","नियंत्रण की प्रभावशीलता जाँचने हेतु पोस्ट इम्प्लीमेंटेशन समीक्षा (PIR)","सीख दस्तावेज़, MOC रिकॉर्ड आर्काइव व KPI निगरानी"],vio:["आरेख और प्रक्रियाएँ अद्यतन न करना","प्रभावितों को प्रशिक्षण/सूचना न देना","सीख दस्तावेज़ किए बिना समापन"]}],
+swa:{t:"MOC प्रक्रिया चरण",s:"हर परिवर्तन पहचान से समापन तक व्यवस्थित पद्धति से गुज़रता है ताकि अनपेक्षित परिणाम रोके जाएँ।",
+steps:["पहचान — परिवर्तन, दायरा निर्धारित व परिवर्तन स्वामी नियुक्त","स्क्रीनिंग व समीक्षा — MOC समिति द्वारा स्क्रीनिंग व तकनीकी समीक्षा","जोखिम मूल्यांकन — मूल्यांकन व नियंत्रण निर्धारित करें","अनुमोदन — परिवर्तन अनुमोदित या अस्वीकृत","निष्पादन व सत्यापन — नियंत्रण लागू व गो-लाइव से पहले सत्यापन (आवश्यकता पर PSSR)","समापन — गो-लाइव फिर पोस्ट इम्प्लीमेंटेशन समीक्षा (PIR) व सीख"]},
+scen:[
+{t:"एक तकनीशियन बार-बार अलार्म के कारण प्रेशर सेफ्टी वाल्व (PSV) का सेट पॉइंट बदलना चाहता है, कहता है मामूली बदलाव है।",o:["MOC खोलने, जोखिम मूल्यांकन व अनुमोदन तक परिवर्तन रोकें","अनुमति दें क्योंकि मामूली है","अस्थायी रूप से बदलकर बाद में सूचित करें","बस एक नोट दर्ज करें"],a:0,e:"सेट पॉइंट को सुरक्षित परिचालन सीमाओं (SOL) से बाहर ले जाना तकनीकी परिवर्तन है जिसके लिए MOC, जोखिम मूल्यांकन व अनुमोदन आवश्यक है।"},
+{t:"खराब पंप को भिन्न-क्षमता मॉडल से बदलने को कहा गया, कारण जल्दबाज़ी व स्टॉक में उपलब्धता।",o:["MOC से गुज़ारें क्योंकि यह सच्चा समरूप प्रतिस्थापन (RIK) नहीं","तुरंत लगाएँ, पंप के बदले पंप है","RIK मानकर केवल दस्तावेज़ करें","लगाकर बाद में MOC उठाएँ"],a:0,e:"RIK बिल्कुल एक जैसी वस्तु से बदलाव है। भिन्न मॉडल/क्षमता इसे तकनीकी परिवर्तन बनाती है जिसके लिए MOC व जोखिम मूल्यांकन आवश्यक है।"},
+{t:"नियंत्रण प्रणाली पर एक अस्थायी परिवर्तन को 8 माह हो गए, बिना पुनर्मूल्यांकन या स्थायी में बदले।",o:["रोकें/पुनर्मूल्यांकन व पुनर्अनुमोदन करें क्योंकि 6 माह की सीमा से अधिक हुआ","छोड़ दें, बिना समस्या चल रहा है","मौखिक रूप से बढ़ा दें","बिना दस्तावेज़ हटा दें"],a:0,e:"अस्थायी परिवर्तन 6 माह या निर्धारित शटडाउन से अधिक न हो; अधिक होने पर अधिकृत पक्ष से पुनर्मूल्यांकन व पुनर्अनुमोदन आवश्यक।"},
+{t:"एक उच्च-प्रभाव तकनीकी परिवर्तन गो-लाइव हेतु तैयार है, पर PSSR नहीं हुआ और A-श्रेणी निष्कर्ष अभी खुले हैं।",o:["PSSR और सभी A-श्रेणी निष्कर्ष बंद होने तक गो-लाइव न करें","गो-लाइव करें और PSSR बाद में","गो-लाइव करें क्योंकि यांत्रिक रूप से पूर्ण है","केवल कागज़ पर निष्कर्ष बंद करें"],a:0,e:"उच्च-प्रभाव तकनीकी परिवर्तनों हेतु हैंड-ओवर से पहले PSSR आवश्यक है, और गो-लाइव अनुमोदन से पहले सभी A-श्रेणी निष्कर्ष बंद होने चाहिए।"},
+{t:"छुट्टी के दौरान आपातकालीन परिवर्तन से सुविधा को सुरक्षित स्थिति में लाया गया, टीम बिना कागज़ी कार्रवाई पूर्ण मानना चाहती है।",o:["MOC आवश्यकताएँ पूर्वव्यापी लागू करें, दस्तावेज़ करें व अतिरिक्त सुरक्षा उपाय पहचानें","आपातकालीन था इसलिए पूर्ण मानें","सफल रहा इसलिए दस्तावेज़ छोड़ें","वार्षिक समीक्षा की प्रतीक्षा करें"],a:0,e:"आपातकालीन परिवर्तनों पर MOC आवश्यकताएँ पूर्वव्यापी लागू होती हैं ताकि अतिरिक्त सुरक्षा उपाय पहचाने जाएँ व दस्तावेज़ अद्यतन हों।"}],
+bank:[
+{q:"परिवर्तन प्रबंधन (MOC) क्या है?",o:["परिसंपत्तियों, संगठन या प्रक्रियाओं में परिवर्तनों के प्रबंधन की प्रक्रिया","केवल खराबी ठीक करने की प्रक्रिया","इन्वेंट्री प्रबंधन प्रणाली","वार्षिक रखरखाव योजना"],a:0,e:"MOC किसी परिसंपत्ति, संगठन या प्रक्रिया में किसी भी परिवर्तन के प्रबंधन की व्यवस्थित प्रक्रिया है; परिवर्तन निर्धारित मानक से विचलन है।"},
+{q:"MOC में परिवर्तन के तीन प्रकार?",o:["तकनीकी, संगठनात्मक, प्रशासनिक","बड़ा, मध्यम, छोटा","अत्यावश्यक, सामान्य, स्थगित","आंतरिक, बाहरी, मिश्रित"],a:0,e:"प्रकार: तकनीकी (स्थायी/अस्थायी/आपातकालीन), संगठनात्मक, और प्रशासनिक।"},
+{q:"अस्थायी परिवर्तन की अधिकतम अवधि?",o:["6 माह या निर्धारित शटडाउन तक","पूरा वर्ष","केवल 3 माह","कोई सीमा नहीं"],a:0,e:"अस्थायी परिवर्तन 6 माह या निर्धारित शटडाउन (जो पहले हो) से अधिक नहीं, अन्यथा पुनर्मूल्यांकन व पुनर्अनुमोदन।"},
+{q:"समरूप प्रतिस्थापन (RIK) क्या है?",o:["बिल्कुल एक जैसी वस्तु से बदलाव जिसे MOC की ज़रूरत नहीं","किसी भी उपकरण का कोई भी प्रतिस्थापन","आपातकालीन परिवर्तन","सॉफ़्टवेयर अद्यतन"],a:0,e:"RIK बिल्कुल एक जैसा 'जैसे-का-तैसा' प्रतिस्थापन है, आमतौर पर नियमित रखरखाव में, और MOC प्रक्रिया शुरू नहीं करता।"},
+{q:"आपातकालीन परिवर्तन कार्यान्वयन के बाद कैसे संभाला जाता है?",o:["MOC आवश्यकताएँ पूर्वव्यापी रूप से लागू होती हैं","कोई दस्तावेज़ीकरण आवश्यक नहीं","स्वतः रद्द हो जाता है","तुरंत स्थायी बन जाता है"],a:0,e:"आपातकालीन परिवर्तनों पर MOC आवश्यकताएँ पूर्वव्यापी लागू होती हैं ताकि अतिरिक्त सुरक्षा उपाय व दस्तावेज़ सुनिश्चित हों।"},
+{q:"जोखिम मूल्यांकन टीम की न्यूनतम संख्या?",o:["दो व्यक्ति","एक व्यक्ति","तीन","पाँच"],a:0,e:"मूल्यांकन कम से कम दो व्यक्ति करते हैं — एक पद्धति में व एक परिवर्तन में जानकार।"},
+{q:"उच्च-प्रभाव परिवर्तनों हेतु कौन सी विधि?",o:["HAZOP, LOPA या QRA","केवल सरल चेकलिस्ट","व्यक्तिगत निर्णय","मूल्यांकन आवश्यक नहीं"],a:0,e:"उच्च-प्रभाव परिवर्तनों हेतु HAZOP, LOPA, QRA व FERA जैसे विस्तृत मूल्यांकन आवश्यक हैं।"},
+{q:"सभी नियंत्रणों के बाद भी जोखिम 'चरम' रहे तो?",o:["परिवर्तन लागू न करें","सावधानी से लागू करें","एक सप्ताह स्थगित करें","रात में करें"],a:0,e:"अंतरिम उपायों के बाद भी जोखिम चरम रहे तो परिवर्तन लागू नहीं किया जाएगा।"},
+{q:"गो-लाइव पूर्व समीक्षा (PSSR) कब?",o:["उच्च-प्रभाव तकनीकी परिवर्तनों हेतु गो-लाइव से पहले","हर प्रशासनिक परिवर्तन हेतु","गो-लाइव के एक सप्ताह बाद","केवल समापन पर"],a:0,e:"PSSR आमतौर पर उच्च-प्रभाव तकनीकी परिवर्तनों हेतु हैंड-ओवर से पहले, सक्षम स्वतंत्र पक्ष द्वारा आवश्यक है।"},
+{q:"MOC रजिस्टर में परिवर्तन कौन दर्ज करता है?",o:["MOC समन्वयक","परिवर्तन आरंभकर्ता","ऑपरेटर","ठेकेदार"],a:0,e:"MOC समन्वयक परिवर्तन को MOC रजिस्टर में दर्ज व चरणों में अद्यतन करता है।"},
+{q:"MOC प्रक्रिया का पहला चरण?",o:["पहचान (Recognition)","अनुमोदन","गो-लाइव","समापन"],a:0,e:"प्रक्रिया पहचान से शुरू होती है: परिवर्तन, दायरा निर्धारित, स्वामी नियुक्त व दर्ज।"},
+{q:"गो-लाइव से पहले A-श्रेणी PSSR निष्कर्षों का क्या?",o:["पूर्णतः बंद व लागू करें","गो-लाइव के बाद स्थगित करें","मामूली हों तो अनदेखा","केवल दस्तावेज़ करें"],a:0,e:"सभी A-श्रेणी निष्कर्ष गो-लाइव अनुमोदन से पहले लागू व बंद होने चाहिए; B-श्रेणी बाद में अनुसरण।"},
+{q:"MOC के समापन चरण में क्या शामिल है?",o:["पोस्ट इम्प्लीमेंटेशन समीक्षा (PIR) व सीख","सभी परिचालन रोकना","परिवर्तन रिकॉर्ड हटाना","दस्तावेज़ अनदेखा करना"],a:0,e:"समापन में नियंत्रण की प्रभावशीलता जाँचने हेतु PIR, सीख का दस्तावेज़ीकरण व रिकॉर्ड आर्काइव शामिल है।"},
+{q:"कंपनी में परिवर्तन अनुरोध कौन शुरू कर सकता है?",o:["कंपनी में कोई भी (Change Initiator)","केवल सीईओ","केवल MOC समिति","केवल ठेकेदार"],a:0,e:"कंपनी में कोई भी परिवर्तन आरंभकर्ता हो सकता है; ठेकेदार SEC कर्मचारी के माध्यम से अनुरोध करता है।"}]};
+</script>
+<script>
+I18N.bn={dir:"ltr",name:"বাংলা",optLbl:["ক","খ","গ","ঘ"],
+ui:{appTitle:"পরিবর্তন ব্যবস্থাপনা",appSub:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",
+regTitle:"শুরু করতে নিবন্ধন করুন",regSub:"পরিবর্তন ব্যবস্থাপনা (MOC) সচেতনতা কর্মসূচি — HSSEBL_001_CO_019",
+fName:"পূর্ণ নাম",fId:"কর্মচারী নম্বর",eName:"অনুগ্রহ করে পূর্ণ নাম লিখুন",eId:"অনুগ্রহ করে কর্মচারী নম্বর লিখুন",start:"শুরু করুন",empNo:"কর্মচারী নম্বর",
+progT:"আপনার অগ্রগতি",bdLearn:"শেখা",bdScen:"পরিস্থিতি",bdSwa:"ধাপ ক্রম",bdQuiz:"পরীক্ষা",
+learnT:"প্রয়োজনীয়তা শিখুন",learnS:"১০টি বিষয় + MOC প্রক্রিয়ার ধাপ",
+scenT:"মাঠপর্যায়ের পরিস্থিতি",scenS:"সাইটে সঠিক সিদ্ধান্ত নিন",
+swaT:"MOC ধাপ সাজান",swaS:"পরিবর্তন ব্যবস্থাপনার ধাপ ক্রমে সাজান",
+quizT:"চূড়ান্ত পরীক্ষা",quizS:"১০টি প্রশ্ন — প্রতিটি ৩০ সেকেন্ড",quizLocked:"পরীক্ষা খুলতে আগে শেখা সম্পন্ন করুন",
+rulesTitle:"পরিবর্তন ব্যবস্থাপনার বিষয়সমূহ",reqT:"✓ মূল প্রয়োজনীয়তা",vioT:"✕ লঙ্ঘনের উদাহরণ",swaStepsT:"MOC প্রক্রিয়ার ধাপ",
+markRead:"পঠিত চিহ্নিত করুন",markedRead:"পঠিত ✓",
+scenTitle:"মাঠপর্যায়ের পরিস্থিতি",scenQ:"সঠিক পদক্ষেপ কোনটি?",scenOf:(a,b)=>`${a}/${b}`,next:"পরবর্তী",finish:"সমাপ্ত",
+swaTitle:"MOC ধাপ সাজান",swaIntro:"তীর বোতাম ব্যবহার করে MOC প্রক্রিয়ার ছয়টি ধাপ শনাক্তকরণ থেকে সমাপ্তি পর্যন্ত সঠিক ক্রমে সাজান।",
+swaCheck:"ক্রম যাচাই করুন",swaOk:"চমৎকার! ক্রম একদম সঠিক।",swaNo:"ক্রম সঠিক নয় — সবুজ ধাপগুলো সঠিক স্থানে আছে। আবার চেষ্টা করুন।",swaRetry:"আবার চেষ্টা",
+correctT:"সঠিক উত্তর",wrongT:"ভুল উত্তর",timeUp:"সময় শেষ",
+qOf:(a,b)=>`প্রশ্ন ${a} / ${b}`,nextQ:"পরবর্তী প্রশ্ন",showRes:"ফলাফল দেখুন",
+resLbl:"ফলাফল",pass:"উত্তীর্ণ ✓",fail:"অনুত্তীর্ণ",
+passSub:p=>`অভিনন্দন! আপনি উত্তীর্ণ (পাস নম্বর ${p}%)`,failSub:p=>`পাস নম্বর ${p}% — আবার চেষ্টা করুন`,
+stCorrect:"সঠিক",stWrong:"ভুল",stTotal:"মোট প্রশ্ন",
+certK:"সমাপ্তি সনদ",certT:"পরিবর্তন ব্যবস্থাপনা",certMeta:(id,p,d)=>`কর্মচারী নম্বর: ${id} — ফলাফল: ${p}% — ${d}`,
+certSign:"প্রস্তুতকারক: আশরাফ আলহাজ — রিয়াদ শহরতলি বিদ্যুৎ বিভাগ",
+btnDl:"ফলাফল ডাউনলোড",btnRetake:"পুনরায় পরীক্ষা",btnHome:"মূল পাতা",
+adminTitle:"অ্যাডমিন প্যানেল",adminH:"প্রশিক্ষণার্থীদের তথ্য",adminP:"তথ্য দেখতে অ্যাডমিন কোড লিখুন",
+fCode:"অ্যাডমিন কোড",eCode:"কোড সঠিক নয়",btnUnlock:"প্রবেশ",
+adminData:"প্রশিক্ষণার্থীদের রেকর্ড",aTotal:"প্রশিক্ষণার্থী",aPass:"উত্তীর্ণ",aAvg:"গড়",
+thName:"নাম",thId:"কর্মচারী নম্বর",thScore:"ফলাফল",thStatus:"অবস্থা",thDate:"তারিখ",
+stPass:"উত্তীর্ণ",stFail:"অনুত্তীর্ণ",emptyMsg:"এখনো কোনো প্রশিক্ষণার্থী নিবন্ধিত হয়নি।",
+btnCsv:"Excel/CSV ডাউনলোড",btnRefresh:"রিফ্রেশ",btnCopy:"ডেটা কপি করুন (CSV)",
+noteStore:"ℹ️ ডেটা স্থায়ীভাবে সংরক্ষিত ও সকল ব্যবহারকারীর মধ্যে ভাগ করা।",
+noteMem:"⚠️ স্থায়ী সংরক্ষণ সম্ভব নয় — ডেটা শুধু এই সেশনের জন্য।",
+ftSig:"প্রস্তুতকারক: আশরাফ আলহাজ",ftOrg:"রিয়াদ শহরতলি বিদ্যুৎ বিভাগ — বিতরণ ও গ্রাহক সেবা",ftAdmin:"অ্যাডমিন প্যানেল",
+tNoData:"কোনো ডেটা নেই",tCopied:"ডেটা কপি হয়েছে",tDl:"ফাইল ডাউনলোড হয়েছে",tDlRes:"ফলাফল ডাউনলোড হয়েছে",tRefresh:"রিফ্রেশ হয়েছে",
+tLearnDone:"🎉 শেখার ধাপ সম্পন্ন!",tScenDone:"🎯 পরিস্থিতি সম্পন্ন!",tSwaDone:"🔄 MOC ধাপে দক্ষতা অর্জন!",tLocked:"আগে শেখার ধাপ সম্পন্ন করুন",
+csvHead:["নাম","কর্মচারী নম্বর","ফলাফল %","সঠিক","মোট","অবস্থা","তারিখ"]},
+rules:[
+{t:"পরিবর্তন ব্যবস্থাপনা (MOC) কী?",s:"সম্পদ, সংগঠন বা প্রক্রিয়ায় যেকোনো পরিবর্তন ব্যবস্থাপনার সুসংগঠিত প্রক্রিয়া; পরিবর্তন হলো নির্ধারিত মান থেকে বিচ্যুতি।",req:["প্রতিটি পরিবর্তন বাস্তবায়নের আগে সুসংগঠিত পদ্ধতিতে যাবে","উদ্দেশ্য: নতুন ঝুঁকি রোধ ও বিদ্যমান ঝুঁকির পরিণতি হ্রাস","পরিবর্তন উপযুক্ত স্তরে দক্ষ ব্যক্তিদের দ্বারা অনুমোদিত","পরিবর্তনে প্রভাবিত সব নথি হালনাগাদ করুন"],vio:["মূল্যায়ন বা অনুমোদন ছাড়া পরিবর্তন বাস্তবায়ন","এমন পরিবর্তন যা অপ্রত্যাশিত ঝুঁকি তৈরি করে","পরিবর্তনের পর নথি হালনাগাদ না করা"]},
+{t:"পরিবর্তনের ধরন",s:"তিন ধরন: কারিগরি (স্থায়ী/অস্থায়ী/জরুরি), সাংগঠনিক, ও প্রশাসনিক।",req:["কারিগরি: যন্ত্রপাতি, উপকরণ, সফটওয়্যার বা নিরাপত্তা-গুরুত্বপূর্ণ পরিদর্শন পরিবর্তন","সাংগঠনিক: পুনর্গঠন, শিফট বা HSSE-গুরুত্বপূর্ণ ভূমিকা পরিবর্তন","প্রশাসনিক: কাজের প্রক্রিয়া বা HSE-গুরুত্বপূর্ণ পদ্ধতি পরিবর্তন","ফর্মে বিভাগ ও ধরন সঠিক নির্ধারণ করুন"],vio:["পরিবর্তনকে ভুল বিভাগে রাখা","HSSE-গুরুত্বপূর্ণ ভূমিকায় প্রভাব উপেক্ষা","বড় পরিবর্তনকে সামান্য মনে করা"]},
+{t:"MOC থেকে বাদ পরিবর্তন",s:"কিছু পরিবর্তন MOC প্রক্রিয়ায় যায় না।",req:["সমরূপ প্রতিস্থাপন (RIK): হুবহু একই বস্তু দিয়ে বদল","মূলধনী প্রকল্প আলাদা প্রকল্প হিসেবে","অ-প্রক্রিয়া পরিবর্তন (অফিস দরজা, রং)","নিরাপত্তা ব্যবস্থা নিষ্ক্রিয়করণ আলাদা মানের অধীনে"],vio:["RIK-এর নামে আসলে ভিন্ন পরিবর্তন করা","প্রকল্প বলে MOC এড়ানো","নির্দিষ্ট মান ছাড়া নিরাপত্তা ব্যবস্থা নিষ্ক্রিয় করা"]},
+{t:"অস্থায়ী পরিবর্তন",s:"নির্দিষ্ট সময়ের পরিবর্তন যার পরে মূল অবস্থা ফেরে।",req:["সময়কাল ৬ মাসের বেশি নয় বা নির্ধারিত শাটডাউন পর্যন্ত (যেটি আগে)","নির্দিষ্ট সমাপ্তি তারিখ ও ফর্মে 'থেকে/পর্যন্ত'","স্থায়ী পরিবর্তনের মতো বিবেচনায় মূল্যায়ন","শেষে: স্বাভাবিকীকরণ, সম্প্রসারণ, বা স্থায়ীতে রূপান্তর"],vio:["অস্থায়ী পরিবর্তন সমাপ্তি তারিখ ছাড়া রাখা","৬ মাস অতিক্রম বিনা পুনর্মূল্যায়ন ও পুনঃঅনুমোদন","মূল ডিজাইনে ফেরা ভুলে যাওয়া"]},
+{t:"জরুরি পরিবর্তন",s:"যখন স্বাভাবিক ধাপ অনুসরণ অগ্রহণযোগ্য ঝুঁকি তৈরি করে।",req:["স্থাপনাকে নিরাপদ অবস্থায় আনতে জরুরি পরিস্থিতিতে","আলাদা জরুরি পরিবর্তন বিজ্ঞপ্তি ফর্মে","বাস্তবায়নের পর MOC প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ","অতিরিক্ত সুরক্ষা শনাক্ত ও নথি হালনাগাদ"],vio:["প্রক্রিয়া এড়াতে 'জরুরি' ব্যবহার","প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ না করা","জরুরি পরিবর্তনের পর নথি হালনাগাদ না করা"]},
+{t:"MOC প্রক্রিয়ার ধাপ",s:"পরিবর্তন শনাক্তকরণ থেকে সমাপ্তি পর্যন্ত ধারাবাহিক ধাপে যায়।",req:["শনাক্তকরণ ← স্ক্রিনিং ও পর্যালোচনা ← ঝুঁকি মূল্যায়ন","অনুমোদন ← বাস্তবায়ন ← গো-লাইভের আগে যাচাই","গো-লাইভ ← সমাপ্তি ও বাস্তবায়ন-পরবর্তী পর্যালোচনা (PIR)","MOC রেজিস্টারে পরিবর্তন নথিভুক্ত ও পদক্ষেপ অনুসরণ"],vio:["স্ক্রিনিং বা কারিগরি পর্যালোচনা বাদ দেওয়া","যাচাই সম্পূর্ণ হওয়ার আগে গো-লাইভ","বাস্তবায়ন-পরবর্তী পর্যালোচনা ছাড়া সমাপ্তি"]},
+{t:"ভূমিকা ও দায়িত্ব",s:"নির্দিষ্ট ভূমিকা প্রক্রিয়া সঠিকভাবে চালায়।",req:["পরিবর্তন সূচনাকারী পরিধি নির্ধারণ করে ফর্ম পূরণ করে","পরিবর্তন মালিক পরিবর্তনকে ধাপে এগিয়ে নেয়","MOC কমিটি স্ক্রিন/পর্যালোচনা/সুপারিশ করে, সমন্বয়ক নথিভুক্ত করে","পরিবর্তন অনুমোদক সিদ্ধান্ত নেয়, বাস্তবায়নকারী নিয়ন্ত্রণ প্রয়োগ করে"],vio:["মালিক ছাড়া পরিবর্তন শুরু","অননুমোদিত ব্যক্তির অনুমোদন","দায়িত্ব নির্ধারণ ছাড়া বাস্তবায়ন"]},
+{t:"ঝুঁকি মূল্যায়ন ও নিয়ন্ত্রণ",s:"প্রতিটি পরিবর্তন মূল্যায়ন করে গ্রহণযোগ্য ঝুঁকি পর্যন্ত নিয়ন্ত্রণ নির্ধারণ।",req:["অন্তত দুইজনের দল, একজন পদ্ধতিতে দক্ষ","উপযুক্ত পদ্ধতি: HAZID, HAZOP, LOPA, QRA, FERA","নিয়ন্ত্রণ ক্রম ও অন্তর্নিহিত নিরাপদ ডিজাইন (ISD) প্রয়োগ","মাঝারি ও উচ্চ ঝুঁকির স্বাধীন পর্যালোচনা"],vio:["এমন পরিবর্তন যার 'চরম' ঝুঁকি কমানো যায় না","গো-লাইভের আগে/পরে নিয়ন্ত্রণ উপেক্ষা","ঝুঁকি মূল্যায়নের স্বাধীন পর্যালোচনা না করা"]},
+{t:"যাচাই ও গো-লাইভ-পূর্ব পর্যালোচনা (PSSR)",s:"প্রস্তুতি নিশ্চিত করতে গো-লাইভের আগে পরিবর্তন পর্যালোচনা।",req:["গো-লাইভের আগে পর্যালোচনা যে নিয়ন্ত্রণ বাস্তবায়িত","উচ্চ-প্রভাব কারিগরি পরিবর্তনে স্বাধীন পক্ষ দ্বারা PSSR","গো-লাইভের আগে সব A-শ্রেণির ফলাফল বন্ধ","B-শ্রেণির ফলাফল শনাক্ত ও গো-লাইভের পর অনুসরণ"],vio:["উচ্চ-প্রভাব পরিবর্তনে PSSR ছাড়া গো-লাইভ","A-শ্রেণির ফলাফল উপেক্ষা","পরিচালনার জন্য অপ্রস্তুত স্থাপনা চালু করা"]},
+{t:"নথিপত্র, যোগাযোগ ও সমাপ্তি",s:"নথি হালনাগাদ, প্রভাবিতদের প্রশিক্ষণ, তারপর পর্যালোচনাসহ সমাপ্তি।",req:["নথি হালনাগাদ (P&ID, SLD, C&E, পদ্ধতি, ESD চিত্র)","প্রভাবিতদের প্রশিক্ষণ ও কর্মী-ঠিকাদার অবহিতকরণ","নিয়ন্ত্রণের কার্যকারিতা যাচাইয়ে বাস্তবায়ন-পরবর্তী পর্যালোচনা (PIR)","শিক্ষা নথিভুক্ত, MOC রেকর্ড আর্কাইভ ও KPI পর্যবেক্ষণ"],vio:["চিত্র ও পদ্ধতি হালনাগাদ না করা","প্রভাবিতদের প্রশিক্ষণ/অবহিত না করা","শিক্ষা নথিভুক্ত না করে সমাপ্তি"]}],
+swa:{t:"MOC প্রক্রিয়ার ধাপ",s:"প্রতিটি পরিবর্তন শনাক্তকরণ থেকে সমাপ্তি পর্যন্ত সুসংগঠিত পদ্ধতিতে যায় যাতে অনভিপ্রেত পরিণতি রোধ হয়।",
+steps:["শনাক্তকরণ — পরিবর্তন, পরিধি নির্ধারণ ও পরিবর্তন মালিক নিয়োগ","স্ক্রিনিং ও পর্যালোচনা — MOC কমিটি দ্বারা স্ক্রিনিং ও কারিগরি পর্যালোচনা","ঝুঁকি মূল্যায়ন — মূল্যায়ন ও নিয়ন্ত্রণ নির্ধারণ","অনুমোদন — পরিবর্তন অনুমোদিত বা প্রত্যাখ্যাত","বাস্তবায়ন ও যাচাই — নিয়ন্ত্রণ প্রয়োগ ও গো-লাইভের আগে যাচাই (প্রয়োজনে PSSR)","সমাপ্তি — গো-লাইভ তারপর বাস্তবায়ন-পরবর্তী পর্যালোচনা (PIR) ও শিক্ষা"]},
+scen:[
+{t:"একজন টেকনিশিয়ান বারবার অ্যালার্মের কারণে প্রেসার সেফটি ভালভ (PSV) সেট পয়েন্ট বদলাতে চান, বলেন এটি সামান্য পরিবর্তন।",o:["MOC খোলা, ঝুঁকি মূল্যায়ন ও অনুমোদন না হওয়া পর্যন্ত পরিবর্তন থামান","অনুমতি দিন কারণ এটি সামান্য","অস্থায়ীভাবে বদলে পরে জানান","শুধু একটি নোট লিখুন"],a:0,e:"সেট পয়েন্টকে নিরাপদ পরিচালন সীমার (SOL) বাইরে নেওয়া কারিগরি পরিবর্তন যার জন্য MOC, ঝুঁকি মূল্যায়ন ও অনুমোদন আবশ্যক।"},
+{t:"একটি ত্রুটিপূর্ণ পাম্প ভিন্ন-ক্ষমতার মডেল দিয়ে বদলাতে বলা হলো, যুক্তি জরুরি ও স্টকে থাকা।",o:["MOC দিয়ে প্রক্রিয়া করুন কারণ এটি প্রকৃত সমরূপ প্রতিস্থাপন (RIK) নয়","সঙ্গে সঙ্গে লাগান, পাম্পের বদলে পাম্প","RIK ধরে শুধু নথিভুক্ত করুন","লাগিয়ে পরে MOC তুলুন"],a:0,e:"RIK হুবহু একই বস্তু দিয়ে বদল। ভিন্ন মডেল/ক্ষমতা এটিকে কারিগরি পরিবর্তন বানায় যার জন্য MOC ও ঝুঁকি মূল্যায়ন আবশ্যক।"},
+{t:"একটি কন্ট্রোল সিস্টেমে একটি অস্থায়ী পরিবর্তন ৮ মাস ধরে আছে, পুনর্মূল্যায়ন বা স্থায়ীতে রূপান্তর ছাড়াই।",o:["থামান/পুনর্মূল্যায়ন ও পুনঃঅনুমোদন করুন কারণ ৬ মাসের সীমা অতিক্রম হয়েছে","রেখে দিন, সমস্যা ছাড়াই চলছে","মৌখিকভাবে বাড়ান","নথি ছাড়া সরিয়ে দিন"],a:0,e:"অস্থায়ী পরিবর্তন ৬ মাস বা নির্ধারিত শাটডাউন অতিক্রম করবে না; অতিক্রম হলে অনুমোদিত পক্ষ দ্বারা পুনর্মূল্যায়ন ও পুনঃঅনুমোদন আবশ্যক।"},
+{t:"একটি উচ্চ-প্রভাব কারিগরি পরিবর্তন গো-লাইভের জন্য প্রস্তুত, কিন্তু PSSR হয়নি এবং A-শ্রেণির ফলাফল এখনও খোলা।",o:["PSSR ও সব A-শ্রেণির ফলাফল বন্ধ না হওয়া পর্যন্ত গো-লাইভ করবেন না","গো-লাইভ করুন ও PSSR পরে","গো-লাইভ করুন কারণ যান্ত্রিকভাবে সম্পূর্ণ","শুধু কাগজে ফলাফল বন্ধ করুন"],a:0,e:"উচ্চ-প্রভাব কারিগরি পরিবর্তনে হস্তান্তরের আগে PSSR আবশ্যক, এবং গো-লাইভ অনুমোদনের আগে সব A-শ্রেণির ফলাফল বন্ধ থাকতে হবে।"},
+{t:"ছুটির সময় জরুরি পরিবর্তনে স্থাপনাকে নিরাপদ অবস্থায় আনা হলো, দল কাগজপত্র ছাড়াই সম্পন্ন মনে করতে চায়।",o:["MOC প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ করুন, নথিভুক্ত করুন ও অতিরিক্ত সুরক্ষা শনাক্ত করুন","জরুরি ছিল তাই সম্পন্ন ধরুন","সফল হয়েছে তাই নথি বাদ দিন","বার্ষিক পর্যালোচনার অপেক্ষা করুন"],a:0,e:"জরুরি পরিবর্তনে MOC প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ হয় যাতে অতিরিক্ত সুরক্ষা শনাক্ত ও নথি হালনাগাদ হয়।"}],
+bank:[
+{q:"পরিবর্তন ব্যবস্থাপনা (MOC) কী?",o:["সম্পদ, সংগঠন বা প্রক্রিয়ায় পরিবর্তন ব্যবস্থাপনার প্রক্রিয়া","শুধু ত্রুটি সারানোর পদ্ধতি","ইনভেন্টরি ব্যবস্থাপনা সিস্টেম","বার্ষিক রক্ষণাবেক্ষণ পরিকল্পনা"],a:0,e:"MOC হলো সম্পদ, সংগঠন বা প্রক্রিয়ায় যেকোনো পরিবর্তন ব্যবস্থাপনার সুসংগঠিত প্রক্রিয়া; পরিবর্তন নির্ধারিত মান থেকে বিচ্যুতি।"},
+{q:"MOC-তে পরিবর্তনের তিন ধরন?",o:["কারিগরি, সাংগঠনিক, প্রশাসনিক","বড়, মাঝারি, ছোট","জরুরি, সাধারণ, স্থগিত","অভ্যন্তরীণ, বাহ্যিক, মিশ্র"],a:0,e:"ধরন: কারিগরি (স্থায়ী/অস্থায়ী/জরুরি), সাংগঠনিক, ও প্রশাসনিক।"},
+{q:"অস্থায়ী পরিবর্তনের সর্বোচ্চ সময়কাল?",o:["৬ মাস বা নির্ধারিত শাটডাউন পর্যন্ত","পুরো বছর","শুধু ৩ মাস","কোনো সীমা নেই"],a:0,e:"অস্থায়ী পরিবর্তন ৬ মাস বা নির্ধারিত শাটডাউন (যেটি আগে) অতিক্রম করে না, অন্যথায় পুনর্মূল্যায়ন ও পুনঃঅনুমোদন।"},
+{q:"সমরূপ প্রতিস্থাপন (RIK) কী?",o:["হুবহু একই বস্তু দিয়ে বদল যা MOC চায় না","যেকোনো যন্ত্রের যেকোনো প্রতিস্থাপন","জরুরি পরিবর্তন","সফটওয়্যার আপডেট"],a:0,e:"RIK হুবহু 'একের বদলে এক' প্রতিস্থাপন, সাধারণত রুটিন রক্ষণাবেক্ষণে, এবং MOC প্রক্রিয়া শুরু করে না।"},
+{q:"জরুরি পরিবর্তন বাস্তবায়নের পর কীভাবে সামলানো হয়?",o:["MOC প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ হয়","কোনো নথি লাগে না","স্বয়ংক্রিয়ভাবে বাতিল হয়","সঙ্গে সঙ্গে স্থায়ী হয়"],a:0,e:"জরুরি পরিবর্তনে MOC প্রয়োজনীয়তা পূর্ববর্তীভাবে প্রয়োগ হয় যাতে অতিরিক্ত সুরক্ষা ও নথি নিশ্চিত হয়।"},
+{q:"ঝুঁকি মূল্যায়ন দলের ন্যূনতম সংখ্যা?",o:["দুইজন","একজন","তিনজন","পাঁচজন"],a:0,e:"মূল্যায়ন অন্তত দুইজন করেন — একজন পদ্ধতিতে ও একজন পরিবর্তনে জ্ঞাত।"},
+{q:"উচ্চ-প্রভাব পরিবর্তনে কোন পদ্ধতি?",o:["HAZOP, LOPA বা QRA","শুধু সাধারণ চেকলিস্ট","ব্যক্তিগত বিচার","মূল্যায়ন প্রয়োজন নেই"],a:0,e:"উচ্চ-প্রভাব পরিবর্তনে HAZOP, LOPA, QRA ও FERA-এর মতো বিস্তারিত মূল্যায়ন প্রয়োজন।"},
+{q:"সব নিয়ন্ত্রণের পরও ঝুঁকি 'চরম' থাকলে?",o:["পরিবর্তন বাস্তবায়ন করবেন না","সতর্কতার সাথে বাস্তবায়ন","এক সপ্তাহ স্থগিত","রাতে করুন"],a:0,e:"অন্তর্বর্তী ব্যবস্থার পরও ঝুঁকি চরম থাকলে পরিবর্তন বাস্তবায়িত হবে না।"},
+{q:"গো-লাইভ-পূর্ব পর্যালোচনা (PSSR) কখন?",o:["উচ্চ-প্রভাব কারিগরি পরিবর্তনে গো-লাইভের আগে","প্রতিটি প্রশাসনিক পরিবর্তনে","গো-লাইভের এক সপ্তাহ পরে","শুধু সমাপ্তিতে"],a:0,e:"PSSR সাধারণত উচ্চ-প্রভাব কারিগরি পরিবর্তনে হস্তান্তরের আগে, দক্ষ স্বাধীন পক্ষ দ্বারা প্রয়োজন।"},
+{q:"MOC রেজিস্টারে পরিবর্তন কে নথিভুক্ত করেন?",o:["MOC সমন্বয়ক","পরিবর্তন সূচনাকারী","অপারেটর","ঠিকাদার"],a:0,e:"MOC সমন্বয়ক পরিবর্তনকে MOC রেজিস্টারে নথিভুক্ত ও ধাপে হালনাগাদ করেন।"},
+{q:"MOC প্রক্রিয়ার প্রথম ধাপ?",o:["শনাক্তকরণ (Recognition)","অনুমোদন","গো-লাইভ","সমাপ্তি"],a:0,e:"প্রক্রিয়া শনাক্তকরণ দিয়ে শুরু হয়: পরিবর্তন, পরিধি নির্ধারণ, মালিক নিয়োগ ও নথিভুক্ত।"},
+{q:"গো-লাইভের আগে A-শ্রেণির PSSR ফলাফল নিয়ে কী?",o:["সম্পূর্ণ বন্ধ ও বাস্তবায়ন","গো-লাইভের পরে স্থগিত","সামান্য হলে উপেক্ষা","শুধু নথিভুক্ত"],a:0,e:"সব A-শ্রেণির ফলাফল গো-লাইভ অনুমোদনের আগে বাস্তবায়িত ও বন্ধ হতে হবে; B-শ্রেণি পরে অনুসরণ।"},
+{q:"MOC-এর সমাপ্তি ধাপে কী অন্তর্ভুক্ত?",o:["বাস্তবায়ন-পরবর্তী পর্যালোচনা (PIR) ও শিক্ষা","সব পরিচালন বন্ধ","পরিবর্তন রেকর্ড মুছে ফেলা","নথি উপেক্ষা"],a:0,e:"সমাপ্তিতে নিয়ন্ত্রণের কার্যকারিতা যাচাইয়ে PIR, শিক্ষা নথিভুক্তকরণ ও রেকর্ড আর্কাইভ অন্তর্ভুক্ত।"},
+{q:"কোম্পানিতে পরিবর্তন অনুরোধ কে শুরু করতে পারে?",o:["কোম্পানির যে কেউ (Change Initiator)","শুধু সিইও","শুধু MOC কমিটি","শুধু ঠিকাদার"],a:0,e:"কোম্পানির যে কেউ পরিবর্তন সূচনাকারী হতে পারেন; ঠিকাদার SEC কর্মীর মাধ্যমে অনুরোধ করেন।"}]};
+</script>
+<script>
+Object.keys(I18N).forEach(k=>{const u=I18N[k].ui;u.progLbl=u.progT;u.quizHint=u.quizLocked;});
+const st={read:new Set(),scenDone:false,swaDone:false,quizDone:false};
+function T(){return I18N[LANG];}
+const RULE_COUNT=11;
+function learnDone(){return st.read.size>=RULE_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.swaDone;}
+function updateProgress(){
+  let p=(st.read.size/RULE_COUNT)*40;
+  if(st.scenDone)p+=20; if(st.swaDone)p+=15; if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%"; $("#prog-pct").textContent=num(p)+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-swa").classList.toggle("done",st.swaDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=num(st.read.size)+"/"+num(RULE_COUNT);
+}
+function applyLang(l){
+  LANG=l;const t=T();
+  document.documentElement.lang=l;document.documentElement.dir=t.dir;
+  document.body.setAttribute("data-lang",l);
+  $("#lang-cur").textContent=t.name;
+  document.querySelectorAll(".lang-item").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t.ui[k]==="string")el.textContent=t.ui[k];});
+  buildRules();buildSWA();
+  if(currentUser)$("#w-id").textContent=t.ui.empNo+": "+currentUser.id;
+  if(!$("#scr-quiz").classList.contains("hidden"))renderQ(true);
+  if(!$("#scr-scen").classList.contains("hidden"))renderScen(true);
+  if(!$("#scr-result").classList.contains("hidden"))renderResultTexts();
+  if(!$("#scr-admin").classList.contains("hidden"))renderAdmin();
+  updateProgress();
+  try{localStorage.setItem("moc_lang",l);}catch(e){}
+}
+$("#lang-btn").addEventListener("click",e=>{e.stopPropagation();$("#lang-menu").classList.toggle("open");});
+document.addEventListener("click",()=>$("#lang-menu").classList.remove("open"));
+document.querySelectorAll(".lang-item").forEach(b=>b.addEventListener("click",()=>{applyLang(b.dataset.lang);$("#lang-menu").classList.remove("open");}));
+function buildRules(){
+  const t=T(),wrap=$("#rules-list");let h="";
+  const CHK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  t.rules.forEach((r,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="rule${rd?" read":""}"><div class="rule-head" data-rule>
+      <div class="rule-num">${rd?"✓":num(i+1)}</div><div class="rule-ico">${ICONS[i]}</div>
+      <div class="rule-ttl">${r.t}</div>
+      <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="rule-body"><div class="rule-inner">
+      <div class="stmt">${r.s}</div>
+      <div class="lst-ttl req">${t.ui.reqT}</div><ul class="tick req">${r.req.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div class="lst-ttl vio">${t.ui.vioT}</div><ul class="tick vio">${r.vio.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${CHK}${rd?t.ui.markedRead:t.ui.markRead}</button>
+    </div></div></div>`;
+  });
+  const si=10,srd=st.read.has(si);
+  h+=`<div class="rule${srd?" read":""}"><div class="rule-head" data-rule>
+    <div class="rule-num" style="${srd?'':'background:var(--orange)'}">${srd?"✓":"!"}</div>
+    <div class="rule-ico" style="background:#fdf0e3;color:var(--orange)">${ICO_STOP}</div>
+    <div class="rule-ttl">${t.swa.t}</div>
+    <div class="rule-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </div><div class="rule-body"><div class="rule-inner">
+    <div class="stmt" style="border-color:var(--orange);background:#fff7ec;color:#8a5a14">${t.swa.s}</div>
+    <div class="lst-ttl req" style="color:var(--navy)">${t.ui.swaStepsT}</div>
+    <ul class="tick req">${t.swa.steps.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <button class="read-btn${srd?" done":""}" data-read="${si}">${CHK}${srd?t.ui.markedRead:t.ui.markRead}</button>
+  </div></div></div>`;
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-rule]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".rule.open").forEach(o=>{o.classList.remove("open");o.querySelector(".rule-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildRules();updateProgress();
+    if(finished){toast(T().ui.tLearnDone);burst();}
+  }));
+}
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(keep){
+  const t=T(),item=t.scen[sc.i];
+  if(!keep)sc.answered=false;
+  $("#scen-mini").textContent=t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-bar").style.width=((sc.i+1)/t.scen.length*100)+"%";
+  $("#scen-ico").innerHTML=`<span style="font-size:26px">${SCEN_ICO[sc.i%SCEN_ICO.length]}</span>`;
+  document.querySelector(".scen-img").style.background=SCEN_BG[sc.i%SCEN_BG.length];
+  $("#scen-tag").textContent=t.ui.scenT+" "+t.ui.scenOf(sc.i+1,t.scen.length);
+  $("#scen-title").textContent=t.rules[[0,1,3,8,4][sc.i]].t;
+  $("#scen-q").textContent=item.t+" — "+t.ui.scenQ;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===t.scen.length-1?t.ui.finish:t.ui.next;
+}
+function pickScen(pos){
+  if(sc.answered)return;sc.answered=true;
+  const t=T(),item=t.scen[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+t.ui.wrongT}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  const t=T();
+  if(sc.i<t.scen.length-1){sc.i++;renderScen();}
+  else{ if(!st.scenDone){st.scenDone=true;updateProgress();toast(t.ui.tScenDone);burst();} setTimeout(()=>show("home"),600); }
+});
+let swaOrder=[];
+function buildSWA(){
+  const t=T();
+  $("#swa-intro").textContent=t.ui.swaIntro;
+  if(swaOrder.length!==t.swa.steps.length){ do{swaOrder=shuffle([0,1,2,3,4,5]);}while(swaOrder.every((v,i)=>v===i)); }
+  renderSWA();
+}
+function renderSWA(marks){
+  const t=T(),list=$("#order-list");if(!list)return;list.innerHTML="";
+  const UP='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const DN='<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  swaOrder.forEach((si,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(si===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${num(pos+1)}</span><span style="flex:1">${t.swa.steps[si]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>${UP}</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===swaOrder.length-1?"disabled":""}>${DN}</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[swaOrder[i-1],swaOrder[i]]=[swaOrder[i],swaOrder[i-1]];renderSWA();$("#swa-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[swaOrder[i+1],swaOrder[i]]=[swaOrder[i],swaOrder[i+1]];renderSWA();$("#swa-exp").className="explain";}));
+}
+$("#swa-check").addEventListener("click",()=>{
+  const t=T(),ok=swaOrder.every((v,i)=>v===i);
+  renderSWA(true);
+  const e=$("#swa-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.swaOk:"✕ "+t.ui.swaNo}</b>`;
+  if(ok&&!st.swaDone){st.swaDone=true;updateProgress();toast(t.ui.tSwaDone);burst();setTimeout(()=>show("home"),1700);}
+});
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const bank=T().bank;
+  const idxs=shuffle(bank.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,bank.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(bank[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(keep){
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi];
+  if(!keep){quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;}
+  $("#qcount").textContent=t.ui.qOf(quiz.idx+1,quiz.set.length);
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").textContent=src.q;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${t.optLbl[pos]}</span><span>${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?t.ui.showRes:t.ui.nextQ;
+  const e=$("#q-exp");
+  if(quiz.answered){
+    mark(quiz.picked);
+    const ok=quiz.picked===it.cp;
+    e.className="explain show "+(ok?"ok":"no");
+    e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(quiz.picked===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+    $("#btn-next").classList.remove("hidden");
+    clearInterval(quiz.timer);$("#tnum").textContent=num(Math.max(quiz.left,0));
+  }else{
+    e.className="explain";e.innerHTML="";
+    $("#btn-next").classList.add("hidden");
+    startTimer(keep);
+  }
+}
+function startTimer(resume){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  if(!resume)quiz.left=SEC_PER_Q;
+  tEl.classList.toggle("warn",quiz.left<=10);nEl.textContent=num(quiz.left);
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=num(Math.max(quiz.left,0));
+    if(quiz.left<=10)tEl.classList.add("warn");
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const t=T(),it=quiz.set[quiz.idx],src=t.bank[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ "+t.ui.correctT:"✕ "+(p===-1?t.ui.timeUp:t.ui.wrongT)}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{ if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz(); });
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+  saveParticipant({name:currentUser.name,id:currentUser.id,score:pct,correct:quiz.correct,total,passed,date:ds,ts:Date.now()});
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  $("#r-pct").textContent=num(r.pct)+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=num(r.correct);
+  $("#r-wrong").textContent=num(r.wrong);
+  $("#r-total").textContent=num(r.total);
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?t.ui.pass:t.ui.fail;
+  $("#r-sub").textContent=r.passed?t.ui.passSub(PASS_MARK):t.ui.failSub(PASS_MARK);
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=t.ui.certMeta(currentUser.id,r.pct,r.date);
+  const cs=$("#ct-sign");if(cs)cs.textContent=t.ui.certSign;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+const KEY="moc_rsed:";let mem={};
+const hasStore=(typeof window!=="undefined"&&window.storage&&typeof window.storage.set==="function");
+async function saveParticipant(rec){
+  const k=KEY+rec.id;
+  try{if(hasStore)await window.storage.set(k,JSON.stringify(rec),true);else mem[k]=rec;}catch(e){mem[k]=rec;}
+}
+async function loadParticipants(){
+  let l=[];
+  try{
+    if(hasStore){
+      const res=await window.storage.list(KEY,true);const keys=(res&&res.keys)||[];
+      for(const k of keys){try{const r=await window.storage.get(k,true);if(r&&r.value)l.push(JSON.parse(r.value));}catch(e){}}
+    }else l=Object.values(mem);
+  }catch(e){l=Object.values(mem);}
+  l.sort((a,b)=>(b.ts||0)-(a.ts||0));return l;
+}
+async function renderAdmin(){
+  const t=T(),list=await loadParticipants(),tb=$("#tbody");tb.innerHTML="";
+  $("#empty").classList.toggle("hidden",list.length>0);
+  const pass=list.filter(r=>r.passed).length;
+  const avg=list.length?Math.round(list.reduce((s,r)=>s+(r.score||0),0)/list.length):0;
+  $("#a-total").textContent=num(list.length);$("#a-pass").textContent=num(pass);$("#a-avg").textContent=num(avg)+"%";
+  list.forEach(r=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${esc(r.name)}</td><td>${esc(r.id)}</td><td>${num(r.score)}%</td><td class="${r.passed?'pass':'fail'}">${r.passed?t.ui.stPass:t.ui.stFail}</td><td>${esc(r.date||'')}</td>`;
+    tb.appendChild(tr);
+  });
+  const rows=list.map(r=>[r.name,r.id,r.score,r.correct,r.total,r.passed?t.ui.stPass:t.ui.stFail,r.date]);
+  const csv=[t.ui.csvHead,...rows].map(row=>row.map(c=>`"${String(c==null?"":c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const out=$("#csv-out");if(out)out.value=list.length?csv:"";
+  window._csv=csv;window._cnt=list.length;
+  const nt=$("#store-note");if(nt)nt.textContent=hasStore?t.ui.noteStore:t.ui.noteMem;
+}
+function dlCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{
+    const b=new Blob(["﻿"+window._csv],{type:"text/csv;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download="MOC_RSED_trainees.csv";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDl);
+  }catch(e){toast(t.ui.tNoData);}
+}
+async function cpCSV(){
+  const t=T();if(!window._cnt){toast(t.ui.tNoData);return;}
+  try{await navigator.clipboard.writeText(window._csv);toast(t.ui.tCopied);}
+  catch(e){const ta=$("#csv-out");if(ta){ta.select();document.execCommand("copy");}toast(t.ui.tCopied);}
+}
+function dlResult(){
+  if(!lastResult)return;
+  const t=T(),r=lastResult;
+  const txt=`${t.ui.certK} — ${t.ui.certT}\n${t.ui.ftOrg}\nHSSEBL_001_CO_019\n\n${t.ui.fName}: ${currentUser.name}\n${t.ui.empNo}: ${currentUser.id}\n${t.ui.resLbl}: ${r.pct}%\n${t.ui.stCorrect}: ${r.correct}/${r.total}\n${r.passed?t.ui.stPass:t.ui.stFail}\n${r.date}\n\n${t.ui.ftSig}`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`MOC_result_${currentUser.id}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast(t.ui.tDlRes);
+  }catch(e){try{navigator.clipboard.writeText(txt);toast(t.ui.tCopied);}catch(_){}}
+}
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim(),id=$("#f-id").value.trim();
+  let ok=true;
+  $("#e-name").classList.toggle("show",!nm);if(!nm)ok=false;
+  $("#e-id").classList.toggle("show",!id);if(!id)ok=false;
+  if(!ok)return;
+  currentUser={name:nm,id};
+  $("#w-name").textContent=nm;
+  $("#w-id").textContent=T().ui.empNo+": "+id;
+  $("#ava").textContent=nm[0]||"?";
+  updateProgress();show("home");
+});
+["f-name","f-id"].forEach(i=>$("#"+i).addEventListener("input",()=>$("#e-"+i.split("-")[1]).classList.remove("show")));
+$("#f-id").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-swa").addEventListener("click",()=>{buildSWA();$("#swa-exp").className="explain";show("swa");});
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast(T().ui.tLocked);return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+$("#open-admin").addEventListener("click",()=>{$("#f-code").value="";$("#e-code").classList.remove("show");show("admin-gate");});
+$("#btn-unlock").addEventListener("click",()=>{ if($("#f-code").value.trim()===ADMIN_CODE){show("admin");renderAdmin();} else $("#e-code").classList.add("show"); });
+$("#f-code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-unlock").click();});
+$("#admin-back").addEventListener("click",()=>show(currentUser?"home":"reg"));
+$("#btn-csv").addEventListener("click",dlCSV);
+const bc=$("#btn-copy");if(bc)bc.addEventListener("click",cpCSV);
+$("#btn-refresh").addEventListener("click",()=>{renderAdmin();toast(T().ui.tRefresh);});
+let sl="ar";try{sl=localStorage.getItem("moc_lang")||"ar";}catch(e){}
+applyLang(I18N[sl]?sl:"ar");
+show("reg");
+</script>
+</body>
+</html>
