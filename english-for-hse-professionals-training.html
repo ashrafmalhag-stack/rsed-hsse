@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>English for HSE Professionals — دورة اللغة الإنجليزية لمتخصصي السلامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#002060; --navy2:#16294f; --blue:#0B7EF1; --orange:#F58220;
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1b2e; --muted:#5b6b82; --line:#e2e8f2;
+    --green:#1e8e5a; --red:#c8362e; --purple:#7c4dff;
+    --shadow:0 8px 28px rgba(8,24,55,.10); --shadow-sm:0 3px 12px rgba(8,24,55,.07);
+    --r:18px; --f-body:'Tajawal',system-ui,sans-serif; --f-head:'Cairo','Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--f-body);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh}
+  h1,h2,h3,h4{font-family:var(--f-head)}
+  .en{direction:ltr;unicode-bidi:isolate;font-family:'Tajawal',sans-serif}
+  .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+
+  header.bar{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(0,32,96,.28)}
+  .bar-row{display:flex;align-items:center;gap:11px}
+  .logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+  .bar-titles{flex:1;min-width:0}
+  .bar-titles .t1{font-weight:800;font-size:15.5px;line-height:1.3;font-family:var(--f-head)}
+  .bar-titles .t2{font-size:11px;opacity:.82;font-weight:500}
+  .bar-accent{height:4px;background:linear-gradient(90deg,var(--orange),var(--blue));border-radius:99px;margin-top:11px;opacity:.95}
+
+  main{flex:1;padding:18px;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .hidden{display:none!important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
+  .pad{padding:20px}
+
+  .hero-mark{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;margin:6px auto 14px;font-size:32px;box-shadow:var(--shadow)}
+  .reg h2{margin:0 0 4px;font-size:21px;text-align:center;color:var(--navy)}
+  .reg .sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13.5px}
+  label{display:block;font-weight:700;font-size:13.5px;margin:0 0 7px;color:var(--navy)}
+  .field{margin-bottom:16px}
+  input[type=text]{width:100%;padding:14px 15px;border:1.5px solid var(--line);border-radius:13px;font-family:inherit;font-size:16px;background:#f9fbfe;transition:.15s;color:var(--ink)}
+  input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,126,241,.12)}
+  .err{color:var(--red);font-size:12.5px;margin-top:6px;font-weight:600;display:none}
+  .err.show{display:block}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:15px;border:none;border-radius:14px;font-family:var(--f-head);font-weight:700;font-size:16px;cursor:pointer;transition:.18s;text-decoration:none}
+  .btn-primary{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 18px rgba(11,126,241,.32)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-orange{background:linear-gradient(135deg,#e8731a,var(--orange));color:#fff;box-shadow:0 6px 18px rgba(245,130,32,.3)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  .welcome{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .welcome-top{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#f5a85a);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-head);font-size:18px;flex:0 0 auto}
+  .welcome .nm{font-weight:800;font-size:15px}
+  .welcome .id{opacity:.8;font-size:12.5px}
+  .prog-label{display:flex;justify-content:space-between;font-size:11.5px;opacity:.9;margin-bottom:6px}
+  .prog-track{height:9px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+  .prog-track>i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#ffd08a);border-radius:99px;transition:width .6s ease;width:0}
+
+  .menu{display:grid;gap:13px}
+  .menu-card{display:flex;align-items:center;gap:14px;padding:18px;text-align:start;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--shadow-sm);transition:.2s;width:100%;font-family:inherit;position:relative}
+  .menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfe0f6}
+  .menu-card:disabled{opacity:.55;cursor:not-allowed;transform:none}
+  .menu-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto;font-size:24px}
+  .menu-ico.learn{background:linear-gradient(135deg,#0b7ef1,#3aa0ff)}
+  .menu-ico.scen{background:linear-gradient(135deg,#7c4dff,#a37bff)}
+  .menu-ico.sent{background:linear-gradient(135deg,#e8731a,#f5a14e)}
+  .menu-ico.quiz{background:linear-gradient(135deg,#178a52,#26a866)}
+  .menu-card .mc-t{font-weight:800;font-size:16px;color:var(--navy);font-family:var(--f-head)}
+  .menu-card .mc-s{font-size:12px;color:var(--muted)}
+  .menu-card .chev{margin-inline-start:auto;color:#b6c4d8}
+  .badge-done{position:absolute;inset-inline-end:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:none;place-items:center}
+  .menu-card.done .badge-done{display:grid}
+  .menu-card.done .chev{display:none}
+  .lock-tag{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:#b6c4d8;display:none}
+  .menu-card:disabled .lock-tag{display:block}
+  [dir="ltr"] .chev svg,[dir="ltr"] .back-btn svg,[dir="ltr"] #btn-start svg,[dir="ltr"] #btn-next svg,[dir="ltr"] .flip{transform:scaleX(-1)}
+
+  .section-head{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+  .back-btn{background:#fff;border:1.5px solid var(--line);border-radius:11px;width:40px;height:40px;display:grid;place-items:center;cursor:pointer;color:var(--navy);flex:0 0 auto}
+  .section-head h2{margin:0;font-size:17px;color:var(--navy)}
+  .mini-prog{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--blue);background:#eaf3ff;padding:4px 11px;border-radius:99px}
+
+  .topic{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.2s}
+  .topic.read{border-color:#bfe5cf}
+  .topic-head{display:flex;align-items:center;gap:13px;padding:15px 16px;cursor:pointer;user-select:none}
+  .topic-num{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:15px;flex:0 0 auto}
+  .topic.read .topic-num{background:var(--green)}
+  .topic-ico{width:40px;height:40px;border-radius:11px;background:#eaf3ff;display:grid;place-items:center;flex:0 0 auto;font-size:20px}
+  .topic-ttl{flex:1;line-height:1.35}
+  .topic-ttl .en{display:block;font-weight:800;font-size:15px;color:var(--ink);font-family:var(--f-head)}
+  .topic-ttl .ar{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .topic-tog{color:#9fb1c9;transition:.25s;flex:0 0 auto}
+  .topic.open .topic-tog{transform:rotate(180deg);color:var(--blue)}
+  .topic-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .topic-inner{padding:0 16px 16px}
+  .stmt{background:#f3f8ff;border-inline-start:4px solid var(--blue);border-radius:10px;padding:11px 13px;font-weight:600;color:var(--navy);font-size:13.5px;margin-bottom:16px}
+  .sec-ttl{font-weight:800;font-size:13px;margin:16px 0 9px;display:flex;align-items:center;gap:7px;color:var(--navy)}
+  .sec-ttl:first-of-type{margin-top:0}
+
+  .vocab-item{background:#f9fbfe;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px}
+  .vocab-item .vh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .vocab-item .vh .en{font-weight:800;font-size:14.5px;color:var(--navy)}
+  .vocab-item .vh .ar{font-size:12.5px;color:var(--muted);font-weight:700}
+  .vocab-item .ex{margin-top:6px;font-size:12.5px;line-height:1.6}
+  .vocab-item .ex .en{display:block;color:var(--ink)}
+  .vocab-item .ex .ar{display:block;color:var(--muted);margin-top:1px;font-weight:400}
+
+  ul.phrase-list{list-style:none;margin:0 0 4px;padding:0}
+  ul.phrase-list li{background:#fff7ec;border:1px solid #f3dcb8;border-radius:10px;padding:9px 12px;margin-bottom:8px}
+  ul.phrase-list li .en{display:block;font-weight:700;color:#8a5a14;font-size:13.5px}
+  ul.phrase-list li .ar{display:block;color:#8a5a14;font-size:12px;opacity:.85;margin-top:2px}
+
+  .chat{display:flex;flex-direction:column;gap:9px}
+  .msg{max-width:88%;border-radius:14px;padding:9px 12px}
+  .msg.a{background:#eaf3ff;align-self:flex-start;border-inline-start:3px solid var(--blue)}
+  .msg.b{background:#f1f5fb;align-self:flex-end;border-inline-end:3px solid var(--purple)}
+  .msg .who{font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:2px}
+  .msg .en{display:block;font-weight:700;font-size:13.5px;color:var(--ink)}
+  .msg .ar{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+
+  .practice-item{border:1.5px dashed #bcd4f6;border-radius:12px;padding:11px 13px;margin-bottom:9px;background:#f7fbff}
+  .practice-item .pq{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+  .practice-item .model{font-size:12.5px;color:#33425a}
+  .practice-item .model b{color:var(--blue);font-weight:800}
+  .practice-item .model .en{display:block;margin-top:2px}
+
+  .read-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed #bcd4f6;border-radius:12px;background:#f7fbff;color:var(--blue);font-family:var(--f-head);font-weight:700;font-size:14px;cursor:pointer;margin-top:6px}
+  .read-btn.done{border-style:solid;border-color:var(--green);background:#edf9f2;color:var(--green);cursor:default}
+
+  .pbar{height:8px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .pbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));border-radius:99px;transition:width .4s}
+
+  .scen-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:4px}
+  .scen-img{background:linear-gradient(135deg,#7c4dff,#5b8def);color:#fff;padding:18px;display:flex;align-items:center;gap:13px}
+  .scen-img .si{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto;font-size:24px}
+  .scen-img .stag{font-size:11px;opacity:.85;font-weight:700}
+  .scen-img .stt{font-family:var(--f-head);font-weight:800;font-size:15px;margin-top:2px}
+  .scen-body{padding:16px}
+  .scen-q{font-weight:700;font-size:14px;color:var(--ink);margin-bottom:14px;line-height:1.7}
+  .scen-q .en{display:block;margin-bottom:3px}
+  .scen-q .ar{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:11px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:.15s}
+  .opt:hover{border-color:#bcd4f6}
+  .opt .mk{width:26px;height:26px;border-radius:8px;border:1.5px solid #cdd9e8;flex:0 0 auto;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.correct{border-color:var(--green);background:#edf9f2}
+  .opt.correct .mk{background:var(--green);border-color:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdeceb}
+  .opt.wrong .mk{background:var(--red);border-color:var(--red);color:#fff}
+  .opt.lock{pointer-events:none}
+  .opt.dim{opacity:.5}
+  .explain{border-radius:13px;padding:13px 15px;font-size:13px;margin:2px 0 14px;line-height:1.7;display:none;animation:fade .3s ease}
+  .explain.show{display:block}
+  .explain.ok{background:#edf9f2;border:1px solid #bfe5cf;color:#176844}
+  .explain.no{background:#fdeceb;border:1px solid #f3c9c5;color:#9a2c24}
+  .explain b{font-family:var(--f-head)}
+
+  .sent-intro{background:#fff7ec;border:1px solid #f3dcb8;color:#8a5a14;border-radius:13px;padding:13px 15px;font-size:13.5px;margin-bottom:16px;line-height:1.6}
+  .order-list{display:grid;gap:10px;margin-bottom:16px}
+  .order-item{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:700;cursor:default;transition:.15s;user-select:none;font-family:'Tajawal',sans-serif;direction:ltr;text-align:start}
+  .order-item .oi-n{width:28px;height:28px;border-radius:8px;background:#eef3fa;color:var(--muted);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;flex:0 0 auto;transition:.15s}
+  .order-item.correct{border-color:var(--green);background:#edf9f2}
+  .order-item.correct .oi-n{background:var(--green);color:#fff}
+  .order-item.wrong{border-color:var(--red);background:#fdeceb}
+  .order-item.wrong .oi-n{background:var(--red);color:#fff}
+  .order-item .oi-arrows{margin-inline-start:auto;display:flex;flex-direction:column;gap:2px}
+  .oi-arr{width:26px;height:20px;border:none;background:#f1f5fb;border-radius:6px;color:var(--navy);cursor:pointer;display:grid;place-items:center;padding:0}
+  .oi-arr:disabled{opacity:.3;cursor:not-allowed}
+
+  .res-ring{width:150px;height:150px;margin:6px auto 14px;position:relative}
+  .res-ring svg{transform:rotate(-90deg)}
+  .res-pct{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .res-pct .big{font-family:var(--f-head);font-weight:800;font-size:36px;line-height:1}
+  .res-pct .lbl{font-size:12px;color:var(--muted)}
+  .verdict{text-align:center;font-family:var(--f-head);font-weight:800;font-size:22px;margin:4px 0;animation:pop .5s ease}
+  .verdict.pass{color:var(--green)} .verdict.fail{color:var(--red)}
+  .verdict-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;box-shadow:var(--shadow-sm)}
+  .stat .n{font-family:var(--f-head);font-weight:800;font-size:24px}
+  .stat .n.g{color:var(--green)} .stat .n.r{color:var(--red)} .stat .n.b{color:var(--navy)}
+  .stat .k{font-size:11.5px;color:var(--muted)}
+  .res-actions{display:grid;gap:11px}
+
+  #cert{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+  #cert::before{content:"";position:absolute;inset:6px;border:1px solid var(--orange);border-radius:9px;pointer-events:none;opacity:.6}
+  #cert .ct-k{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:1px}
+  #cert .ct-t{font-family:var(--f-head);font-weight:800;color:var(--navy);font-size:17px;margin:4px 0 10px}
+  #cert .ct-nm{font-family:var(--f-head);font-weight:800;font-size:21px;color:var(--ink);margin:8px 0 2px}
+  #cert .ct-meta{font-size:12.5px;color:var(--muted)}
+  #cert .ct-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--navy);font-weight:700}
+
+  footer{padding:18px;text-align:center;border-top:1px solid var(--line);background:#fff}
+  footer .sig{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:13px}
+  footer .org{color:var(--muted);font-size:11.5px;margin-top:3px}
+  footer .code{color:#9fb1c9;font-size:10.5px;margin-top:8px;direction:ltr}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;transition:.3s;z-index:100;box-shadow:var(--shadow);max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="bar">
+    <div class="bar-row">
+      <div class="logo">🗣️</div>
+      <div class="bar-titles">
+        <div class="t1">English for HSE Professionals</div>
+        <div class="t2">دورة تفاعلية لتعلّم الإنجليزية لمتخصصي السلامة</div>
+      </div>
+    </div>
+    <div class="bar-accent"></div>
+  </header>
+
+  <main id="main">
+
+    <section id="scr-reg">
+      <div class="card pad reg">
+        <div class="hero-mark">🎯</div>
+        <h2>سجّل اسمك للبدء</h2>
+        <p class="sub">تعلّم التحدث بطلاقة وشرح جميع جوانب السلامة بالإنجليزية</p>
+        <div class="field">
+          <label for="f-name">الاسم الكامل</label>
+          <input type="text" id="f-name" autocomplete="name">
+          <div class="err" id="e-name">الرجاء إدخال الاسم الكامل</div>
+        </div>
+        <button class="btn btn-primary" id="btn-start">
+          <span>ابدأ الدورة</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="scr-home" class="hidden">
+      <div class="welcome">
+        <div class="welcome-top">
+          <div class="avatar" id="ava">؟</div>
+          <div><div class="nm" id="w-name">—</div><div class="id">دورة English for HSE Professionals</div></div>
+        </div>
+        <div class="prog-label"><span>تقدّمك في الدورة</span><span id="prog-pct">0%</span></div>
+        <div class="prog-track"><i id="prog-fill"></i></div>
+      </div>
+      <div class="menu">
+        <button class="menu-card" id="go-learn">
+          <div class="menu-ico learn">📘</div>
+          <div><div class="mc-t">تعلّم المفردات والعبارات</div><div class="mc-s">٩ موضوعات HSE + حوارات وتمارين نطق</div></div>
+          <span class="badge-done">✓</span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-scen">
+          <div class="menu-ico scen">💬</div>
+          <div><div class="mc-t">مواقف تطبيقية</div><div class="mc-s">اختر العبارة الإنجليزية الصحيحة للموقف</div></div>
+          <span class="badge-done">✓</span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-sent">
+          <div class="menu-ico sent">🧩</div>
+          <div><div class="mc-t">بناء الجملة</div><div class="mc-s">رتّب الكلمات لتكوين جملة سليمة</div></div>
+          <span class="badge-done">✓</span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <button class="menu-card" id="go-quiz">
+          <div class="menu-ico quiz">🏆</div>
+          <div><div class="mc-t">الاختبار النهائي</div><div class="mc-s">١٠ أسئلة — ٣٠ ثانية لكل سؤال</div></div>
+          <span class="badge-done">✓</span>
+          <span class="lock-tag">🔒</span>
+          <div class="chev flip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+      </div>
+      <p id="quiz-hint" style="text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0" class="hidden">أكمل الأقسام الثلاثة أعلاه لفتح الاختبار النهائي</p>
+    </section>
+
+    <section id="scr-learn" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>المفردات والعبارات</h2>
+        <span class="mini-prog" id="learn-mini">0/9</span>
+      </div>
+      <div id="topics-list"></div>
+    </section>
+
+    <section id="scr-scen" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>مواقف تطبيقية</h2>
+        <span class="mini-prog" id="scen-mini">1/6</span>
+      </div>
+      <div class="pbar"><i id="scen-bar" style="width:16%"></i></div>
+      <div class="scen-card">
+        <div class="scen-img"><div class="si" id="scen-ico">💬</div><div><div class="stag" id="scen-tag">—</div><div class="stt" id="scen-title">Situation</div></div></div>
+        <div class="scen-body">
+          <div class="scen-q" id="scen-q"></div>
+          <div id="scen-opts"></div>
+          <div class="explain" id="scen-exp"></div>
+        </div>
+      </div>
+      <button class="btn btn-primary hidden" id="scen-next" style="margin-top:14px">
+        <span id="scen-next-lbl">التالي</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <section id="scr-sent" class="hidden">
+      <div class="section-head">
+        <button class="back-btn" data-back><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <h2>بناء الجملة</h2>
+        <span class="mini-prog" id="sent-mini">1/6</span>
+      </div>
+      <div class="pbar"><i id="sent-bar" style="width:16%"></i></div>
+      <div class="sent-intro" id="sent-intro">رتّب الكلمات باستخدام أسهم التحريك لتكوين جملة إنجليزية سليمة، ثم اضغط "تحقّق". حاول قراءة الجملة بصوت مرتفع بعد التأكد من صحتها.</div>
+      <div class="order-list" id="order-list"></div>
+      <button class="btn btn-primary" id="sent-check"><span>تحقّق من الترتيب</span></button>
+      <div class="explain" id="sent-exp" style="margin-top:12px"></div>
+      <button class="btn btn-orange hidden" id="sent-next" style="margin-top:12px">
+        <span id="sent-next-lbl">التالي</span>
+      </button>
+    </section>
+
+    <section id="scr-quiz" class="hidden">
+      <div class="quiz-top" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <span style="font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:14px" id="qcount">—</span>
+        <span style="display:flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-family:var(--f-head);font-weight:800;color:var(--navy)" id="timer">
+          ⏱ <span id="tnum">30</span>
+        </span>
+      </div>
+      <div class="pbar"><i id="pbar" style="width:10%"></i></div>
+      <h3 class="scen-q" id="qtext" style="font-size:16px"></h3>
+      <div id="opts"></div>
+      <div class="explain" id="q-exp"></div>
+      <button class="btn btn-primary hidden" id="btn-next" style="margin-top:6px">
+        <span id="next-lbl">—</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flip"><path d="M15 18l-6-6 6-6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <section id="scr-result" class="hidden">
+      <div class="res-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="64" stroke="#e3eaf3" stroke-width="14" fill="none"/>
+          <circle id="ring-fg" cx="75" cy="75" r="64" stroke="#1e8e5a" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+        </svg>
+        <div class="res-pct"><div class="big" id="r-pct">0%</div><div class="lbl">النتيجة</div></div>
+      </div>
+      <div class="verdict" id="r-verdict">—</div>
+      <div class="verdict-sub" id="r-sub">—</div>
+      <div class="stat-row">
+        <div class="stat"><div class="n g" id="r-correct">0</div><div class="k">إجابة صحيحة</div></div>
+        <div class="stat"><div class="n r" id="r-wrong">0</div><div class="k">إجابة خاطئة</div></div>
+        <div class="stat"><div class="n b" id="r-total">10</div><div class="k">إجمالي الأسئلة</div></div>
+      </div>
+      <div id="cert">
+        <div class="ct-k">شهادة إتمام</div>
+        <div class="ct-t">English for HSE Professionals</div>
+        <div class="ct-nm" id="ct-nm">—</div>
+        <div class="ct-meta" id="ct-meta">—</div>
+        <div class="ct-sign">إعداد: أشرف الحاج — إدارة كهرباء ضواحي الرياض</div>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-ghost" id="btn-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>تحميل النتيجة</span>
+        </button>
+        <button class="btn btn-orange" id="btn-retake">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 018-8c2.5 0 4.7 1.1 6.2 2.9M20 4v4h-4M20 12a8 8 0 01-8 8c-2.5 0-4.7-1.1-6.2-2.9M4 20v-4h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>أعد الاختبار</span>
+        </button>
+        <button class="btn btn-primary" id="btn-home2"><span>الرئيسية</span></button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="sig">إعداد: أشرف الحاج</div>
+    <div class="org">إدارة كهرباء ضواحي الرياض — قطاع التوزيع وخدمات المشتركين</div>
+    <div class="code">ENG_HSE_001 — v1.0</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<canvas id="confetti" style="position:fixed;inset:0;pointer-events:none;z-index:90"></canvas>
+<script>
+/* ================= إعدادات ================= */
+const PASS_MARK=80, QUIZ_LEN=10, SEC_PER_Q=30;
+const $=s=>document.querySelector(s);
+const screens=["reg","home","learn","scen","sent","quiz","result"];
+function show(n){screens.forEach(s=>$("#scr-"+s).classList.toggle("hidden",s!==n));window.scrollTo(0,0);}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2300);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let currentUser=null;
+const OPT_LBL=["A","B","C","D"];
+
+/* ================= محتوى المفردات والعبارات (٩ موضوعات) ================= */
+const TOPICS=[
+{en:"General HSE Communication",ar:"أدوات التواصل الأساسية في السلامة",ico:"🗣️",
+ blurb:"العبارات والمفردات التي تحتاجها في كل موقف سلامة تقريباً — من اجتماع السلامة اليومي إلى إيقاف عمل غير آمن.",
+ vocab:[
+  {en:"Hazard",ar:"خطر / مصدر خطر",exEn:"There is a hazard near the excavation.",exAr:"يوجد خطر قرب الحفرة."},
+  {en:"Risk",ar:"درجة الخطورة",exEn:"We must assess the risk before starting.",exAr:"يجب أن نُقيّم الخطورة قبل البدء."},
+  {en:"Incident",ar:"حادثة",exEn:"Report any incident immediately.",exAr:"أبلغ عن أي حادثة فوراً."},
+  {en:"Near miss",ar:"حادث وشيك",exEn:"That was a near miss — the load almost fell.",exAr:"كان ذلك حادثاً وشيكاً — كادت الحمولة أن تسقط."},
+  {en:"Toolbox talk",ar:"اجتماع سلامة قصير",exEn:"Let's start today's toolbox talk.",exAr:"لنبدأ اجتماع السلامة القصير لهذا اليوم."},
+  {en:"Permit to work",ar:"تصريح عمل",exEn:"Do you have a valid permit to work?",exAr:"هل لديك تصريح عمل ساري؟"},
+  {en:"Personal Protective Equipment (PPE)",ar:"معدات الوقاية الشخصية",exEn:"Make sure your PPE is in good condition.",exAr:"تأكد أن معدات الوقاية الشخصية بحالة جيدة."},
+  {en:"Stop Work Authority (SWA)",ar:"صلاحية إيقاف العمل",exEn:"I'm using my Stop Work Authority — please stop.",exAr:"أنا أستخدم صلاحيتي في إيقاف العمل — رجاءً أوقف."}
+ ],
+ phrases:[
+  {en:"Please stop the work immediately.",ar:"من فضلك أوقف العمل فوراً."},
+  {en:"Is it safe to proceed?",ar:"هل من الآمن الاستمرار؟"},
+  {en:"Can you explain the hazard to me?",ar:"هل يمكنك أن تشرح لي هذا الخطر؟"},
+  {en:"Let's do a quick risk assessment first.",ar:"لنقم بتقييم سريع للمخاطر أولاً."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Supervisor",en:"Good morning, everyone. Let's start today's toolbox talk.",ar:"صباح الخير جميعاً. لنبدأ اجتماع السلامة لهذا اليوم."},
+  {who:"b",spk:"Worker",en:"Good morning. What's the main hazard today?",ar:"صباح الخير. ما الخطر الأساسي اليوم؟"},
+  {who:"a",spk:"Supervisor",en:"We're working near an excavation, so the main hazard is falling into the trench.",ar:"نعمل قرب حفرة، لذا الخطر الأساسي هو السقوط في الخندق."},
+  {who:"b",spk:"Worker",en:"Understood. Do we need barriers around it?",ar:"فهمت. هل نحتاج حواجز حوله؟"},
+  {who:"a",spk:"Supervisor",en:"Yes, please install barriers and warning signs before we start.",ar:"نعم، من فضلك ثبّت الحواجز ولوحات التحذير قبل أن نبدأ."},
+  {who:"b",spk:"Worker",en:"Okay, I'll do that right now.",ar:"حسناً، سأفعل ذلك الآن."}
+ ],
+ practice:[
+  {q:"صف بصوت مرتفع خطراً واحداً موجوداً في موقعك اليوم.",en:"Today, the main hazard in my work area is ___."},
+  {q:"اطلب من زميلك التوقف عن العمل لأنك لاحظت خطراً، باستخدام صلاحية إيقاف العمل.",en:"Please stop! I've noticed a hazard here — this isn't safe."},
+  {q:"اشرح بالإنجليزية معنى «تصريح العمل» وسبب أهميته.",en:"A permit to work is a document that authorizes a specific task, under defined conditions, for a limited time."}
+ ]},
+{en:"Life-Saving Rules",ar:"قواعد الحفاظ على الحياة",ico:"🛡️",
+ blurb:"مفردات وعبارات القواعد العشر للحفاظ على الحياة: عزل الطاقة، تصريح العمل، والحماية من السقوط.",
+ vocab:[
+  {en:"Energy isolation",ar:"عزل الطاقة",exEn:"Confirm energy isolation before you start work.",exAr:"تأكد من عزل الطاقة قبل بدء العمل."},
+  {en:"Lockout / Tagout (LOTO)",ar:"الإقفال والتوسيم",exEn:"Apply your personal lock as part of the LOTO procedure.",exAr:"ركّب قفلك الشخصي كجزء من إجراء الإقفال والتوسيم."},
+  {en:"Confined space",ar:"مكان محصور",exEn:"Never enter a confined space without authorization.",exAr:"لا تدخل مكاناً محصوراً دون تفويض."},
+  {en:"Line of fire",ar:"مسار الخطر",exEn:"Stay out of the line of fire when the load is lifted.",exAr:"ابقَ خارج مسار الخطر عند رفع الحمولة."},
+  {en:"Bypassing safety controls",ar:"تجاوز وسائل التحكم",exEn:"You must never bypass a safety control without authorization.",exAr:"يجب ألا تتجاوز أي وسيلة تحكم في السلامة دون تفويض."},
+  {en:"Hot work",ar:"أعمال ساخنة",exEn:"Hot work requires a separate permit and gas testing.",exAr:"الأعمال الساخنة تتطلب تصريحاً منفصلاً واختبار غازات."},
+  {en:"Fall protection",ar:"الحماية من السقوط",exEn:"Fall protection is mandatory above 1.8 metres.",exAr:"الحماية من السقوط إلزامية لأعلى من ١.٨ متر."},
+  {en:"Certified rigger",ar:"مسؤول رفع معتمد",exEn:"A certified rigger must assess every lifting operation.",exAr:"يجب أن يقيّم مسؤول رفع معتمد كل عملية رفع."}
+ ],
+ phrases:[
+  {en:"We need to verify zero energy before we start.",ar:"نحتاج للتحقق من صفر طاقة قبل أن نبدأ."},
+  {en:"This lock stays in place until the job is finished.",ar:"يبقى هذا القفل في مكانه حتى انتهاء العمل."},
+  {en:"Never remove someone else's lock without authorization.",ar:"لا تُزل قفل شخص آخر دون تفويض."},
+  {en:"Keep clear of the line of fire, please.",ar:"ابقَ بعيداً عن مسار الخطر، رجاءً."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Worker A",en:"Have we isolated the transformer yet?",ar:"هل عزلنا المحوّل بعد؟"},
+  {who:"b",spk:"Worker B",en:"Yes, I locked it out and tagged it five minutes ago.",ar:"نعم، أقفلته ووسمته منذ خمس دقائق."},
+  {who:"a",spk:"Worker A",en:"Good. Can we test for zero energy now?",ar:"جيد. هل يمكننا اختبار صفر الطاقة الآن؟"},
+  {who:"b",spk:"Worker B",en:"Sure, I'll run the test and confirm the result.",ar:"بالتأكيد، سأقوم بالاختبار وأؤكد النتيجة."},
+  {who:"a",spk:"Worker A",en:"Great, once it's confirmed we can start the job safely.",ar:"رائع، بعد التأكيد يمكننا بدء العمل بأمان."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية خطوات تطبيق LOTO قبل بدء أي عمل كهربائي.",en:"First, we identify the energy sources, then we isolate them, apply locks and tags, and finally test for zero energy."},
+  {q:"اطلب من زميل تركيب قفل السلامة الخاص به.",en:"Please apply your personal lock before we proceed."},
+  {q:"صف بالإنجليزية موقفاً يستدعي استخدام صلاحية إيقاف العمل.",en:"I saw a technician working without isolation locks, so I stopped the job immediately."}
+ ]},
+{en:"Working at Height",ar:"العمل على المرتفعات",ico:"🪜",
+ blurb:"المفردات والعبارات المستخدمة عند التسلق، استخدام السقالات، وأنظمة منع السقوط.",
+ vocab:[
+  {en:"Harness",ar:"حزام السلامة",exEn:"Always wear a full-body harness when working at height.",exAr:"ارتدِ دائماً حزام سلامة كامل عند العمل على المرتفعات."},
+  {en:"Anchor point",ar:"نقطة التثبيت",exEn:"Attach your lanyard to an approved anchor point.",exAr:"ثبّت حبل الأمان بنقطة تثبيت معتمدة."},
+  {en:"Lanyard",ar:"حبل الأمان",exEn:"Use double lanyards when climbing.",exAr:"استخدم حبال أمان مزدوجة عند التسلق."},
+  {en:"Guardrail",ar:"حاجز حماية",exEn:"Install guardrails around the open edge.",exAr:"ثبّت حواجز حماية حول الحافة المفتوحة."},
+  {en:"Scaffold",ar:"سقالة",exEn:"Inspect the scaffold before every shift.",exAr:"افحص السقالة قبل كل دوام."},
+  {en:"Rescue plan",ar:"خطة إنقاذ",exEn:"We need a rescue plan ready before anyone climbs.",exAr:"نحتاج خطة إنقاذ جاهزة قبل أن يتسلق أي شخص."},
+  {en:"Fall arrest system",ar:"نظام منع السقوط",exEn:"The fall arrest system must be inspected before use.",exAr:"يجب فحص نظام منع السقوط قبل الاستخدام."},
+  {en:"Tie-off (100%)",ar:"الربط الكامل",exEn:"You must be tied off 100% of the time.",exAr:"يجب أن تكون مربوطاً بنسبة ١٠٠٪ في جميع الأوقات."}
+ ],
+ phrases:[
+  {en:"Are you tied off properly?",ar:"هل أنت مربوط بشكل صحيح؟"},
+  {en:"Let me check your harness before you climb.",ar:"دعني أفحص حزامك قبل أن تتسلق."},
+  {en:"We need a rescue plan before starting.",ar:"نحتاج خطة إنقاذ قبل البدء."},
+  {en:"Please clip your lanyard to the anchor point.",ar:"من فضلك ثبّت حبل الأمان بنقطة التثبيت."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Supervisor",en:"Before you go up the tower, show me your harness.",ar:"قبل أن تصعد البرج، أرني حزامك."},
+  {who:"b",spk:"Worker",en:"Here it is. I checked it this morning.",ar:"هذا هو. فحصته هذا الصباح."},
+  {who:"a",spk:"Supervisor",en:"Good. Do you have your double lanyards ready?",ar:"جيد. هل حبال الأمان المزدوجة جاهزة؟"},
+  {who:"b",spk:"Worker",en:"Yes, and I know I must stay tied off 100% of the time.",ar:"نعم، وأعلم أنه يجب أن أبقى مربوطاً بنسبة ١٠٠٪ دائماً."},
+  {who:"a",spk:"Supervisor",en:"Perfect. Let's also confirm the rescue plan before you start.",ar:"ممتاز. لنؤكد أيضاً خطة الإنقاذ قبل أن تبدأ."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية سبب أهمية «الربط بنسبة ١٠٠٪» أثناء التسلق.",en:"You must be tied off 100% of the time because a single lanyard leaves you unprotected while moving."},
+  {q:"صف بالإنجليزية معدات السلامة التي تحتاجها للعمل على ارتفاع.",en:"I need a full-body harness, double lanyards, and an approved anchor point."},
+  {q:"اطلب من مشرفك التحقق من خطة الإنقاذ قبل الصعود.",en:"Can we confirm the rescue plan before I go up?"}
+ ]},
+{en:"Lifting Operations",ar:"عمليات الرفع",ico:"🏗️",
+ blurb:"مفردات وعبارات التخطيط لعمليات الرفع بالرافعات والتواصل مع فريق الرفع.",
+ vocab:[
+  {en:"Crane",ar:"رافعة",exEn:"The crane operator must be certified.",exAr:"يجب أن يكون مشغّل الرافعة معتمداً."},
+  {en:"Rigger",ar:"مسؤول الرفع",exEn:"The rigger plans the lift and checks the load.",exAr:"مسؤول الرفع يخطط للرفع ويفحص الحمولة."},
+  {en:"Tag line",ar:"حبل التوجيه",exEn:"Use a tag line to guide the load, not your hands.",exAr:"استخدم حبل التوجيه لتوجيه الحمولة، لا يديك."},
+  {en:"Exclusion zone",ar:"منطقة حظر",exEn:"Set up an exclusion zone under the load.",exAr:"أنشئ منطقة حظر تحت الحمولة."},
+  {en:"Load chart",ar:"جدول الحمولة",exEn:"Check the load chart before lifting.",exAr:"تحقق من جدول الحمولة قبل الرفع."},
+  {en:"Outrigger",ar:"ركيزة الرافعة",exEn:"Fully extend the outriggers before lifting.",exAr:"مدّد ركائز الرافعة بالكامل قبل الرفع."},
+  {en:"Sling",ar:"حبل الرفع",exEn:"Inspect the sling for damage before use.",exAr:"افحص حبل الرفع من التلف قبل استخدامه."},
+  {en:"Critical lift",ar:"رفع حرج",exEn:"A critical lift needs a written plan and a permit.",exAr:"الرفع الحرج يحتاج خطة مكتوبة وتصريحاً."}
+ ],
+ phrases:[
+  {en:"Keep your hands off the load — use the tag line.",ar:"أبعد يديك عن الحمولة — استخدم حبل التوجيه."},
+  {en:"Has the rigger approved this lift plan?",ar:"هل وافق مسؤول الرفع على خطة الرفع هذه؟"},
+  {en:"We need a safe distance from the power line.",ar:"نحتاج مسافة آمنة من خط الكهرباء."},
+  {en:"Please keep everyone outside the exclusion zone.",ar:"من فضلك أبقِ الجميع خارج منطقة الحظر."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Rigger",en:"Before we lift, let's check the load chart and the sling condition.",ar:"قبل الرفع، لنتحقق من جدول الحمولة وحالة حبل الرفع."},
+  {who:"b",spk:"Operator",en:"Sling looks good, and the outriggers are fully extended.",ar:"الحبل يبدو جيداً، والركائز ممدّدة بالكامل."},
+  {who:"a",spk:"Rigger",en:"Great. Everyone, please use the tag line — don't guide the load with your hands.",ar:"رائع. الجميع، من فضلكم استخدموا حبل التوجيه — لا توجّهوا الحمولة بأيديكم."},
+  {who:"b",spk:"Worker",en:"Understood. I'll stay outside the exclusion zone.",ar:"فهمت. سأبقى خارج منطقة الحظر."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية لماذا يجب استخدام حبل التوجيه بدلاً من اليدين.",en:"We use a tag line instead of our hands so no one stands under the suspended load."},
+  {q:"صف بالإنجليزية دور مسؤول الرفع (Rigger) في عملية الرفع.",en:"The rigger inspects the equipment, checks the load chart, and approves the lift plan."},
+  {q:"اطلب من الفريق الحفاظ على مسافة أمان من خط الكهرباء.",en:"Please maintain a safe distance from the overhead power line at all times."}
+ ]},
+{en:"Excavation & Trenching",ar:"الحفر والخنادق",ico:"⛏️",
+ blurb:"مفردات وعبارات السلامة أثناء الحفر، الدعامات، والعمل داخل الخنادق.",
+ vocab:[
+  {en:"Excavation",ar:"حفر",exEn:"Check the excavation permit before digging.",exAr:"تحقق من تصريح الحفر قبل البدء."},
+  {en:"Trench",ar:"خندق",exEn:"The trench must be shored to prevent collapse.",exAr:"يجب دعم الخندق لمنع الانهيار."},
+  {en:"Shoring",ar:"دعامات",exEn:"Install shoring in trenches deeper than 1.2 metres.",exAr:"ثبّت الدعامات في الخنادق التي يزيد عمقها عن ١.٢ متر."},
+  {en:"Underground utilities",ar:"المرافق تحت الأرض",exEn:"Locate underground utilities before excavating.",exAr:"حدد مواقع المرافق تحت الأرض قبل الحفر."},
+  {en:"Spoil pile",ar:"كومة التراب المستخرج",exEn:"Keep the spoil pile away from the trench edge.",exAr:"أبعد كومة التراب عن حافة الخندق."},
+  {en:"Ladder access",ar:"الوصول بالسلم",exEn:"Provide ladder access every 7.5 metres.",exAr:"وفّر سلم وصول كل ٧.٥ متر."},
+  {en:"Gas testing",ar:"اختبار الغازات",exEn:"Gas testing is required before entering a deep trench.",exAr:"اختبار الغازات مطلوب قبل دخول الخندق العميق."},
+  {en:"Cave-in",ar:"انهيار",exEn:"A cave-in can happen without warning — never enter an unshored trench.",exAr:"قد يحدث الانهيار دون تحذير — لا تدخل خندقاً غير مدعوم."}
+ ],
+ phrases:[
+  {en:"Have we located the underground utilities?",ar:"هل حددنا مواقع المرافق تحت الأرض؟"},
+  {en:"This trench needs shoring before anyone enters.",ar:"يحتاج هذا الخندق دعامات قبل أن يدخله أحد."},
+  {en:"Keep the spoil pile at least one metre from the edge.",ar:"أبعد كومة التراب مسافة متر واحد على الأقل عن الحافة."},
+  {en:"Let's test the atmosphere before going down.",ar:"لنختبر الأجواء قبل النزول."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Supervisor",en:"Before we start digging, did we get utility clearance?",ar:"قبل أن نبدأ الحفر، هل حصلنا على موافقة المرافق؟"},
+  {who:"b",spk:"Worker",en:"Yes, the underground cables are marked and clear.",ar:"نعم، الكابلات تحت الأرض محددة وواضحة."},
+  {who:"a",spk:"Supervisor",en:"Good. Remember, this trench is 1.5 metres deep, so it needs shoring.",ar:"جيد. تذكّر، هذا الخندق بعمق ١.٥ متر، لذا يحتاج دعامات."},
+  {who:"b",spk:"Worker",en:"Understood, I'll install the shoring before we enter.",ar:"فهمت، سأركّب الدعامات قبل أن ندخل."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية سبب حاجة الخندق للدعامات.",en:"Trenches deeper than 1.2 metres need shoring to prevent a sudden cave-in."},
+  {q:"اطلب من الفريق تحديد المرافق تحت الأرض قبل الحفر.",en:"Please confirm all underground utilities are located before we start digging."},
+  {q:"صف بالإنجليزية كيف تتحقق من سلامة الخندق قبل الدخول.",en:"I check the shoring, test the atmosphere, and confirm there's safe ladder access."}
+ ]},
+{en:"Manual Handling",ar:"المناولة اليدوية",ico:"📦",
+ blurb:"مفردات وعبارات التقنية الصحيحة لرفع وحمل الأشياء دون إصابة.",
+ vocab:[
+  {en:"Manual handling",ar:"المناولة اليدوية",exEn:"Follow safe manual handling techniques to avoid injury.",exAr:"اتبع تقنيات مناولة يدوية آمنة لتجنب الإصابة."},
+  {en:"Lifting technique",ar:"تقنية الرفع",exEn:"Use the correct lifting technique — bend your knees, not your back.",exAr:"استخدم تقنية الرفع الصحيحة — اثنِ ركبتيك لا ظهرك."},
+  {en:"Load weight",ar:"وزن الحمل",exEn:"Check the load weight before you lift it.",exAr:"تحقق من وزن الحمل قبل رفعه."},
+  {en:"Team lift",ar:"رفع جماعي",exEn:"For heavy loads, always use a team lift.",exAr:"للأحمال الثقيلة، استخدم دائماً الرفع الجماعي."},
+  {en:"Mechanical aid",ar:"وسيلة رفع مساعدة",exEn:"Use a mechanical aid instead of lifting by hand.",exAr:"استخدم وسيلة رفع مساعدة بدلاً من الرفع اليدوي."},
+  {en:"Musculoskeletal injury",ar:"إصابة عضلية هيكلية",exEn:"Poor lifting posture can cause musculoskeletal injury.",exAr:"الوضعية الخاطئة للرفع قد تسبب إصابة عضلية هيكلية."},
+  {en:"Ergonomics",ar:"هندسة بيئة العمل",exEn:"Good ergonomics reduces the risk of back injury.",exAr:"هندسة بيئة العمل الجيدة تقلل خطر إصابة الظهر."},
+  {en:"Repetitive strain",ar:"إجهاد متكرر",exEn:"Repetitive strain can build up over time.",exAr:"الإجهاد المتكرر يتراكم مع الوقت."}
+ ],
+ phrases:[
+  {en:"That load looks heavy — let's do a team lift.",ar:"تبدو هذه الحمولة ثقيلة — لنقم برفع جماعي."},
+  {en:"Bend your knees, keep your back straight.",ar:"اثنِ ركبتيك واحفظ ظهرك مستقيماً."},
+  {en:"Can we use a trolley instead of carrying it?",ar:"هل يمكننا استخدام عربة بدلاً من حملها؟"},
+  {en:"Take a short break if you feel strain.",ar:"خذ استراحة قصيرة إذا شعرت بإجهاد."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Worker A",en:"This box looks too heavy to lift alone.",ar:"هذا الصندوق يبدو ثقيلاً جداً لرفعه بمفردك."},
+  {who:"b",spk:"Worker B",en:"You're right, let's check the weight first.",ar:"أنت محق، لنتحقق من الوزن أولاً."},
+  {who:"a",spk:"Worker A",en:"It's 30 kilograms. Let's use a team lift.",ar:"إنه ٣٠ كيلوغراماً. لنقم برفع جماعي."},
+  {who:"b",spk:"Worker B",en:"Good idea. Remember, bend your knees, not your back.",ar:"فكرة جيدة. تذكّر، اثنِ ركبتيك لا ظهرك."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية التقنية الصحيحة لرفع حمل ثقيل.",en:"Keep the load close to your body, bend your knees, and keep your back straight."},
+  {q:"اطلب من زميلك المساعدة في رفع جماعي.",en:"Can you help me with a team lift? This load is too heavy for one person."},
+  {q:"صف بالإنجليزية متى يجب استخدام وسيلة رفع مساعدة.",en:"We should use a mechanical aid whenever the load is too heavy or awkward to carry."}
+ ]},
+{en:"Cutting & Welding",ar:"القص واللحام",ico:"🔥",
+ blurb:"مفردات وعبارات الأعمال الساخنة، تصاريح اللحام، والتحكم بمخاطر الحريق.",
+ vocab:[
+  {en:"Hot work permit",ar:"تصريح الأعمال الساخنة",exEn:"You need a hot work permit before welding.",exAr:"تحتاج تصريح أعمال ساخنة قبل اللحام."},
+  {en:"Fire watch",ar:"مراقب حريق",exEn:"A fire watch must stay on site during and after welding.",exAr:"يجب أن يبقى مراقب حريق في الموقع أثناء اللحام وبعده."},
+  {en:"Flammable material",ar:"مواد قابلة للاشتعال",exEn:"Remove flammable materials from the work area.",exAr:"أزل المواد القابلة للاشتعال من منطقة العمل."},
+  {en:"Spark",ar:"شرر",exEn:"Control sparks so they don't reach flammable surfaces.",exAr:"تحكّم بالشرر لمنعه من الوصول إلى الأسطح القابلة للاشتعال."},
+  {en:"Fume extraction",ar:"تصريف الأبخرة",exEn:"Use fume extraction when welding in confined areas.",exAr:"استخدم تصريف الأبخرة عند اللحام في مناطق محصورة."},
+  {en:"Welding shield",ar:"درع اللحام",exEn:"Wear a welding shield to protect your eyes.",exAr:"ارتدِ درع اللحام لحماية عينيك."},
+  {en:"Gas cylinder",ar:"أنبوب غاز",exEn:"Secure the gas cylinder upright at all times.",exAr:"ثبّت أنبوب الغاز بشكل عمودي في جميع الأوقات."},
+  {en:"Fire extinguisher",ar:"طفاية حريق",exEn:"Keep a fire extinguisher within reach during hot work.",exAr:"احتفظ بطفاية حريق قريبة أثناء الأعمال الساخنة."}
+ ],
+ phrases:[
+  {en:"Do you have a valid hot work permit?",ar:"هل لديك تصريح أعمال ساخنة ساري؟"},
+  {en:"Let's clear flammable materials before we start.",ar:"لنُبعد المواد القابلة للاشتعال قبل أن نبدأ."},
+  {en:"Is the fire watch in position?",ar:"هل مراقب الحريق في موقعه؟"},
+  {en:"Please test the gas levels before welding.",ar:"من فضلك اختبر مستويات الغاز قبل اللحام."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Supervisor",en:"Before you start welding, show me your hot work permit.",ar:"قبل أن تبدأ اللحام، أرني تصريح الأعمال الساخنة."},
+  {who:"b",spk:"Welder",en:"Here it is, and I've already cleared flammable materials nearby.",ar:"هذا هو، وقد أبعدت المواد القابلة للاشتعال القريبة."},
+  {who:"a",spk:"Supervisor",en:"Good. Is a fire watch assigned for this job?",ar:"جيد. هل تم تعيين مراقب حريق لهذا العمل؟"},
+  {who:"b",spk:"Welder",en:"Yes, he'll stay here during and after the work.",ar:"نعم، سيبقى هنا أثناء العمل وبعده."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية دور «مراقب الحريق» في أعمال اللحام.",en:"The fire watch monitors the area for sparks and fire risk during and after welding."},
+  {q:"اطلب من زميلك إبعاد المواد القابلة للاشتعال قبل اللحام.",en:"Please remove any flammable materials before we start welding."},
+  {q:"صف بالإنجليزية معدات الحماية المطلوبة للحام.",en:"I need a welding shield, gloves, and protective clothing before I start."}
+ ]},
+{en:"Hazardous Substances",ar:"المواد الخطرة",ico:"🧪",
+ blurb:"مفردات وعبارات التعامل مع المواد الكيميائية، نشرات بيانات السلامة، والتسربات.",
+ vocab:[
+  {en:"Hazardous substance",ar:"مادة خطرة",exEn:"Store hazardous substances in a labelled cabinet.",exAr:"خزّن المواد الخطرة في خزانة موسومة."},
+  {en:"Safety Data Sheet (SDS)",ar:"نشرة بيانات السلامة",exEn:"Read the Safety Data Sheet before using any chemical.",exAr:"اقرأ نشرة بيانات السلامة قبل استخدام أي مادة كيميائية."},
+  {en:"Spill",ar:"تسرّب",exEn:"Report any chemical spill immediately.",exAr:"أبلغ عن أي تسرب كيميائي فوراً."},
+  {en:"Ventilation",ar:"التهوية",exEn:"Make sure the area has good ventilation.",exAr:"تأكد من وجود تهوية جيدة في المنطقة."},
+  {en:"Chemical exposure",ar:"التعرض الكيميائي",exEn:"Limit chemical exposure by using proper PPE.",exAr:"قلّل التعرض الكيميائي باستخدام معدات الوقاية المناسبة."},
+  {en:"Labeling",ar:"التوسيم",exEn:"Every container must have a clear hazard label.",exAr:"يجب أن يحمل كل وعاء ملصق خطر واضح."},
+  {en:"Respirator",ar:"جهاز تنفس",exEn:"Wear a respirator when handling toxic fumes.",exAr:"ارتدِ جهاز تنفس عند التعامل مع أبخرة سامة."},
+  {en:"Containment",ar:"الاحتواء",exEn:"Use containment measures to stop the spill from spreading.",exAr:"استخدم إجراءات احتواء لمنع انتشار التسرب."}
+ ],
+ phrases:[
+  {en:"Have you checked the Safety Data Sheet?",ar:"هل تحققت من نشرة بيانات السلامة؟"},
+  {en:"There's a spill — please clear the area.",ar:"هناك تسرب — من فضلك أخلِ المنطقة."},
+  {en:"Make sure the container is properly labelled.",ar:"تأكد أن الوعاء موسوم بشكل صحيح."},
+  {en:"You need a respirator for this task.",ar:"تحتاج جهاز تنفس لهذه المهمة."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Worker",en:"I noticed a small chemical spill near the storage area.",ar:"لاحظت تسرباً كيميائياً صغيراً قرب منطقة التخزين."},
+  {who:"b",spk:"Supervisor",en:"Thank you for reporting it. Let's check the Safety Data Sheet first.",ar:"شكراً على إبلاغك. لنتحقق من نشرة بيانات السلامة أولاً."},
+  {who:"a",spk:"Worker",en:"It says we need gloves and a respirator to clean it up.",ar:"تقول أننا نحتاج قفازات وجهاز تنفس لتنظيفه."},
+  {who:"b",spk:"Supervisor",en:"Good, let's contain the spill and clean it up safely.",ar:"جيد، لنحتوِ التسرب وننظفه بأمان."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية أهمية نشرة بيانات السلامة (SDS).",en:"The Safety Data Sheet tells us the hazards of a chemical and how to handle it safely."},
+  {q:"أبلغ بالإنجليزية عن تسرب كيميائي لمشرفك.",en:"There's a chemical spill in the storage area — please send someone to contain it."},
+  {q:"صف بالإنجليزية معدات الحماية اللازمة للتعامل مع مادة كيميائية خطرة.",en:"I need gloves, safety goggles, and a respirator before handling this substance."}
+ ]},
+{en:"Management of Change",ar:"إدارة التغيير",ico:"🔄",
+ blurb:"مفردات وعبارات مناقشة أي تعديل على خطة العمل الأصلية والحصول على الموافقات اللازمة.",
+ vocab:[
+  {en:"Management of Change (MOC)",ar:"إدارة التغيير",exEn:"Any modification must go through the Management of Change process.",exAr:"أي تعديل يجب أن يمر عبر عملية إدارة التغيير."},
+  {en:"Temporary change",ar:"تغيير مؤقت",exEn:"Even a temporary change needs formal approval.",exAr:"حتى التغيير المؤقت يحتاج موافقة رسمية."},
+  {en:"Approval",ar:"موافقة",exEn:"Do not proceed without proper approval.",exAr:"لا تستمر دون موافقة مناسبة."},
+  {en:"Risk assessment",ar:"تقييم المخاطر",exEn:"A risk assessment is required before any change.",exAr:"يتطلب أي تغيير تقييم مخاطر."},
+  {en:"Documentation",ar:"التوثيق",exEn:"Update the documentation once the change is approved.",exAr:"حدّث التوثيق بعد اعتماد التغيير."},
+  {en:"Stakeholder",ar:"أصحاب المصلحة",exEn:"Inform all stakeholders before implementing the change.",exAr:"أبلغ جميع أصحاب المصلحة قبل تنفيذ التغيير."},
+  {en:"Deviation",ar:"انحراف",exEn:"Report any deviation from the approved procedure.",exAr:"أبلغ عن أي انحراف عن الإجراء المعتمد."},
+  {en:"Technical review",ar:"مراجعة تقنية",exEn:"The change needs a technical review before approval.",exAr:"يحتاج التغيير مراجعة تقنية قبل الموافقة."}
+ ],
+ phrases:[
+  {en:"This is a change from the original plan — we need MOC approval.",ar:"هذا تغيير عن الخطة الأصلية — نحتاج موافقة إدارة التغيير."},
+  {en:"Let's stop and get this change reviewed first.",ar:"لنتوقف ونحصل على مراجعة لهذا التغيير أولاً."},
+  {en:"Who needs to approve this before we continue?",ar:"من يحتاج أن يوافق على هذا قبل أن نستمر؟"},
+  {en:"Please update the documentation after the change.",ar:"من فضلك حدّث التوثيق بعد التغيير."}
+ ],
+ dialogue:[
+  {who:"a",spk:"Worker",en:"We need to change the pipe route — the original path is blocked.",ar:"نحتاج تغيير مسار الأنبوب — المسار الأصلي مسدود."},
+  {who:"b",spk:"Supervisor",en:"Understood, but this needs a Management of Change request first.",ar:"مفهوم، لكن هذا يحتاج طلب إدارة تغيير أولاً."},
+  {who:"a",spk:"Worker",en:"Okay, should I stop the work until it's approved?",ar:"حسناً، هل يجب أن أوقف العمل حتى الموافقة؟"},
+  {who:"b",spk:"Supervisor",en:"Yes, please stop, and I'll arrange a quick risk assessment and review.",ar:"نعم، من فضلك أوقف، وسأرتب تقييم مخاطر ومراجعة سريعة."}
+ ],
+ practice:[
+  {q:"اشرح بالإنجليزية لماذا يحتاج أي تغيير مؤقت إلى موافقة رسمية.",en:"Even a temporary change can introduce new risks, so it always needs formal approval through MOC."},
+  {q:"أبلغ بالإنجليزية مشرفك عن حاجتك لتغيير في خطة العمل.",en:"We need to change part of the plan — can we start the Management of Change process?"},
+  {q:"صف بالإنجليزية خطوات عملية إدارة التغيير.",en:"First, we submit the request, then do a risk assessment, get approval, and finally update the documentation."}
+ ]}
+];
+
+/* ================= المواقف التطبيقية ================= */
+const SCEN=[
+{tagEn:"Excavation",ico:"⛏️",bg:"linear-gradient(135deg,#0b7ef1,#4aa8ff)",
+ en:"You see a colleague about to enter a trench without checking for gas. What should you say?",
+ ar:"ترى زميلاً على وشك دخول خندق دون اختبار الغازات. ماذا تقول؟",
+ o:["Stop! We need to test the atmosphere before anyone goes down.","Be careful in there.","It's probably fine, go ahead.","Let me know if you smell anything strange."],
+ a:0,e:"أفضل رد يستخدم لغة إيقاف واضحة (Stop!) ويحدد السبب المباشر (اختبار الأجواء) قبل السماح بالدخول."},
+{tagEn:"Lifting Operations",ico:"🏗️",bg:"linear-gradient(135deg,#16294f,#3b5687)",
+ en:"Your supervisor asks if the crane lift plan is ready, but the rigger hasn't checked the load chart yet.",
+ ar:"يسألك مشرفك إن كانت خطة رفع الرافعة جاهزة، لكن مسؤول الرفع لم يتحقق من جدول الحمولة بعد.",
+ o:["Not yet — the rigger still needs to check the load chart before we can lift.","Yes, it's ready.","I think so, probably.","The crane operator said it's fine."],
+ a:0,e:"يجب إعطاء إجابة دقيقة وصادقة تحدد الخطوة الناقصة (فحص جدول الحمولة) قبل الرفع، لا إجابة غامضة."},
+{tagEn:"Working at Height",ico:"🪜",bg:"linear-gradient(135deg,#e8731a,#f5a14e)",
+ en:"A new worker asks you why he must wear a harness on a platform only 2 metres high.",
+ ar:"يسألك عامل جديد لماذا يجب أن يرتدي حزام سلامة على منصة ارتفاعها ٢ متر فقط.",
+ o:["Because fall protection is required at 1.8 metres or higher — it's for your safety.","Because the rules say so, don't ask.","You don't really need it at this height.","Only if you feel like it."],
+ a:0,e:"يجب شرح السبب الحقيقي (حد ١.٨ متر) بلغة واضحة لتعزيز الفهم والالتزام الحقيقي، لا فرض القاعدة دون تفسير."},
+{tagEn:"Hazardous Substances",ico:"🧪",bg:"linear-gradient(135deg,#1e8e5a,#48c088)",
+ en:"You notice a strong chemical smell near the storage area.",
+ ar:"تلاحظ رائحة كيميائية قوية قرب منطقة التخزين.",
+ o:["There's a strong smell here — let's check the Safety Data Sheet and report it.","It's probably nothing, let's continue.","Someone else will notice eventually.","Open a window and keep working."],
+ a:0,e:"يجب الإبلاغ الفوري والرجوع لنشرة بيانات السلامة (SDS) عند وجود رائحة كيميائية غير معتادة، لا تجاهلها."},
+{tagEn:"Cutting & Welding",ico:"🔥",bg:"linear-gradient(135deg,#c8362e,#e8695f)",
+ en:"The team wants to weld in an area where flammable materials are still present.",
+ ar:"يريد الفريق اللحام في منطقة لا تزال تحتوي على مواد قابلة للاشتعال.",
+ o:["We can't start welding until all flammable materials are cleared.","Let's just be careful with the sparks.","It should be fine for a quick job.","We'll move them after we finish."],
+ a:0,e:"يجب إبعاد المواد القابلة للاشتعال قبل بدء أي عمل ساخن، دون استثناء، بغض النظر عن مدة العمل."},
+{tagEn:"Management of Change",ico:"🔄",bg:"linear-gradient(135deg,#7c4dff,#a37bff)",
+ en:"A change is needed to the original work plan halfway through the shift.",
+ ar:"يحتاج خطة العمل الأصلية لتغيير في منتصف الدوام.",
+ o:["Let's stop and submit a Management of Change request before continuing.","Let's just adjust it ourselves, it's a small change.","We'll mention it in tomorrow's meeting.","It's fine as long as no one gets hurt."],
+ a:0,e:"أي تغيير عن الخطة الأصلية، حتى الصغير، يتطلب مراجعة وموافقة رسمية عبر إدارة التغيير قبل الاستمرار."}
+];
+
+/* ================= بناء الجملة ================= */
+const SENT=[
+ {en:["Please","stop","the","work","immediately."],ar:"من فضلك أوقف العمل فوراً."},
+ {en:["Have","we","isolated","the","energy","source?"],ar:"هل عزلنا مصدر الطاقة؟"},
+ {en:["Everyone","must","wear","proper","PPE","on","site."],ar:"يجب على الجميع ارتداء معدات الوقاية الشخصية المناسبة في الموقع."},
+ {en:["Let's","do","a","quick","risk","assessment","first."],ar:"لنقم بتقييم سريع للمخاطر أولاً."},
+ {en:["Keep","a","safe","distance","from","the","power","line."],ar:"ابقَ على مسافة آمنة من خط الكهرباء."},
+ {en:["This","change","needs","formal","approval","before","we","continue."],ar:"يحتاج هذا التغيير موافقة رسمية قبل أن نستمر."}
+];
+
+/* ================= بنك الاختبار ================= */
+const BANK=[
+{q:"What does \"PPE\" stand for?",o:["Personal Protective Equipment","Public Property Equipment","Personal Process Evaluation","Permit Procedure Entry"],a:0,e:"تعني PPE معدات الوقاية الشخصية."},
+{q:"Which phrase correctly asks a colleague to stop unsafe work?",o:["Please stop the work immediately.","Maybe you should stop.","Stop if you want.","I guess stop?"],a:0,e:"العبارة الأولى واضحة ومباشرة وتناسب حالات السلامة العاجلة."},
+{q:"What is a \"near miss\"?",o:["An incident that almost caused harm but didn't","A minor paperwork error","A scheduled safety drill","A type of PPE"],a:0,e:"«Near miss» يعني حادثاً وشيكاً كاد أن يقع لكنه لم يحدث فعلياً."},
+{q:"Which term means \"to isolate and secure energy sources before work\"?",o:["Lockout / Tagout (LOTO)","Toolbox talk","Risk assessment","Rescue plan"],a:0,e:"LOTO تعني الإقفال والتوسيم لعزل الطاقة."},
+{q:"At what height does fall protection become mandatory?",o:["1.8 metres or higher","1 metre or higher","3 metres or higher","5 metres or higher"],a:0,e:"الحماية من السقوط إلزامية من ١.٨ متر فأعلى."},
+{q:"What should you use to guide a suspended load instead of your hands?",o:["A tag line","A rope ladder","A harness","A respirator"],a:0,e:"يجب استخدام حبل التوجيه (Tag line) لا اليدين."},
+{q:"What must be checked before entering a deep trench?",o:["Gas levels (atmosphere)","The weather forecast","The lunch schedule","The paint colour of equipment"],a:0,e:"يجب اختبار الأجواء (الغازات) قبل دخول الخندق العميق."},
+{q:"Which of these is the correct lifting technique?",o:["Bend your knees, keep your back straight","Bend your back, keep your knees straight","Twist your spine while lifting","Hold the load far from your body"],a:0,e:"التقنية الصحيحة هي ثني الركبتين والحفاظ على استقامة الظهر."},
+{q:"What is required before hot work such as welding?",o:["A hot work permit and fire watch","Only safety glasses","A verbal approval from a colleague","Nothing, if the job is quick"],a:0,e:"تصريح الأعمال الساخنة ومراقب الحريق مطلوبان دائماً."},
+{q:"Where can you find the hazards of a chemical?",o:["The Safety Data Sheet (SDS)","The delivery invoice","The employee handbook","The weather report"],a:0,e:"نشرة بيانات السلامة (SDS) تحتوي على مخاطر المادة الكيميائية."},
+{q:"What does \"Management of Change (MOC)\" require?",o:["Formal review and approval before any change","Immediate action without review","Only a verbal agreement","Nothing if the change is small"],a:0,e:"أي تغيير حتى الصغير يحتاج مراجعة وموافقة رسمية."},
+{q:"Who has Stop Work Authority (SWA)?",o:["Every employee and contractor","Only the site manager","Only safety officers","Only the project owner"],a:0,e:"لكل موظف ومقاول صلاحية إيقاف العمل غير الآمن."},
+{q:"Which phrase best reports a chemical spill?",o:["There's a chemical spill — please send someone to contain it.","Something spilled, no big deal.","I'll clean it up myself later.","It will dry up eventually."],a:0,e:"يجب الإبلاغ الفوري وبوضوح عن أي تسرب كيميائي."},
+{q:"What should be done with flammable materials before hot work?",o:["Remove or isolate them from the area","Cover them with a cloth","Leave them, just watch for sparks","Move them after the job"],a:0,e:"يجب إبعاد أو عزل المواد القابلة للاشتعال قبل بدء الأعمال الساخنة."},
+{q:"Which sentence correctly asks about a permit?",o:["Do you have a valid permit to work?","You have permit, yes?","Permit where is?","Is permit maybe ready?"],a:0,e:"الصيغة الصحيحة نحوياً هي: Do you have a valid permit to work؟"}
+];
+
+/* ================= الحالة والتقدّم ================= */
+const st={read:new Set(),scenDone:false,sentDone:false,quizDone:false};
+const TOPIC_COUNT=TOPICS.length;
+function learnDone(){return st.read.size>=TOPIC_COUNT;}
+function allDone(){return learnDone()&&st.scenDone&&st.sentDone;}
+function updateProgress(){
+  let p=(st.read.size/TOPIC_COUNT)*40;
+  if(st.scenDone)p+=20;
+  if(st.sentDone)p+=15;
+  if(st.quizDone)p+=25;
+  p=Math.round(p);
+  $("#prog-fill").style.width=p+"%";
+  $("#prog-pct").textContent=p+"%";
+  $("#go-learn").classList.toggle("done",learnDone());
+  $("#go-scen").classList.toggle("done",st.scenDone);
+  $("#go-sent").classList.toggle("done",st.sentDone);
+  $("#go-quiz").classList.toggle("done",st.quizDone);
+  $("#go-quiz").disabled=!allDone();
+  $("#quiz-hint").classList.toggle("hidden",allDone());
+  $("#learn-mini").textContent=st.read.size+"/"+TOPIC_COUNT;
+}
+
+/* ================= شاشة التعلّم ================= */
+function buildTopics(){
+  const wrap=$("#topics-list");let h="";
+  TOPICS.forEach((tp,i)=>{
+    const rd=st.read.has(i);
+    h+=`<div class="topic${rd?" read":""}"><div class="topic-head" data-topic>
+      <div class="topic-num">${rd?"✓":(i+1)}</div><div class="topic-ico">${tp.ico}</div>
+      <div class="topic-ttl"><span class="en">${tp.en}</span><span class="ar">${tp.ar}</span></div>
+      <div class="topic-tog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div><div class="topic-body"><div class="topic-inner">
+      <div class="stmt">${tp.blurb}</div>
+      <div class="sec-ttl">🔤 كلمات ومصطلحات أساسية</div>
+      ${tp.vocab.map(v=>`<div class="vocab-item"><div class="vh"><span class="en">${v.en}</span><span class="ar">${v.ar}</span></div><div class="ex"><span class="en">${v.exEn}</span><span class="ar">${v.exAr}</span></div></div>`).join("")}
+      <div class="sec-ttl">💬 عبارات جاهزة للاستخدام</div>
+      <ul class="phrase-list">${tp.phrases.map(p=>`<li><span class="en">${p.en}</span><span class="ar">${p.ar}</span></li>`).join("")}</ul>
+      <div class="sec-ttl">🗣️ حوار تطبيقي (Toolbox Talk)</div>
+      <div class="chat">${tp.dialogue.map(d=>`<div class="msg ${d.who}"><div class="who">${d.spk}</div><span class="en">${d.en}</span><span class="ar">${d.ar}</span></div>`).join("")}</div>
+      <div class="sec-ttl">🎤 تمرين النطق والتحدث — تحدّث بصوت مرتفع</div>
+      ${tp.practice.map(pr=>`<div class="practice-item"><div class="pq">${pr.q}</div><div class="model"><b>نموذج إجابة:</b><span class="en">${pr.en}</span></div></div>`).join("")}
+      <button class="read-btn${rd?" done":""}" data-read="${i}">${rd?"✓ تمّت المراجعة":"وضع علامة: تمّت المراجعة"}</button>
+    </div></div></div>`;
+  });
+  wrap.innerHTML=h;
+  wrap.querySelectorAll("[data-topic]").forEach(hd=>hd.addEventListener("click",()=>{
+    const c=hd.parentElement,b=hd.nextElementSibling,op=c.classList.contains("open");
+    wrap.querySelectorAll(".topic.open").forEach(o=>{o.classList.remove("open");o.querySelector(".topic-body").style.maxHeight=null;});
+    if(!op){c.classList.add("open");b.style.maxHeight=b.scrollHeight+"px";}
+  }));
+  wrap.querySelectorAll("[data-read]").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const i=+b.dataset.read;
+    if(st.read.has(i))return;
+    st.read.add(i);
+    const finished=learnDone();
+    buildTopics();updateProgress();
+    if(finished){toast("🎉 أكملت وحدة المفردات والعبارات!");burst();}
+  }));
+}
+
+/* ================= المواقف التطبيقية ================= */
+let sc={i:0,answered:false};
+function startScen(){sc={i:0,answered:false};show("scen");renderScen();}
+function renderScen(){
+  const item=SCEN[sc.i];
+  sc.answered=false;
+  $("#scen-mini").textContent=(sc.i+1)+"/"+SCEN.length;
+  $("#scen-bar").style.width=((sc.i+1)/SCEN.length*100)+"%";
+  $("#scen-ico").textContent=item.ico;
+  document.querySelector(".scen-img").style.background=item.bg;
+  $("#scen-tag").textContent="Scenario "+(sc.i+1)+"/"+SCEN.length;
+  $("#scen-title").textContent=item.tagEn;
+  $("#scen-q").innerHTML=`<span class="en">${item.en}</span><span class="ar">${item.ar}</span>`;
+  const box=$("#scen-opts");box.innerHTML="";
+  item.o.forEach((o,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${OPT_LBL[pos]}</span><span class="en">${o}</span>`;
+    b.addEventListener("click",()=>pickScen(pos));box.appendChild(b);
+  });
+  $("#scen-exp").className="explain";$("#scen-exp").innerHTML="";
+  $("#scen-next").classList.add("hidden");
+  $("#scen-next-lbl").textContent=sc.i===SCEN.length-1?"إنهاء":"التالي";
+}
+function pickScen(pos){
+  if(sc.answered)return;
+  sc.answered=true;
+  const item=SCEN[sc.i],ok=pos===item.a;
+  [...$("#scen-opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===item.a)b.classList.add("correct");
+    else if(i===pos)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const e=$("#scen-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ إجابة صحيحة":"✕ إجابة خاطئة"}</b><br>${item.e}`;
+  $("#scen-next").classList.remove("hidden");
+}
+$("#scen-next").addEventListener("click",()=>{
+  if(sc.i<SCEN.length-1){sc.i++;renderScen();}
+  else{
+    if(!st.scenDone){st.scenDone=true;updateProgress();toast("🎯 أكملت المواقف التطبيقية!");burst();}
+    setTimeout(()=>show("home"),600);
+  }
+});
+
+/* ================= بناء الجملة ================= */
+let sn={i:0,order:[],checked:false};
+function startSent(){sn={i:0,order:[],checked:false};show("sent");buildSentOrder();}
+function buildSentOrder(){
+  const item=SENT[sn.i];
+  do{sn.order=shuffle(item.en.map((_,i)=>i));}while(sn.order.every((v,i)=>v===i));
+  sn.checked=false;
+  $("#sent-mini").textContent=(sn.i+1)+"/"+SENT.length;
+  $("#sent-bar").style.width=((sn.i+1)/SENT.length*100)+"%";
+  $("#sent-exp").className="explain";$("#sent-exp").innerHTML="";
+  $("#sent-next").classList.add("hidden");
+  $("#sent-next-lbl").textContent=sn.i===SENT.length-1?"إنهاء":"الجملة التالية";
+  renderSentOrder();
+}
+function renderSentOrder(marks){
+  const item=SENT[sn.i],list=$("#order-list");list.innerHTML="";
+  sn.order.forEach((wi,pos)=>{
+    const d=document.createElement("div");
+    d.className="order-item"+(marks?(wi===pos?" correct":" wrong"):"");
+    d.innerHTML=`<span class="oi-n">${pos+1}</span><span style="flex:1">${item.en[wi]}</span>
+      <span class="oi-arrows">
+        <button class="oi-arr" data-up="${pos}" ${pos===0?"disabled":""}>▲</button>
+        <button class="oi-arr" data-dn="${pos}" ${pos===sn.order.length-1?"disabled":""}>▼</button>
+      </span>`;
+    list.appendChild(d);
+  });
+  list.querySelectorAll("[data-up]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.up;[sn.order[i-1],sn.order[i]]=[sn.order[i],sn.order[i-1]];renderSentOrder();$("#sent-exp").className="explain";}));
+  list.querySelectorAll("[data-dn]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.dn;[sn.order[i+1],sn.order[i]]=[sn.order[i],sn.order[i+1]];renderSentOrder();$("#sent-exp").className="explain";}));
+}
+$("#sent-check").addEventListener("click",()=>{
+  const item=SENT[sn.i],ok=sn.order.every((v,i)=>v===i);
+  renderSentOrder(true);
+  const e=$("#sent-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ ممتاز! الجملة صحيحة تماماً.":"✕ الترتيب غير صحيح — الكلمات الخضراء في مكانها الصحيح."}</b><br>${item.ar}${ok?'<br><span class="en" style="display:block;margin-top:6px;font-weight:700">'+item.en.join(" ")+'</span><br>حاول الآن قراءة الجملة بصوت مرتفع.':''}`;
+  if(ok)$("#sent-next").classList.remove("hidden");
+});
+$("#sent-next").addEventListener("click",()=>{
+  if(sn.i<SENT.length-1){sn.i++;buildSentOrder();}
+  else{
+    if(!st.sentDone){st.sentDone=true;updateProgress();toast("🧩 أكملت تمرين بناء الجملة!");burst();}
+    setTimeout(()=>show("home"),600);
+  }
+});
+
+/* ================= الاختبار ================= */
+let quiz={set:[],idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+function startQuiz(){
+  const idxs=shuffle(BANK.map((_,i)=>i)).slice(0,Math.min(QUIZ_LEN,BANK.length));
+  quiz={set:idxs.map(qi=>{const o=shuffle([0,1,2,3]);return{qi,order:o,cp:o.indexOf(BANK[qi].a)};}),idx:0,correct:0,wrong:0,timer:null,left:SEC_PER_Q,answered:false,picked:null};
+  show("quiz");renderQ();
+}
+function renderQ(){
+  const it=quiz.set[quiz.idx],src=BANK[it.qi];
+  quiz.answered=false;quiz.picked=null;quiz.left=SEC_PER_Q;
+  $("#qcount").textContent="Question "+(quiz.idx+1)+" / "+quiz.set.length;
+  $("#pbar").style.width=((quiz.idx+1)/quiz.set.length*100)+"%";
+  $("#qtext").innerHTML=`<span class="en">${src.q}</span>`;
+  const box=$("#opts");box.innerHTML="";
+  it.order.forEach((oi,pos)=>{
+    const b=document.createElement("button");
+    b.className="opt";b.innerHTML=`<span class="mk">${OPT_LBL[pos]}</span><span class="en">${src.o[oi]}</span>`;
+    b.addEventListener("click",()=>pick(pos));box.appendChild(b);
+  });
+  $("#next-lbl").textContent=quiz.idx===quiz.set.length-1?"عرض النتيجة":"السؤال التالي";
+  $("#q-exp").className="explain";$("#q-exp").innerHTML="";
+  $("#btn-next").classList.add("hidden");
+  startTimer();
+}
+function startTimer(){
+  clearInterval(quiz.timer);
+  const tEl=$("#timer"),nEl=$("#tnum");
+  quiz.left=SEC_PER_Q;
+  tEl.style.borderColor="";nEl.textContent=quiz.left;
+  quiz.timer=setInterval(()=>{
+    quiz.left--;nEl.textContent=Math.max(quiz.left,0);
+    if(quiz.left<=10)tEl.style.borderColor="var(--red)";
+    if(quiz.left<=0){clearInterval(quiz.timer);if(!quiz.answered)pick(-1);}
+  },1000);
+}
+function mark(p){
+  const it=quiz.set[quiz.idx];
+  [...$("#opts").children].forEach((b,i)=>{
+    b.classList.add("lock");
+    if(i===it.cp)b.classList.add("correct");
+    else if(i===p)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+}
+function pick(p){
+  if(quiz.answered)return;
+  quiz.answered=true;quiz.picked=p;clearInterval(quiz.timer);
+  const it=quiz.set[quiz.idx],src=BANK[it.qi],ok=p===it.cp;
+  mark(p);
+  if(ok)quiz.correct++;else quiz.wrong++;
+  const e=$("#q-exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=`<b>${ok?"✓ إجابة صحيحة":"✕ "+(p===-1?"انتهى الوقت":"إجابة خاطئة")}</b><br>${src.e}`;
+  $("#btn-next").classList.remove("hidden");
+}
+$("#btn-next").addEventListener("click",()=>{
+  if(quiz.idx<quiz.set.length-1){quiz.idx++;renderQ();}else finishQuiz();
+});
+
+let lastResult=null;
+function finishQuiz(){
+  clearInterval(quiz.timer);
+  const total=quiz.set.length,pct=Math.round(quiz.correct/total*100),passed=pct>=PASS_MARK;
+  const d=new Date(),ds=`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  lastResult={pct,passed,correct:quiz.correct,wrong:quiz.wrong,total,date:ds};
+  if(passed)st.quizDone=true;
+  updateProgress();renderResultTexts();show("result");
+  const circ=402,off=circ-(pct/100*circ),r=$("#ring-fg");
+  r.setAttribute("stroke",passed?"#1e8e5a":"#c8362e");
+  r.style.transition="none";r.setAttribute("stroke-dashoffset",circ);
+  requestAnimationFrame(()=>{r.style.transition="stroke-dashoffset 1s ease";r.setAttribute("stroke-dashoffset",off);});
+  if(passed)setTimeout(burst,400);
+}
+function renderResultTexts(){
+  if(!lastResult)return;
+  const r=lastResult;
+  $("#r-pct").textContent=r.pct+"%";
+  $("#r-pct").style.color=r.passed?"#1e8e5a":"#c8362e";
+  $("#r-correct").textContent=r.correct;
+  $("#r-wrong").textContent=r.wrong;
+  $("#r-total").textContent=r.total;
+  const v=$("#r-verdict");
+  v.className="verdict "+(r.passed?"pass":"fail");
+  v.textContent=r.passed?"ناجح ✓":"لم يجتز";
+  $("#r-sub").textContent=r.passed?`أحسنت! اجتزت الاختبار (حد النجاح ${PASS_MARK}٪)`:`حد النجاح ${PASS_MARK}٪ — يُرجى إعادة المحاولة`;
+  $("#ct-nm").textContent=currentUser.name;
+  $("#ct-meta").textContent=`النتيجة: ${r.pct}% — ${r.date}`;
+  $("#cert").style.borderColor=r.passed?"var(--navy)":"#c8362e";
+}
+
+/* ================= الاحتفال ================= */
+function burst(){
+  const c=$("#confetti");if(!c||!c.getContext)return;
+  const ctx=c.getContext("2d");
+  c.width=window.innerWidth;c.height=window.innerHeight;
+  const cols=["#0B7EF1","#F58220","#1e8e5a","#002060","#ffd166"];
+  const P=Array.from({length:90},()=>({x:Math.random()*c.width,y:-20-Math.random()*140,r:4+Math.random()*5,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,a:Math.random()*6,va:-.2+Math.random()*.4,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);f++;
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=p.va;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore();});
+    if(f<170)requestAnimationFrame(loop);else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+function dlResult(){
+  if(!lastResult)return;
+  const r=lastResult;
+  const txt=`شهادة إتمام — English for HSE Professionals\nإدارة كهرباء ضواحي الرياض\n\nالاسم: ${currentUser.name}\nالنتيجة: ${r.pct}%\nصحيحة: ${r.correct}/${r.total}\n${r.passed?"ناجح":"لم يجتز"}\n${r.date}\n\nإعداد: أشرف الحاج`;
+  try{
+    const b=new Blob(["﻿"+txt],{type:"text/plain;charset=utf-8;"});
+    const u=URL.createObjectURL(b),a=document.createElement("a");
+    a.href=u;a.download=`English_HSE_result_${currentUser.name}.txt`;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),1500);toast("تم تحميل النتيجة");
+  }catch(e){try{navigator.clipboard.writeText(txt);toast("تم نسخ البيانات");}catch(_){}}
+}
+
+/* ================= الأحداث ================= */
+$("#btn-start").addEventListener("click",()=>{
+  const nm=$("#f-name").value.trim();
+  if(!nm){$("#e-name").classList.add("show");return;}
+  currentUser={name:nm};
+  $("#w-name").textContent=nm;
+  $("#ava").textContent=nm[0]||"?";
+  buildTopics();updateProgress();show("home");
+});
+$("#f-name").addEventListener("input",()=>$("#e-name").classList.remove("show"));
+$("#f-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("#btn-start").click();});
+
+$("#go-learn").addEventListener("click",()=>show("learn"));
+$("#go-scen").addEventListener("click",startScen);
+$("#go-sent").addEventListener("click",startSent);
+$("#go-quiz").addEventListener("click",()=>{if(!allDone()){toast("أكمل الأقسام الثلاثة أولاً");return;}startQuiz();});
+$("#btn-retake").addEventListener("click",startQuiz);
+$("#btn-home2").addEventListener("click",()=>show("home"));
+$("#btn-download").addEventListener("click",dlResult);
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(currentUser?"home":"reg")));
+
+/* بدء */
+show("reg");
+</script>
+</body>
+</html>
